@@ -75,7 +75,7 @@ jobs:
       - name: 배포 후 확인 — 운영 도메인 HTTP 200
         run: |
           set -uo pipefail
-          host=https://project-restore.vercel.app
+          host=https://projectrestore.vercel.app
           code=""
           for i in $(seq 1 12); do
             code=$(curl -sS -o /dev/null -w '%{http_code}' -m 30 "$host/" 2>/dev/null || echo "000")
