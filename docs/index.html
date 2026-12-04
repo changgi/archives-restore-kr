@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인</title>
-<meta name="description" content="국가기록원 복원 사업 45건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 훼손된 기록이 되살아나는 과정을 직접 비교해 보세요.">
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·좌우 나란히 보기·검색·다중 필터·CSV 내려받기까지.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2009–2025 타임라인 · 44건의 실제 복원 사례">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 검색·다중 필터 · CSV">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,6 +155,36 @@
   }
   .ba .focusring{position:absolute;inset:0;border:2px solid #d9b061;border-radius:10px;opacity:0;pointer-events:none}
 
+  /* before/after — 겹쳐 보기 / 나란히 보기 / 돋보기 */
+  .ba-bar{position:absolute;top:9px;right:9px;z-index:6;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:calc(100% - 18px)}
+  .ba-btn{
+    display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid rgba(247,243,234,.26);
+    background:rgba(13,15,18,.68);color:#f0e9da;font-family:var(--sans);font-size:10.5px;font-weight:700;
+    letter-spacing:-.01em;padding:5px 9px;cursor:pointer;line-height:1.2;white-space:nowrap;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .16s,color .16s,border-color .16s
+  }
+  .ba-btn:hover{background:rgba(13,15,18,.9);border-color:rgba(247,243,234,.5)}
+  .ba-btn[aria-pressed="true"]{background:#d9b061;border-color:#d9b061;color:#1b1509}
+  .ba-btn[aria-pressed="true"]:hover{background:#e6c47c;border-color:#e6c47c}
+  .ba-hint{
+    position:absolute;left:10px;top:10px;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s;
+    background:rgba(13,15,18,.66);color:#f0e9da;font-size:10px;font-weight:600;letter-spacing:.02em;
+    padding:3px 8px;border-radius:4px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)
+  }
+  .ba.loupe-on .ba-hint{opacity:1}
+  .ba .loupe{
+    position:absolute;left:0;top:0;z-index:7;width:132px;height:132px;border-radius:50%;pointer-events:none;
+    opacity:0;transform:translate(-50%,-50%);transition:opacity .14s;background-color:#0d0f12;background-repeat:no-repeat;
+    border:2px solid rgba(247,243,234,.92);box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 3px rgba(13,15,18,.32)
+  }
+  .ba.loupe-on input[type=range]{cursor:zoom-in}
+  .ba.mode-split .layer-before{clip-path:none;inset:0 50% 0 0;transition:none;background:#0d0f12}
+  .ba.mode-split .layer-after{inset:0 0 0 50%;background:#0d0f12}
+  .ba.mode-split .layer-before::after{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:rgba(247,243,234,.3)}
+  .ba.mode-split .divider,.ba.mode-split .knob,.ba.mode-split input[type=range]{display:none}
+  .ba.mode-split .tag-b{left:10px}
+  .ba.mode-split .tag-a{right:10px}
+
   /* sections */
   section.part{padding:clamp(52px,6.5vw,88px) 0;position:relative}
   .part-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
@@ -197,17 +227,55 @@
   .yr-btn .y{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding-bottom:6px;border-top:1px solid var(--hair);width:100%;text-align:center;padding-top:6px}
   .yr-btn[aria-pressed="true"] .y{color:var(--ink);font-weight:700}
 
-  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 20px}
+  .tl-filters{margin:2px 0 18px;padding:14px;border:1px solid var(--hair);border-radius:12px;background:rgba(255,253,248,.72)}
+  .tf-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .tf-row + .tf-row{margin-top:11px;padding-top:11px;border-top:1px dashed var(--hair)}
+  .tf-search{position:relative;flex:1 1 300px;min-width:0;display:flex;align-items:center}
+  .tf-search input{
+    width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);padding:9px 36px 9px 33px;
+    border:1px solid var(--hair-2);border-radius:8px;background:#fffdf8;letter-spacing:-.01em
+  }
+  .tf-search input::placeholder{color:var(--dim)}
+  .tf-search input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(168,55,42,.12)}
+  .tf-search input::-webkit-search-cancel-button{display:none}
+  .tf-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:14px;height:14px;pointer-events:none;
+    background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238d8272' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M12.8 12.8L17 17'/%3E%3C/svg%3E")}
+  .tf-clear{
+    position:absolute;right:7px;top:50%;transform:translateY(-50%);border:none;background:rgba(21,18,14,.08);
+    color:var(--muted);width:22px;height:22px;border-radius:50%;font-size:11px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;padding:0
+  }
+  .tf-clear[hidden]{display:none}
+  .tf-clear:hover{background:rgba(168,55,42,.14);color:var(--red)}
+  .tf-field{display:inline-flex;align-items:center;gap:7px;flex:0 1 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+  .tf-field select{
+    font-family:var(--sans);font-size:12.5px;letter-spacing:-.01em;color:var(--ink);padding:8px 30px 8px 11px;
+    border:1px solid var(--hair-2);border-radius:8px;background-color:#fffdf8;cursor:pointer;max-width:190px;
+    -webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236f6555' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center
+  }
+  .tf-field select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(168,55,42,.12)}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:0;flex:1 1 auto}
   .fchip{
     border:1px solid var(--hair-2);background:transparent;color:var(--muted);border-radius:999px;
     padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:.18s
   }
   .fchip:hover{border-color:var(--ink);color:var(--ink)}
   .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f8f4ec}
+  .fchip .cnt{font-family:var(--mono);font-size:10px;opacity:.62;margin-left:3px}
+  .fchip[aria-pressed="true"] .cnt{opacity:.8}
+  .tf-act{display:flex;gap:7px;flex-shrink:0;margin-left:auto;flex-wrap:wrap}
+  .tf-act .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+  .tf-act .btn:disabled:hover{transform:none}
 
-  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .list-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
   .list-head h3{font-size:19px}
-  .list-head span{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .list-head > span{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .list-meta{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.02em;margin-top:5px;line-height:1.6}
+  .list-meta b{color:var(--muted);font-weight:600}
+  .link-btn{background:none;border:none;padding:0;color:var(--red);font-family:var(--sans);font-size:13.5px;font-weight:700;cursor:pointer;border-bottom:1px solid rgba(168,55,42,.35)}
+  .link-btn:hover{color:#7f281e}
+  .yr-btn.zero{opacity:.4}
   .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--hair)}
   .row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--hair);transition:background .15s}
   .row:hover{background:rgba(21,18,14,.03)}
@@ -281,6 +349,19 @@
     .stack div{grid-template-columns:96px 1fr;gap:10px}
     .ba .knob{width:32px;height:32px}
     .ba .tag{font-size:9.5px;bottom:8px;padding:3px 7px}
+    .ba-bar{top:6px;right:6px;gap:3px}
+    .ba-btn{font-size:9.5px;padding:4px 7px}
+    .ba-hint{font-size:9px;padding:2px 6px;left:6px;top:6px}
+    .ba .loupe{width:104px;height:104px}
+    .tl-filters{padding:11px}
+    .tf-row{gap:8px}
+    .tf-search{flex:1 1 100%}
+    .tf-field{flex:1 1 0;min-width:0}
+    .tf-field span{display:none}
+    .tf-field select{width:100%;max-width:none}
+    .tf-act{width:100%;margin-left:0}
+    .tf-act .btn{flex:1 1 auto;justify-content:center}
+    .list-head{align-items:flex-start}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -362,9 +443,9 @@
         <div>
           <p class="kicker">Before &amp; After</p>
           <h2 style="margin-top:10px">겹쳐 보면 보이는 것</h2>
-          <p>가운데 손잡이를 좌우로 움직이면 복원 전과 후가 같은 위치에서 겹쳐집니다. 다친 자리, 되살아난 글자, 되찾은 색을 비교해 보세요.</p>
+          <p>가운데 손잡이를 좌우로 움직이면 복원 전과 후가 같은 위치에서 겹쳐집니다. 카드 오른쪽 위의 <b>「나란히 보기」</b>로 두 장을 좌우에 놓고 보고, <b>「🔍 돋보기」</b>를 켜면 2.6배 확대경이 손끝을 따라다니며 되살아난 글자와 결을 보여 줍니다.</p>
         </div>
-        <span class="side">6건 · 실측 이미지</span>
+        <span class="side">6건 · 돋보기 · 나란히 보기</span>
       </div>
       <div class="gal" id="gal"></div>
       <p class="note-strip"><b>안내</b> 이미지는 국가기록원이 공개한 복원 사업 기록물입니다. 각 카드의 ‘사례 보기’를 누르면 원문과 상세 정보를 볼 수 있습니다.</p>
@@ -377,24 +458,42 @@
         <div>
           <p class="kicker">2009 — 2025</p>
           <h2 style="margin-top:10px">시간의 흐름으로 보기</h2>
-          <p>막대 높이는 그해 복원 사업 건수입니다. 연도를 누르면 해당 연도의 사례가 아래에 펼쳐집니다.</p>
+          <p>막대 높이는 지금 고른 조건에 해당하는 그해 사례 수입니다. 연도를 누르면 해당 연도의 사례가 아래에 펼쳐지고, 검색어·매체·지원 유형을 함께 좁힐 수 있습니다.</p>
         </div>
-        <span class="side">상세 44건 · 연도별</span>
+        <span class="side" id="tlSide">상세 44건 · 연도별</span>
       </div>
       <div class="rail-scroll reveal">
         <div class="rail" id="rail" role="group" aria-label="연도별 복원 사례 수"></div>
       </div>
-      <div class="filters reveal" role="group" aria-label="유형 필터">
-        <button class="fchip" data-cat="all" aria-pressed="true">전체</button>
-        <button class="fchip" data-cat="종이류" aria-pressed="false">종이류</button>
-        <button class="fchip" data-cat="시청각" aria-pressed="false">시청각</button>
+
+      <div class="tl-filters reveal" role="search" aria-label="사례 검색과 필터">
+        <div class="tf-row">
+          <div class="tf-search">
+            <span class="tf-ico" aria-hidden="true"></span>
+            <input type="search" id="q" placeholder="제목·기관 검색 — 예: 독립, 지도" aria-label="제목과 기관으로 검색" autocomplete="off" spellcheck="false">
+            <button type="button" class="tf-clear" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+          <label class="tf-field"><span>연도</span><select id="yearSel" aria-label="연도 필터"></select></label>
+          <label class="tf-field"><span>지원 유형</span><select id="typeSel" aria-label="지원 유형 필터"></select></label>
+        </div>
+        <div class="tf-row">
+          <div class="filters" id="mediaChips" role="group" aria-label="매체 필터"></div>
+          <div class="tf-act">
+            <button class="btn btn-line btn-sm" id="resetBtn" type="button">필터 초기화</button>
+            <button class="btn btn-solid btn-sm" id="csvBtn" type="button" title="현재 필터·검색에 맞는 사례 목록을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다"><span id="csvLabel">CSV 내려받기</span> <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
       </div>
+
       <div class="list-head reveal">
-        <h3 id="listTitle">전체 사례</h3>
-        <span id="listCount">44건</span>
+        <div>
+          <h3 id="listTitle">전체 사례</h3>
+          <p class="list-meta" id="listMeta">연도·매체·유형 조건 없음</p>
+        </div>
+        <span id="listCount" aria-live="polite">44건</span>
       </div>
       <div class="rows reveal" id="rows"></div>
-      <p class="note-strip" style="margin-top:20px"><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다.</p>
+      <p class="note-strip" style="margin-top:20px"><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다. CSV는 엑셀에서 한글이 깨지지 않도록 UTF-8(BOM)으로 저장됩니다.</p>
     </div>
   </section>
 
@@ -437,8 +536,9 @@
         <div class="reveal">
           <h4 class="kicker" style="margin-bottom:14px">아카이브가 하는 일</h4>
           <ul class="feat">
-            <li>복원 전후를 겹쳐 보는 드래그 비교 슬라이더</li>
+            <li>복원 전후를 겹쳐 보는 드래그 비교 슬라이더와 2.6배 돋보기</li>
             <li>45건 사례의 검색·연도·기관·유형 필터</li>
+            <li>필터 결과를 엑셀용 CSV로 내려받기</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
             <li>연도별 사례를 한눈에 보는 타임라인</li>
@@ -538,31 +638,131 @@
   }
   function caseUrl(id) { return "https://projectrestore.vercel.app/cases/" + id; }
 
-  /* ---------- before/after sliders ---------- */
+  /* ---------- before/after sliders (겹쳐 보기 · 나란히 보기 · 돋보기) ---------- */
+  var LOUPE_ZOOM = 2.6;
+  function containBox(bw, bh, nw, nh) {
+    var ar = nw / nh, boxAr = bw / bh, rw, rh;
+    if (ar > boxAr) { rw = bw; rh = bw / ar; } else { rh = bh; rw = bh * ar; }
+    return { rw: rw, rh: rh };
+  }
   function bindSlider(root) {
     var range = root.querySelector("input[type=range]");
     if (!range) return;
+    var afterImg = root.querySelector(".layer-after img");
+    var beforeImg = root.querySelector(".layer-before img");
+    var canLoupe = !!(afterImg && beforeImg);
     var set = function (v) { root.style.setProperty("--p", v + "%"); };
     set(Number(range.value));
     range.addEventListener("input", function () { set(Number(range.value)); });
+
+    /* 도구 막대 — 보기 방식 전환과 돋보기 */
+    var bar = document.createElement("div");
+    bar.className = "ba-bar";
+    bar.innerHTML =
+      '<button type="button" class="ba-btn" data-mode="overlay" aria-pressed="true" title="복원 전후를 한 자리에 겹쳐서 봅니다">겹쳐 보기</button>' +
+      '<button type="button" class="ba-btn" data-mode="split" aria-pressed="false" title="복원 전과 후를 좌우에 나란히 놓고 봅니다">나란히 보기</button>' +
+      (canLoupe ? '<button type="button" class="ba-btn" data-loupe="on" aria-pressed="false" title="이미지 위를 움직이면 2.6배 확대경이 그 자리를 따라갑니다">🔍 돋보기</button>' : "");
+    root.appendChild(bar);
+
+    /* 돋보기 렌즈 */
+    var loupe = null, hint = null;
+    if (canLoupe) {
+      loupe = document.createElement("div");
+      loupe.className = "loupe";
+      loupe.setAttribute("aria-hidden", "true");
+      root.appendChild(loupe);
+      hint = document.createElement("span");
+      hint.className = "ba-hint";
+      hint.textContent = "2.6× 확대";
+      hint.setAttribute("aria-hidden", "true");
+      root.appendChild(hint);
+    }
+    var lastSrc = "";
+    function updateLoupe(px, py) {
+      if (!loupe) return;
+      var W = root.clientWidth, H = root.clientHeight;
+      if (!W || !H) return;
+      var split = root.classList.contains("mode-split");
+      var pivot = split ? 50 : Number(range.value);
+      var useAfter = (px / W) * 100 > pivot;
+      var img = useAfter ? afterImg : beforeImg;
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      var bw = split ? W / 2 : W;
+      var bx = (split && useAfter) ? W / 2 : 0;
+      var box = containBox(bw, H, img.naturalWidth, img.naturalHeight);
+      var ox = bx + (bw - box.rw) / 2, oy = (H - box.rh) / 2;
+      var u = (px - ox) / box.rw, v = (py - oy) / box.rh;
+      var L = loupe.offsetWidth || 132;
+      var src = img.currentSrc || img.src;
+      if (src !== lastSrc) { loupe.style.backgroundImage = 'url("' + src + '")'; lastSrc = src; }
+      loupe.style.backgroundSize = (box.rw * LOUPE_ZOOM) + "px " + (box.rh * LOUPE_ZOOM) + "px";
+      loupe.style.backgroundPosition = (L / 2 - u * box.rw * LOUPE_ZOOM) + "px " + (L / 2 - v * box.rh * LOUPE_ZOOM) + "px";
+      var cx = px, cy = py;
+      if (W > L) cx = Math.min(Math.max(px, L / 2), W - L / 2);
+      if (H > L) cy = Math.min(Math.max(py, L / 2), H - L / 2);
+      loupe.style.left = cx + "px";
+      loupe.style.top = cy + "px";
+      loupe.style.opacity = "1";
+    }
+
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest(".ba-btn");
+      if (!b) return;
+      if (b.dataset.mode) {
+        var split = b.dataset.mode === "split";
+        root.classList.toggle("mode-split", split);
+        if (split) {
+          var ars = [afterImg, beforeImg].filter(function (i) { return i && i.naturalWidth && i.naturalHeight; })
+            .map(function (i) { return i.naturalWidth / i.naturalHeight; });
+          var maxAr = ars.length ? Math.max.apply(null, ars) : 4 / 3;
+          root.style.aspectRatio = String(Math.min(maxAr, 2.2) * 2);
+        } else {
+          root.style.aspectRatio = "";
+        }
+        Array.prototype.forEach.call(bar.querySelectorAll("[data-mode]"), function (x) {
+          x.setAttribute("aria-pressed", x.dataset.mode === b.dataset.mode ? "true" : "false");
+        });
+      } else if (b.dataset.loupe) {
+        var on = b.getAttribute("aria-pressed") !== "true";
+        root.classList.toggle("loupe-on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (!on && loupe) loupe.style.opacity = "0";
+      }
+    });
+
     /* 드래그(포인터)로도 조절 */
     var dragging = false;
-    var fromEvent = function (e) {
+    var point = function (e) {
       var r = root.getBoundingClientRect();
-      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      var p = Math.max(0, Math.min(100, (x / r.width) * 100));
+      return { x: (e.touches ? e.touches[0].clientX : e.clientX) - r.left, y: (e.touches ? e.touches[0].clientY : e.clientY) - r.top, w: r.width };
+    };
+    var drag = function (pt) {
+      var p = Math.max(0, Math.min(100, (pt.x / pt.w) * 100));
       range.value = String(p);
       set(p);
     };
     root.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".ba-bar")) return;
+      var pt = point(e);
+      if (root.classList.contains("loupe-on")) updateLoupe(pt.x, pt.y);
       if (e.target === range) return; /* 네이티브 range가 처리 */
+      if (root.classList.contains("mode-split")) return;
       dragging = true;
       root.setPointerCapture && root.setPointerCapture(e.pointerId);
-      fromEvent(e);
+      drag(pt);
     });
-    root.addEventListener("pointermove", function (e) { if (dragging) fromEvent(e); });
-    root.addEventListener("pointerup", function () { dragging = false; });
-    root.addEventListener("pointercancel", function () { dragging = false; });
+    root.addEventListener("pointermove", function (e) {
+      var pt = point(e);
+      if (dragging && !root.classList.contains("mode-split")) drag(pt);
+      if (root.classList.contains("loupe-on")) updateLoupe(pt.x, pt.y);
+    });
+    var stop = function () { dragging = false; };
+    root.addEventListener("pointerup", stop);
+    root.addEventListener("pointercancel", stop);
+    root.addEventListener("pointerleave", function () {
+      dragging = false;
+      if (loupe) loupe.style.opacity = "0";
+    });
   }
   Array.prototype.forEach.call(document.querySelectorAll(".ba"), bindSlider);
 
@@ -609,66 +809,219 @@
     }
   }
 
-  /* ---------- timeline ---------- */
+  /* ---------- timeline: 검색 & 다중 필터 & CSV ---------- */
   var YEARS = [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
-  var counts = {};
-  CASES.forEach(function (c) { if (c.y) counts[c.y] = (counts[c.y] || 0) + 1; });
-  var maxCount = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; }).concat([1]));
+  var state = { year: null, cat: "all", type: "all", q: "" };
+
+  var norm = function (s) { return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, ""); };
+  var hit = function (c) {
+    if (!state.q) return true;
+    var q = norm(state.q);
+    return norm(c.t).indexOf(q) > -1 || norm(c.o).indexOf(q) > -1;
+  };
+  function baseList() {
+    return CASES.filter(function (c) {
+      if (state.cat !== "all" && c.c !== state.cat) return false;
+      if (state.type !== "all" && c.s !== state.type) return false;
+      return hit(c);
+    });
+  }
+  function currentList() {
+    return baseList().filter(function (c) { return !state.year || c.y === state.year; });
+  }
 
   var rail = $("rail");
-  var state = { year: null, cat: "all" };
-  if (rail) {
+  function renderRail() {
+    if (!rail) return;
+    var counts = {};
+    baseList().forEach(function (c) { counts[c.y] = (counts[c.y] || 0) + 1; });
+    var maxCount = 1;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > maxCount) maxCount = counts[k]; });
     rail.innerHTML = YEARS.map(function (y) {
       var n = counts[y] || 0;
-      var h = n ? Math.max(8, Math.round((n / maxCount) * 120)) : 3;
-      return '<button class="yr-btn" data-year="' + y + '" aria-pressed="false" aria-label="' + y + '년 ' + n + '건">' +
+      var h = n ? Math.max(10, Math.round((n / maxCount) * 120)) : 3;
+      return '<button class="yr-btn' + (n ? "" : " zero") + '" data-year="' + y + '" aria-pressed="' +
+        (state.year === y ? "true" : "false") + '" aria-label="' + y + "년 " + n + '건">' +
         '<span class="col" style="height:' + h + 'px"></span>' +
         '<span class="n">' + (n || "") + '</span>' +
         '<span class="y">' + y + '</span></button>';
     }).join("");
+  }
+  if (rail) {
     rail.addEventListener("click", function (e) {
       var b = e.target.closest(".yr-btn");
       if (!b) return;
       var y = Number(b.dataset.year);
       state.year = (state.year === y) ? null : y;
-      Array.prototype.forEach.call(rail.querySelectorAll(".yr-btn"), function (x) {
-        x.setAttribute("aria-pressed", Number(x.dataset.year) === state.year ? "true" : "false");
-      });
+      syncControls();
       render();
     });
   }
 
-  var chips = document.querySelectorAll(".fchip");
-  Array.prototype.forEach.call(chips, function (ch) {
-    ch.addEventListener("click", function () {
-      state.cat = ch.dataset.cat;
-      Array.prototype.forEach.call(chips, function (x) { x.setAttribute("aria-pressed", x === ch ? "true" : "false"); });
+  /* 컨트롤 채우기 */
+  var qInput = $("q"), qClear = $("qClear"), yearSel = $("yearSel"), typeSel = $("typeSel");
+  var mediaWrap = $("mediaChips"), resetBtn = $("resetBtn"), csvBtn = $("csvBtn"), csvLabel = $("csvLabel");
+
+  var catDefs = [
+    ["all", "전체"],
+    ["종이류", "종이류"],
+    ["시청각", "시청각"]
+  ];
+  if (mediaWrap) {
+    mediaWrap.innerHTML = catDefs.map(function (kv) {
+      var n = kv[0] === "all" ? CASES.length : CASES.filter(function (c) { return c.c === kv[0]; }).length;
+      return '<button class="fchip" type="button" data-cat="' + kv[0] + '" aria-pressed="' +
+        (state.cat === kv[0] ? "true" : "false") + '">' + kv[1] + ' <span class="cnt">' + n + '</span></button>';
+    }).join("");
+    mediaWrap.addEventListener("click", function (e) {
+      var b = e.target.closest(".fchip");
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      syncControls();
       render();
     });
+  }
+  if (yearSel) {
+    yearSel.innerHTML = '<option value="">전체 연도</option>' + YEARS.slice().reverse().map(function (y) {
+      var n = CASES.filter(function (c) { return c.y === y; }).length;
+      return '<option value="' + y + '">' + y + "년 (" + n + ')</option>';
+    }).join("");
+  }
+  var typeCount = {};
+  CASES.forEach(function (c) { if (c.s) typeCount[c.s] = (typeCount[c.s] || 0) + 1; });
+  var typeKeys = Object.keys(typeCount).sort(function (a, b) { return typeCount[b] - typeCount[a]; });
+  if (typeSel) {
+    typeSel.innerHTML = '<option value="">전체 유형</option>' + typeKeys.map(function (t) {
+      return '<option value="' + esc(t) + '">' + esc(t) + " (" + typeCount[t] + ')</option>';
+    }).join("");
+  }
+
+  function syncControls() {
+    if (yearSel) yearSel.value = state.year ? String(state.year) : "";
+    if (typeSel) typeSel.value = state.type === "all" ? "" : state.type;
+    if (mediaWrap) {
+      Array.prototype.forEach.call(mediaWrap.querySelectorAll(".fchip"), function (x) {
+        x.setAttribute("aria-pressed", x.dataset.cat === state.cat ? "true" : "false");
+      });
+    }
+    if (qInput && qInput.value !== state.q) qInput.value = state.q;
+    if (qClear) qClear.hidden = !state.q;
+  }
+  function resetAll() {
+    state = { year: null, cat: "all", type: "all", q: "" };
+    syncControls();
+    render();
+  }
+  if (qInput) {
+    qInput.addEventListener("input", function () {
+      state.q = qInput.value.trim();
+      if (qClear) qClear.hidden = !state.q;
+      render();
+    });
+    qInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.q) { state.q = ""; qInput.value = ""; if (qClear) qClear.hidden = true; render(); }
+    });
+  }
+  if (qClear) {
+    qClear.addEventListener("click", function () {
+      state.q = "";
+      if (qInput) { qInput.value = ""; qInput.focus(); }
+      qClear.hidden = true;
+      render();
+    });
+  }
+  if (yearSel) yearSel.addEventListener("change", function () {
+    state.year = yearSel.value ? Number(yearSel.value) : null;
+    render();
   });
+  if (typeSel) typeSel.addEventListener("change", function () {
+    state.type = typeSel.value || "all";
+    render();
+  });
+  if (resetBtn) resetBtn.addEventListener("click", resetAll);
+
+  /* CSV — 엑셀에서 바로 열리도록 UTF-8(BOM) + CRLF */
+  function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
+  function buildCSV(list) {
+    var head = ["연도", "제목", "기관", "매체", "지원유형", "수량", "설명", "상세 링크"];
+    var lines = [head.map(csvCell).join(",")];
+    list.forEach(function (c) {
+      lines.push([c.y, c.t, c.o, c.c, c.s, c.q || "", c.d || "", c.id ? caseUrl(c.id) : ""].map(csvCell).join(","));
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+  function downloadCSV() {
+    var list = currentList();
+    if (!list.length) return;
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var tag = [];
+    if (state.year) tag.push(String(state.year));
+    if (state.cat !== "all") tag.push(state.cat);
+    if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
+    var name = "기록유산-복원-사례" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + stamp + ".csv";
+    var blob = new Blob(["\uFEFF" + buildCSV(list)], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (csvLabel) {
+      csvLabel.textContent = "내려받음 " + list.length + "건 ✓";
+      window.setTimeout(function () { csvLabel.textContent = "CSV 내려받기 (" + currentList().length + "건)"; }, 1800);
+    }
+  }
+  if (csvBtn) csvBtn.addEventListener("click", downloadCSV);
 
   function render() {
-    var list = CASES.filter(function (c) {
-      if (state.year && c.y !== state.year) return false;
-      if (state.cat !== "all" && c.c !== state.cat) return false;
-      return true;
-    });
+    renderRail();
+    var list = currentList();
     var rows = $("rows");
     if (!rows) return;
-    $("listTitle").textContent = (state.year ? state.year + "년" : "전체") +
-      (state.cat === "all" ? " 사례" : " · " + state.cat);
+
+    $("listTitle").textContent = state.q ? "검색 결과" : (state.year ? state.year + "년 사례" : "전체 사례");
     $("listCount").textContent = list.length + "건";
+
+    var parts = [];
+    if (state.q) parts.push("‘" + state.q + "’");
+    if (state.year) parts.push(state.year + "년");
+    if (state.cat !== "all") parts.push(state.cat);
+    if (state.type !== "all") parts.push(state.type);
+    $("listMeta").textContent = parts.length
+      ? "선택 조건: " + parts.join(" · ") + "  /  전체 " + CASES.length + "건 중"
+      : "연도·매체·유형 조건 없음  /  전체 " + CASES.length + "건";
+
+    var side = $("tlSide");
+    if (side) side.textContent = parts.length ? "상세 " + CASES.length + "건 · 필터 " + list.length + "건" : "상세 " + CASES.length + "건 · 연도별";
+
+    if (csvBtn) {
+      csvBtn.disabled = !list.length;
+      csvBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다" : "조건에 맞는 사례가 없어 내려받을 수 없습니다";
+    }
+    if (csvLabel) csvLabel.textContent = "CSV 내려받기 (" + list.length + "건)";
+
     if (!list.length) {
-      rows.innerHTML = '<p class="empty">조건에 맞는 사례가 없습니다. 다른 연도나 유형을 골라 보세요.</p>';
+      var msg = state.q
+        ? '‘' + esc(state.q) + '’에 맞는 사례가 없습니다. 검색어를 줄이거나 '
+        : '조건에 맞는 사례가 없습니다. ';
+      rows.innerHTML = '<p class="empty">' + msg + '<button type="button" class="link-btn" id="emptyReset">필터 초기화</button>를 눌러 보세요.</p>';
+      var er = $("emptyReset");
+      if (er) er.addEventListener("click", resetAll);
       return;
     }
     rows.innerHTML = list.map(function (c) {
       return '<a class="row" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' +
         '<span class="y">' + esc(c.y || "—") + '</span>' +
-        '<span class="t">' + esc(c.t) + '<small>' + esc(c.o) + ' · ' + esc(c.s) + (c.q ? ' · ' + esc(c.q) : '') + '</small></span>' +
+        '<span class="t">' + esc(c.t) + '<small>' + esc(c.o) + ' · ' + esc(c.s) + ' · ' + esc(c.c) + (c.q ? ' · ' + esc(c.q) : '') + '</small></span>' +
         '<span class="go">보기 ↗</span></a>';
     }).join("");
   }
+  syncControls();
   render();
 
   /* ---------- types ---------- */
