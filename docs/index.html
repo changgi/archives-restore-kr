@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인</title>
+<meta name="description" content="국가기록원 복원 사업 45건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 훼손된 기록이 되살아나는 과정을 직접 비교해 보세요.">
+<meta name="theme-color" content="#14110d">
+<meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
+<meta property="og:description" content="복원 전후 슬라이더 · 2009–2025 타임라인 · 44건의 실제 복원 사례">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+<link rel="canonical" href="https://changgi.github.io/archives-restore-kr/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314110d'/%3E%3Cpath d='M18 16h28v6H24v8h18v6H24v8h22v6H18z' fill='%23d9b061'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f7f3ea;
+    --paper-2:#efe8da;
+    --paper-3:#e6ddcb;
+    --ink:#15120e;
+    --ink-2:#241f18;
+    --ink-3:#332c23;
+    --body:#3d372e;
+    --muted:#6f6555;
+    --dim:#8d8272;
+    --hair:rgba(21,18,14,.13);
+    --hair-2:rgba(21,18,14,.22);
+    --red:#a8372a;
+    --red-soft:#c25a44;
+    --gold:#9a7b34;
+    --jade:#3f6555;
+    --max:1240px;
+    --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Batang","바탕",Georgia,"Times New Roman",serif;
+    --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Consolas,"D2Coding",monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+  section[id]{scroll-margin-top:88px}
+  body{
+    margin:0;background:var(--paper);color:var(--body);font-family:var(--sans);
+    line-height:1.7;font-size:16px;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(circle at 18% 12%,rgba(168,134,60,.07),transparent 45%),
+      radial-gradient(circle at 82% 78%,rgba(63,101,85,.06),transparent 45%);
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+  p{margin:0}
+  ::selection{background:rgba(168,55,42,.18)}
+  :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}
+  .skip:focus{left:12px;top:12px}
+  .wrap{width:min(var(--max),100% - 48px);margin-inline:auto;position:relative;z-index:1}
+  .kicker{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .kicker.onDark{color:#c9a55f}
+
+  /* header */
+  .top{
+    position:sticky;top:0;z-index:60;background:rgba(247,243,234,.9);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);
+  }
+  .top-in{display:flex;align-items:center;gap:26px;height:68px}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .brand .seal{
+    width:34px;height:34px;border-radius:8px;border:1.5px solid var(--red);color:var(--red);
+    display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:0;
+  }
+  .brand small{display:block;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .nav{display:flex;gap:2px;flex:1;min-width:0}
+  .nav a{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:6px;white-space:nowrap;transition:.18s}
+  .nav a:hover{color:var(--ink);background:rgba(21,18,14,.05)}
+  .top-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:8px;
+    font-family:var(--sans);font-size:13.5px;font-weight:650;padding:10px 16px;cursor:pointer;line-height:1.2;
+    transition:background .18s,color .18s,border-color .18s,transform .18s;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-solid{background:var(--ink);color:#f8f4ec}
+  .btn-solid:hover{background:var(--ink-3)}
+  .btn-red{background:var(--red);color:#fff8f3}
+  .btn-red:hover{background:#8f2c22}
+  .btn-line{border-color:var(--hair-2);color:var(--ink)}
+  .btn-line:hover{background:rgba(21,18,14,.05)}
+  .btn-sm{padding:8px 13px;font-size:12.5px}
+  .menu{display:none;background:none;border:1px solid var(--hair-2);border-radius:7px;padding:8px 10px;font-size:12px;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+
+  /* hero */
+  .hero{background:var(--ink);color:#ded5c6;position:relative;overflow:hidden;padding:clamp(44px,5.5vw,76px) 0 clamp(40px,5vw,64px)}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 8% 0%,rgba(168,134,60,.16),transparent 65%),
+      radial-gradient(600px 500px at 92% 100%,rgba(63,101,85,.18),transparent 70%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);
+  }
+  .hero-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,4vw,54px);align-items:center}
+  .hero h1{color:#f6f0e4;font-size:clamp(30px,3.6vw,50px);line-height:1.22;letter-spacing:-.045em}
+  .hero h1 em{font-style:normal;color:#d9b061}
+  .hero p.lede{color:#b7ab96;margin-top:18px;font-size:clamp(14.5px,1.1vw,16.5px);max-width:46ch;line-height:1.8}
+  .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .hero .cta .btn-line{border-color:rgba(247,243,234,.28);color:#eee6d6}
+  .hero .cta .btn-line:hover{background:rgba(247,243,234,.08)}
+  .hstats{display:grid;grid-template-columns:repeat(4,auto);gap:clamp(14px,2.4vw,34px);margin-top:34px;padding-top:22px;border-top:1px solid rgba(247,243,234,.14);justify-content:start}
+  .hstat b{display:block;font-family:var(--serif);font-size:clamp(20px,2vw,27px);color:#f6f0e4;line-height:1.1;letter-spacing:-.02em}
+  .hstat span{display:block;font-size:11.5px;color:#93876f;margin-top:5px;letter-spacing:.04em}
+
+  .hero-fig{margin:0}
+  .hero-fig .ba{aspect-ratio:4/3}
+  .fig-cap{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-top:12px;color:#a99d86;font-size:12px}
+  .fig-cap strong{display:block;color:#eee6d6;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+  .fig-cap .meta{white-space:nowrap;text-align:right;font-family:var(--mono);font-size:11px;line-height:1.7}
+
+  /* before/after component */
+  .ba{position:relative;overflow:hidden;background:#0d0f12;border-radius:10px;aspect-ratio:16/9;isolation:isolate;touch-action:pan-y;--p:50%}
+  .ba.card-ratio{aspect-ratio:5/4}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .ba .layer-after{position:absolute;inset:0}
+  .ba .layer-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0);transition:clip-path .06s linear}
+  .ba .divider{
+    position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:rgba(247,243,234,.92);
+    transform:translateX(-1px);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)
+  }
+  .ba .knob{
+    position:absolute;top:50%;left:var(--p);width:38px;height:38px;border-radius:50%;
+    transform:translate(-50%,-50%);background:rgba(247,243,234,.96);border:1px solid rgba(0,0,0,.18);
+    display:grid;place-items:center;color:var(--ink);font-size:12px;pointer-events:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.35)
+  }
+  .ba .knob span{display:flex;gap:3px;align-items:center}
+  .ba .tag{
+    position:absolute;bottom:12px;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    padding:4px 9px;border-radius:4px;background:rgba(13,15,18,.72);color:#f0e9da;pointer-events:none;backdrop-filter:blur(4px)
+  }
+  .ba .tag-b{left:12px}
+  .ba .tag-a{right:12px;background:rgba(168,55,42,.82)}
+  .ba input[type=range]{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;
+    -webkit-appearance:none;appearance:none;background:transparent;
+  }
+  .ba input[type=range]:focus-visible + .focusring,
+  .ba input[type=range]:focus-visible ~ .focusring{
+    opacity:1
+  }
+  .ba .focusring{position:absolute;inset:0;border:2px solid #d9b061;border-radius:10px;opacity:0;pointer-events:none}
+
+  /* sections */
+  section.part{padding:clamp(52px,6.5vw,88px) 0;position:relative}
+  .part-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+  .part-head h2{font-size:clamp(24px,2.7vw,34px)}
+  .part-head p{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:62ch}
+  .part-head .side{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+
+  .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+  .case{display:flex;flex-direction:column;gap:0;background:#fffdf8;border:1px solid var(--hair);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s}
+  .case:hover{border-color:var(--hair-2);box-shadow:0 18px 40px -30px rgba(21,18,14,.6);transform:translateY(-2px)}
+  .case .ba{border-radius:0}
+  .case-body{padding:16px 18px 18px}
+  .case-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+  .case-meta .yr{color:var(--red);font-weight:700}
+  .case-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--hair-2);display:inline-block}
+  .case h3{font-size:17px;margin:7px 0 6px;letter-spacing:-.02em;line-height:1.4}
+  .case p{font-size:13px;color:var(--muted);line-height:1.7}
+  .case .link{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12px;font-weight:650;color:var(--red);border-bottom:1px solid rgba(168,55,42,.3);padding-bottom:1px}
+  .case .link:hover{color:#7f281e}
+
+  .note-strip{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12.5px;margin-top:18px}
+  .note-strip b{color:var(--ink);font-weight:700}
+
+  /* timeline */
+  .tl{background:linear-gradient(180deg,var(--paper-2),var(--paper));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .rail-scroll{overflow-x:auto;overflow-y:hidden;padding:6px 0 14px;-webkit-overflow-scrolling:touch}
+  .rail{display:flex;align-items:flex-end;gap:6px;min-width:760px;height:170px;padding-bottom:2px}
+  .yr-btn{
+    flex:1 1 0;min-width:44px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;
+    background:none;border:none;padding:0;cursor:pointer;font-family:var(--sans);color:var(--muted);height:100%;
+  }
+  .yr-btn .col{
+    width:100%;max-width:52px;border-radius:3px 3px 0 0;background:rgba(21,18,14,.13);
+    transition:background .18s,transform .18s;transform-origin:bottom;
+  }
+  .yr-btn:hover .col{background:rgba(21,18,14,.26)}
+  .yr-btn[aria-pressed="true"] .col{background:var(--red)}
+  .yr-btn .n{font-family:var(--mono);font-size:10.5px;color:var(--dim);order:-1}
+  .yr-btn[aria-pressed="true"] .n{color:var(--red);font-weight:700}
+  .yr-btn .y{font-family:var(--mono);font-size:11px;letter-spacing:.02em;padding-bottom:6px;border-top:1px solid var(--hair);width:100%;text-align:center;padding-top:6px}
+  .yr-btn[aria-pressed="true"] .y{color:var(--ink);font-weight:700}
+
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 20px}
+  .fchip{
+    border:1px solid var(--hair-2);background:transparent;color:var(--muted);border-radius:999px;
+    padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:.18s
+  }
+  .fchip:hover{border-color:var(--ink);color:var(--ink)}
+  .fchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f8f4ec}
+
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .list-head h3{font-size:19px}
+  .list-head span{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;border-top:1px solid var(--hair)}
+  .row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--hair);transition:background .15s}
+  .row:hover{background:rgba(21,18,14,.03)}
+  .row .y{font-family:var(--mono);font-size:11.5px;color:var(--red);font-weight:700;min-width:38px}
+  .row .t{font-size:14px;color:var(--ink);line-height:1.5;letter-spacing:-.01em;min-width:0}
+  .row .t small{display:block;color:var(--dim);font-size:11.5px;font-weight:400;margin-top:2px;font-family:var(--sans)}
+  .row .go{font-size:12px;color:var(--dim);white-space:nowrap}
+  .row:hover .go{color:var(--red)}
+  .empty{padding:26px 0;color:var(--muted);font-size:13.5px}
+
+  /* types */
+  .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .type{border:1px solid var(--hair);border-radius:10px;padding:18px;background:#fffdf8;position:relative;overflow:hidden}
+  .type b{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:16px;color:var(--ink)}
+  .type b i{font-family:var(--mono);font-size:11px;font-style:normal;color:var(--red);font-weight:700}
+  .type p{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .type .cnt{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  /* method */
+  .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
+  .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
+  .stack div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 2px;border-bottom:1px solid var(--hair);font-size:13px}
+  .stack dt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+  .stack dd{margin:0;color:var(--body)}
+  .feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+  .feat li{font-size:13px;color:var(--body);display:grid;grid-template-columns:auto 1fr;gap:10px;line-height:1.65}
+  .feat li::before{content:"";width:6px;height:6px;background:var(--gold);margin-top:8px;border-radius:1px;transform:rotate(45deg)}
+
+  /* source */
+  .source{background:var(--ink);color:#c9bfad;padding:clamp(44px,5vw,64px) 0}
+  .source h2{color:#f6f0e4}
+  .source .grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(20px,3vw,40px)}
+  .source p{font-size:13px;line-height:1.85;color:#a89c87}
+  .source h4{color:#e6dccb;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+  .source a{color:#d9b061;border-bottom:1px solid rgba(217,176,97,.3);padding-bottom:1px}
+  .source a:hover{color:#f0d6a0}
+  .source ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+
+  footer{background:#0f0d0a;color:#8b8271;padding:30px 0;font-size:12px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot .links{display:flex;gap:16px;flex-wrap:wrap}
+  .foot a:hover{color:#d9b061}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .gal{grid-template-columns:minmax(0,1fr)}
+    .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .method{grid-template-columns:minmax(0,1fr)}
+    .source .grid{grid-template-columns:minmax(0,1fr)}
+    .rows{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wrap{width:calc(100% - 32px)}
+    .nav{display:none}
+    .nav.open{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--hair);padding:10px 12px}
+    .menu{display:inline-flex}
+    .top-act .btn-line{display:none}
+    .brand small{display:none}
+    .brand{font-size:14px;white-space:nowrap;gap:9px}
+    .brand .seal{width:30px;height:30px;font-size:13px}
+    .rail-scroll{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+    .hstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+    .hero .cta .btn{flex:1 1 auto;justify-content:center}
+    .fig-cap{flex-direction:column;gap:6px}
+    .fig-cap .meta{text-align:left}
+    .types{grid-template-columns:minmax(0,1fr)}
+    .feat{grid-template-columns:minmax(0,1fr)}
+    .stack div{grid-template-columns:96px 1fr;gap:10px}
+    .ba .knob{width:32px;height:32px}
+    .ba .tag{font-size:9.5px;bottom:8px;padding:3px 7px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+  @media print{.reveal{opacity:1 !important;transform:none !important}.top{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="기록유산 복원 아카이브 홈">
+      <span class="seal" aria-hidden="true">復</span>
+      <span>기록유산 복원 아카이브<small>Archives Restoration Korea</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 섹션">
+      <a href="#compare">복원 전후</a>
+      <a href="#timeline">타임라인</a>
+      <a href="#types">복원 유형</a>
+      <a href="#method">아카이브 소개</a>
+    </nav>
+    <div class="top-act">
+      <a class="btn btn-line btn-sm" href="https://github.com/changgi/archives-restore-kr">GitHub</a>
+      <a class="btn btn-solid btn-sm" href="https://projectrestore.vercel.app" target="_blank" rel="noopener">사례 탐색 ↗</a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">메뉴</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker onDark">국가기록원 복원 사업 · 2009–2025</p>
+        <h1 style="margin-top:14px">훼손된 기록이,<br><em>다시 읽히는</em> 순간</h1>
+        <p class="lede">
+          찢기고 얼룩지고 바스라진 종이와 필름이 원래의 모습을 되찾습니다.
+          복원 전과 후를 같은 자리에서 겹쳐 보며, 기록이 살아나는 과정을 직접 확인하세요.
+        </p>
+        <div class="cta">
+          <a class="btn btn-red" href="#compare">복원 전후 비교하기</a>
+          <a class="btn btn-line" href="https://projectrestore.vercel.app" target="_blank" rel="noopener">전체 45건 탐색 ↗</a>
+        </div>
+        <div class="hstats">
+          <div class="hstat"><b>45</b><span>복원 사례</span></div>
+          <div class="hstat"><b>33</b><span>요청 기관</span></div>
+          <div class="hstat"><b>14</b><span>개 연도</span></div>
+          <div class="hstat"><b>13</b><span>개 언어</span></div>
+        </div>
+      </div>
+
+      <figure class="hero-fig">
+        <div class="ba" id="heroBa" style="--p:50%">
+          <div class="layer-after"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-2.jpg" alt="복원 후 — 대정팔년 보안법 사건 석천 검사(1919)" fetchpriority="high"></div>
+          <div class="layer-before"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-1.jpg" alt="복원 전 — 대정팔년 보안법 사건 석천 검사(1919)"></div>
+          <span class="divider" aria-hidden="true"></span>
+          <span class="knob" aria-hidden="true"><span>◀ ▶</span></span>
+          <span class="tag tag-b">복원 전</span>
+          <span class="tag tag-a">복원 후</span>
+          <span class="focusring" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="대정팔년 보안법 사건 석천 검사 복원 전후 비교 슬라이더">
+        </div>
+        <figcaption class="fig-cap">
+          <span><strong>대정팔년 보안법 사건 석천 검사(1919)</strong>함경도 3.1운동 참여자들에 대한 일본 검사의 수사 문서</span>
+          <span class="meta">민주인권기념관<br>2025 · 복원 · 1건 234매</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part" id="compare">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">Before &amp; After</p>
+          <h2 style="margin-top:10px">겹쳐 보면 보이는 것</h2>
+          <p>가운데 손잡이를 좌우로 움직이면 복원 전과 후가 같은 위치에서 겹쳐집니다. 다친 자리, 되살아난 글자, 되찾은 색을 비교해 보세요.</p>
+        </div>
+        <span class="side">6건 · 실측 이미지</span>
+      </div>
+      <div class="gal" id="gal"></div>
+      <p class="note-strip"><b>안내</b> 이미지는 국가기록원이 공개한 복원 사업 기록물입니다. 각 카드의 ‘사례 보기’를 누르면 원문과 상세 정보를 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="part tl" id="timeline">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">2009 — 2025</p>
+          <h2 style="margin-top:10px">시간의 흐름으로 보기</h2>
+          <p>막대 높이는 그해 복원 사업 건수입니다. 연도를 누르면 해당 연도의 사례가 아래에 펼쳐집니다.</p>
+        </div>
+        <span class="side">44건 · 연도 확인분</span>
+      </div>
+      <div class="rail-scroll reveal">
+        <div class="rail" id="rail" role="group" aria-label="연도별 복원 사례 수"></div>
+      </div>
+      <div class="filters reveal" role="group" aria-label="유형 필터">
+        <button class="fchip" data-cat="all" aria-pressed="true">전체</button>
+        <button class="fchip" data-cat="종이류" aria-pressed="false">종이류</button>
+        <button class="fchip" data-cat="시청각" aria-pressed="false">시청각</button>
+      </div>
+      <div class="list-head reveal">
+        <h3 id="listTitle">전체 사례</h3>
+        <span id="listCount">44건</span>
+      </div>
+      <div class="rows reveal" id="rows"></div>
+    </div>
+  </section>
+
+  <section class="part" id="types">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">Treatment Types</p>
+          <h2 style="margin-top:10px">어떤 방식으로 되살렸나</h2>
+          <p>같은 ‘복원’이라도 원본의 상태와 활용 목적에 따라 방식이 다릅니다. 국가기록원이 기록한 지원 유형별 분포입니다.</p>
+        </div>
+        <span class="side">7개 유형</span>
+      </div>
+      <div class="types" id="typeGrid"></div>
+    </div>
+  </section>
+
+  <section class="part" id="method" style="background:linear-gradient(180deg,var(--paper),var(--paper-2))">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">About the Archive</p>
+          <h2 style="margin-top:10px">공개된 표를, 탐색하는 경험으로</h2>
+          <p>국가기록원이 공개한 복원 사업 표를 사례·이미지·연도 단위로 다시 엮은 비영리 아카이브입니다. 원문은 언제나 국가기록원에 있습니다.</p>
+        </div>
+        <span class="side">Next.js 16 · Supabase · Vercel</span>
+      </div>
+      <div class="method">
+        <div class="reveal">
+          <h4 class="kicker" style="margin-bottom:14px">만든 방식</h4>
+          <dl class="stack" style="margin:0">
+            <div><dt>Framework</dt><dd>Next.js 16 App Router · React 19 · TypeScript</dd></div>
+            <div><dt>Data</dt><dd>Supabase PostgreSQL — 사례·기관·이미지·전시·영상 스키마</dd></div>
+            <div><dt>UI</dt><dd>Tailwind CSS 4 · Framer Motion · 직접 만든 비교 슬라이더</dd></div>
+            <div><dt>Media</dt><dd>next/image 최적화 · 자체 호스팅 교육 영상 8편 · 다국어 더빙</dd></div>
+            <div><dt>Delivery</dt><dd>GitHub Actions 빌드 → Vercel prebuilt 배포</dd></div>
+            <div><dt>Access</dt><dd>키보드·스크린리더 대응, 13개 언어 UI, PWA 설치</dd></div>
+          </dl>
+        </div>
+        <div class="reveal">
+          <h4 class="kicker" style="margin-bottom:14px">아카이브가 하는 일</h4>
+          <ul class="feat">
+            <li>복원 전후를 겹쳐 보는 드래그 비교 슬라이더</li>
+            <li>45건 사례의 검색·연도·기관·유형 필터</li>
+            <li>기획전시 4편 — 이야기로 읽는 복원</li>
+            <li>보존교육 영상 8편과 구간별 자막</li>
+            <li>연도별 사례를 한눈에 보는 타임라인</li>
+            <li>갤러리 뷰와 전체 화면 라이트박스</li>
+            <li>기관·유형 기준 관련 사례 추천</li>
+            <li>13개 언어 UI와 자동 번역 안내</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="source">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <p class="kicker onDark">Source &amp; Principle</p>
+          <h2 style="margin-top:10px;font-size:clamp(22px,2.4vw,30px)">기록은 국가기록원에,<br>탐색은 이 아카이브에서</h2>
+          <p style="margin-top:14px">이 아카이브는 국가기록원이 공개한 복원 지원 사업 정보와 이미지를 바탕으로 만든 비영리 프로젝트입니다. 원본과 공식 해설은 국가기록원 누리집에서 확인하실 수 있습니다.</p>
+          <p style="margin-top:12px"><a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원 누리집 ↗</a></p>
+        </div>
+        <div>
+          <h4>바로가기</h4>
+          <ul>
+            <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 아카이브 (Vercel)</a></li>
+            <li><a href="https://projectrestore.vercel.app/timeline" target="_blank" rel="noopener">타임라인</a></li>
+            <li><a href="https://projectrestore.vercel.app/stories" target="_blank" rel="noopener">기획전시</a></li>
+            <li><a href="https://projectrestore.vercel.app/learn" target="_blank" rel="noopener">보존교육</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">GitHub 저장소</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>문서</h4>
+          <ul>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/TECHNICAL.md">기술서</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/PLAN.md">계획서</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/BUILD.md">구축 가이드</a></li>
+            <li><a href="https://changgi.github.io/archives-restore-kr/">GitHub Pages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</span>
+    <span class="links">
+      <a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원</a>
+      <a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 사이트</a>
+      <a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </div>
+</footer>
+
+<script id="caseData" type="application/json">[{"t":"「보성교우회보 창간호」(1921), 「신흥청년 창간호」(1924)","y":2025,"o":"가천박물관","s":"복원","c":"종이류","q":"2건 33매","d":"일제강점기 교육기관과 학생 활동을 보여주는 동문회 회보","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/5-1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/5-1-2.jpg","id":"6d26fe1b-ba03-43fb-a7d5-bedc0778fc3a"},{"t":"김수근 건축가 설계도 작품집(1965)","y":2025,"o":"서울특별시교육청","s":"복원","c":"종이류","q":"1건 21매","d":"건축 설계가의 원본 설계도로 설계 방법론을 보여주는 작품집","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/4-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/4-2.jpg","id":"9f088492-aaff-4a51-b01d-6800656f0dac"},{"t":"대정팔년 보안법 사건 석천 검사(1919)","y":2025,"o":"민주인권기념관","s":"복원","c":"종이류","q":"1건 234매","d":"함경도 3.1운동 참여자들에 대한 일본 검사의 수사 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-2.jpg","id":"5e971e48-2ee0-4cd4-b75f-c8f7adc0e533"},{"t":"박진 동지중추부사 임명 교지(1593) 등","y":2025,"o":"파주시 중앙도서관","s":"복원","c":"종이류","q":"9건 14매","d":"조선시대 박진 장군에게 발급된 공식 임명 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/2-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/2-2.jpg","id":"fcf7a5bd-dd99-40e6-8fa9-1ab6d3aab62f"},{"t":"여운형 친필 문서 및 편지 등(1980~1940년대)","y":2025,"o":"몽양기념관","s":"복원","c":"종이류","q":"31건 90매","d":"독립운동가의 개인 서신 및 문서, 독립운동 시기의 기록","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/3-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/3-2.jpg","id":"f2adbe01-35a9-4e4d-a34c-d79efff8818f"},{"t":"한국아동만화자율위원회 심의 장부(1967~1968)","y":2025,"o":"한국웹툰산업협회 한국만화박물관","s":"복원","c":"종이류","q":"1건 101매","d":"군사정권 시기 출판물 사전심의 승인을 기록한 검열 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/6-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/6-2.jpg","id":"28146fac-1fdd-45fc-b396-9aef63ae9bf0"},{"t":"함평고구마 사건 경과 보고(1977) 등","y":2025,"o":"민주화운동기념사업회","s":"복원","c":"종이류","q":"3건 28매","d":"1977년 농민운동 문서로 농업 사기와 활동가 대응을 상세히 기록","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/7-1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/7-1-2.jpg","id":"23642010-f612-486a-99eb-6c6673493ae3"},{"t":"나운규 감독 사진첩(1930년대)","y":2024,"o":"영화진흥위원회","s":"복원","c":"종이류","q":"1건 44매","d":"감독이 직접 편집한 영화 제작 사진이 담긴 스크랩북","b":"https://www.archives.go.kr/next/images/site2/archives_restore/36-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/36-02.jpg","id":"7179763d-dc88-4aac-88ff-f63e6eaf0a19"},{"t":"로제타 셔우드 홀의 두루마리 기행편지(1890)","y":2024,"o":"양화진외국인선교사기념관","s":"복원","c":"종이류","q":"2건","d":"의료 선교사의 1890년 조선 여행을 기록한 서신으로, 초기 의료 선교 활동을 상세히 기술한 기록물","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/8-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/8-2.jpg","id":"348fdbca-6161-4a4d-8903-d87828be870d"},{"t":"안종화 한국영화 40년 약사(1940년대)","y":2024,"o":"영화진흥위원회","s":"복원","c":"종이류","q":"1건 135매","d":"1922~1948년 한국 영화산업 연대기를 기록한 유일본 친필 원고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/37-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/37-02.jpg","id":"692be8c0-0abf-4977-818d-b1a2dc3d8529"},{"t":"연행음청 곤(1737~1805)","y":2024,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 22매","d":"출판본에 없는 여행기 부분을 포함한 친필 초고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/38-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/38-02.jpg","id":"8df66a1d-c838-49e6-aa5d-416685a41f87"},{"t":"열차운행계획표(1953)","y":2024,"o":"철도박물관","s":"복원","c":"종이류","q":"1건 21매","d":"한국전쟁 후 전국 열차 운행을 보여주는 철도 시간표","b":"https://www.archives.go.kr/next/images/contents/train/main_train_before.jpg","a":"https://www.archives.go.kr/next/images/contents/train/main_train_after.jpg","id":"234ffca0-7d45-4107-84c9-2afa01b23c94"},{"t":"열하피서록(1737~1805)","y":2024,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 30매","d":"사상가의 지적 여정과 수정 과정을 기록한 친필 원고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/39-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/39-02.jpg","id":"5aba3daa-2b43-44d2-956b-a98d981fd066"},{"t":"운수지(1675)","y":2024,"o":"임실군청","s":"복원","c":"종이류","q":"1건 98매","d":"17세기 사찬 지지(地誌)로 희귀한 한글 시가와 지역사를 포함","b":"https://www.archives.go.kr/next/images/site2/archives_restore/35-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/35-02.jpg","id":"c85399d5-d108-434b-8036-d0b8a68ba488"},{"t":"미사일록(1896~1897)","y":2023,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 33매","d":"외교관의 1896~1897년 미국 대사관 활동을 기록한 일기","b":"https://www.archives.go.kr/next/images/contents/35-01.jpg","a":"https://www.archives.go.kr/next/images/contents/35-02.jpg","id":"74b0eea6-c896-4978-ad6d-54a1946382c5"},{"t":"일동장유가(1877년 필사/1897년 7월 2일 성책)","y":2023,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"2건 93매","d":"외교관의 1763~1764년 일본 사행을 기록한 한글 서사시","b":"https://www.archives.go.kr/next/images/contents/36-01.jpg","a":"https://www.archives.go.kr/next/images/contents/36-02.jpg","id":"5ac3fb08-cbd6-49ac-be93-6ab12808b062"},{"t":"김수연 홍패(1434) 및 김호인 교지(1450)","y":2022,"o":"김해김씨 개인소장","s":"복원","c":"종이류","q":"2건 2점","d":"15세기 무관에 대한 공식 임명 문서","b":"https://www.archives.go.kr/next/images/contents/33-01.jpg","a":"https://www.archives.go.kr/next/images/contents/33-02.jpg","id":"90282986-4a4b-4f1c-b2f0-daf4d58582dd"},{"t":"김승태만세운동가(1919~1920)","y":2022,"o":"김해시청","s":"복원","c":"종이류","q":"1건","d":"아들의 독립운동과 가족 박해에 대한 어머니의 직접 기록","b":"https://www.archives.go.kr/next/images/contents/25-01.jpg","a":"https://www.archives.go.kr/next/images/contents/25-02.jpg","id":"13f44984-b7d5-406d-92a0-101fe13b3e6c"},{"t":"백조 창간호(1922)","y":2022,"o":"녹악 홍사용문학관","s":"복원·복제","c":"종이류","q":"1건 144매","d":"독립 이후 문학운동을 대표하는 최초의 순수문학 잡지","b":"https://www.archives.go.kr/next/images/contents/34-01.jpg","a":"https://www.archives.go.kr/next/images/contents/34-02.jpg","id":"0f79ff1b-2a36-4d38-bcdd-5d250050303b"},{"t":"이한열 열사 관련 기록물(1980년대)","y":2021,"o":"이한열기념관","s":"복원·복제","c":"종이류","q":"21건 108매","d":"학생 운동가의 민주화운동 참여를 기록한 개인 기록물","b":"https://www.archives.go.kr/next/images/contents/28-01.jpg","a":"https://www.archives.go.kr/next/images/contents/28-02.jpg","id":"643d8a9f-82d0-48f8-964a-056053387234"},{"t":"이한열 열사 관련 기록물(시청각)","y":2021,"o":"이한열기념관","s":"디지털화·디지털복원","c":"시청각","q":"사진 16점, 오디오 1점","d":"학생 민주화 운동가의 삶을 기록한 사진 및 오디오 기록물","b":"https://www.archives.go.kr/next/images/contents/29-01.jpg","a":"https://www.archives.go.kr/next/images/contents/29-02.jpg","id":"7d34f28c-5c02-4909-a07b-ca1704024dfb"},{"t":"말의 소리(1914)","y":2020,"o":"한글학회","s":"복원·복제","c":"종이류","q":"1건","d":"민족주의 언어학을 촉진한 최초의 근대 한국어 음운학 연구","b":"https://www.archives.go.kr/next/images/contents/24-01.jpg","a":"https://www.archives.go.kr/next/images/contents/24-02.jpg","id":"daf04708-b620-428e-8583-5685d498baa1"},{"t":"\"새마을 새인천\" LP판(인천광역시)","y":2018,"o":"인천광역시","s":"보존처리·디지털화·오디오복원","c":"시청각","q":"1건","d":"오디오 복원과 함께 디지털화된 시 찬가 비닐 레코드","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F22-02.jpg","id":"0b92e599-5fb3-44ee-a86a-27056eecf614"},{"t":"1930년대 생산 유리부착 사진인화지(부산광역시)","y":2018,"o":"부산광역시","s":"보존처리·디지털화","c":"시청각","q":"5건","d":"전문적인 분리 작업과 고해상도 스캐닝이 필요한 유리 부착 사진","b":"https://www.archives.go.kr/next/images/contents/19-01.jpg","a":"https://www.archives.go.kr/next/images/contents/19-02.jpg","id":"aadd3942-921b-4dc1-b456-3cd1dd729086"},{"t":"국민보, 대한독립선언서 등 4건","y":2018,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"4건","d":"탈산처리를 통해 안정화된 역사적으로 중요한 독립 시기 출판물","b":"https://www.archives.go.kr/next/images/contents/02-01.jpg","a":"https://www.archives.go.kr/next/images/contents/02-02.jpg","id":"cda4ddb7-a6a4-42fe-8a5e-968e7fd22336"},{"t":"극비문서(영업선 기타 철거전용계획)(1944년)","y":2018,"o":"철도박물관","s":"복원·복제","c":"종이류","q":"1건","d":"일제 전시 철도 시설 변경 계획","b":"https://www.archives.go.kr/next/images/contents/04-01.jpg","a":"https://www.archives.go.kr/next/images/contents/04-02.jpg","id":"0641abfa-6646-4e12-93f6-0f8b43b7679c"},{"t":"서울시립미술관 소장 작품","y":2018,"o":"서울시립미술관","s":"보존처리·디지털화","c":"시청각","q":"3건","d":"전문적인 보존 처리와 디지털 기록이 필요한 현대 멀티미디어 예술작품","b":"https://www.archives.go.kr/next/images/contents/20-01.jpg","a":"https://www.archives.go.kr/next/images/contents/20-02.jpg","id":"6f783ce1-3209-4f8d-a17e-87a0b22f8619"},{"t":"원우전 作 무대스케치(1920~60년대) 등 2건","y":2018,"o":"한국예술위원회","s":"복제","c":"종이류","q":"2건","d":"선구적 무대 디자이너의 컬러 제작 스케치로 연극사를 기록","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F14-02.jpg","id":"1b294789-d4e4-43e9-9d13-75d1eb8e7823"},{"t":"황성신문(1908년)","y":2018,"o":"충청북도","s":"복원·복제","c":"종이류","q":"1건","d":"반외세 감정과 근대화를 기록한 식민지 이전 민족주의 신문","b":"https://www.archives.go.kr/next/images/contents/03-01.jpg","a":"https://www.archives.go.kr/next/images/contents/03-02.jpg","id":"096d7449-3c68-4b72-828e-9a59876c4890"},{"t":"서울교통공사 1호선 지질·토목 현장공사 사진기록(1970년대)","y":2017,"o":"서울교통공사","s":"복원·복제","c":"시청각","q":"1건 92매","d":"색보정 및 아카이브 복원을 거쳐 디지털화된 지하철 건설 기록","b":"https://www.archives.go.kr/next/images/contents/23-01.jpg","a":"https://www.archives.go.kr/next/images/contents/23-02.jpg","id":"929daf8b-8c7e-4506-878b-ecc69e153b6f"},{"t":"세월호 수습기록물 응급복구","y":2017,"o":"세월호 선체조사위원회·국립과학수사연구원","s":"응급복구","c":"종이류","q":"113건","d":"법의학 분석과 증거 보존을 위해 복원된 수침 기록물","b":"https://www.archives.go.kr/next/images/contents/01-01.jpg","a":"https://www.archives.go.kr/next/images/contents/01-02.jpg","id":"2fceee9a-b662-49ee-95de-a4299682bb95"},{"t":"손기정 민족의 제전 기록영화(1936년)","y":2017,"o":"손기정기념관","s":"복원·복제","c":"시청각","q":"1건","d":"열화된 필름으로부터 복원된 한국 마라토너가 출연한 올림픽 다큐멘터리 영화","b":"https://www.archives.go.kr/next/images/contents/22-01.jpg","a":"https://www.archives.go.kr/next/images/contents/22-02.jpg","id":"5e890086-87d0-490c-9111-cfe8be5b4a8e"},{"t":"안중근 단지 혈서 엽서(1909년)","y":2015,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"1건","d":"독립 의사가 피로 쓴 친필 메시지","b":"https://www.archives.go.kr/next/images/contents/05-01.jpg","a":"https://www.archives.go.kr/next/images/contents/05-02.jpg","id":"cff93875-a6a6-494a-a5b8-55c92b35d0d9"},{"t":"조선말 큰사전 편찬원고 여·ㅎ편(1929~42년)","y":2015,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"2건","d":"일본어 동화정책에 저항한 친필 사전 편찬 원고","b":"https://www.archives.go.kr/next/images/contents/06-01.jpg","a":"https://www.archives.go.kr/next/images/contents/06-02.jpg","id":"979cb077-0a95-4716-88e4-4b3eff41a415"},{"t":"최초 여류비행사 및 부비항원 임명장 등(1926~29년)","y":2015,"o":"숭의여자고등학교","s":"복원·복제","c":"종이류","q":"5건","d":"한국 최초 여성 비행사 권기옥의 항공 자격증 기록","b":"https://www.archives.go.kr/next/images/contents/07-01.jpg","a":"https://www.archives.go.kr/next/images/contents/07-02.jpg","id":"9dc37b42-b375-47d0-89ee-51924c2fdd20"},{"t":"신제여지전도(1844년), 해좌전도(19C중엽)","y":2013,"o":"독도박물관","s":"복원·복제","c":"종이류","q":"2건","d":"독도와 영해를 정확히 묘사한 한일 역사 지도","b":"https://www.archives.go.kr/next/images/contents/08-01.jpg","a":"https://www.archives.go.kr/next/images/contents/08-02.jpg","id":"631fa4c1-75a4-4084-afa7-deafa28bf3f0"},{"t":"지도구역일람도(1936년), 대한전도(1899년) 등","y":2012,"o":"독립기념관","s":"복원","c":"종이류","q":"5건","d":"영토 주장을 뒷받침하는 독도가 정확히 표기된 일본 군사 지도","b":"https://www.archives.go.kr/next/images/contents/09-01.jpg","a":"https://www.archives.go.kr/next/images/contents/09-02.jpg","id":"b253222a-26a3-4b3c-a353-82308a57ff68"},{"t":"3.1독립선언서(1919년)","y":2011,"o":"민주인권기념관","s":"복원·복제","c":"종이류","q":"1건","d":"3.1 시위 때 배포된 원본 독립선언서","b":"https://www.archives.go.kr/next/images/contents/11-01.jpg","a":"https://www.archives.go.kr/next/images/contents/11-02.jpg","id":"9696e8c4-4a26-43cd-95ff-4ebbe1ff38d5"},{"t":"4.19의거 관련 신문(1960년) 등","y":2011,"o":"고려대학교 박물관","s":"복원·복제","c":"종이류","q":"2건","d":"1960년 권위주의에 대항한 학생 봉기를 다룬 당시 신문 보도","b":"https://www.archives.go.kr/next/images/contents/12-01.jpg","a":"https://www.archives.go.kr/next/images/contents/12-02.jpg","id":"700e8d73-cae6-4d0c-a57c-cd71f113de97"},{"t":"안정나씨 묘 출토 한글편지(15C말)","y":2011,"o":"대전역사박물관","s":"복원","c":"종이류","q":"3건","d":"1490년 이전으로 추정되는 가장 오래된 한글 편지, 묘에서 출토","b":"https://www.archives.go.kr/next/images/contents/10-01.jpg","a":"https://www.archives.go.kr/next/images/contents/10-02.jpg","id":"6bc98991-69ac-491e-a736-c9c61b204259"},{"t":"3.1독립선언서(1919년), 도산 안창호 일기(1920년) 등","y":2010,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"16건","d":"다양한 독립선언서 판본과 저명한 독립운동가의 일기","b":"https://www.archives.go.kr/next/images/contents/13-01.jpg","a":"https://www.archives.go.kr/next/images/contents/13-02.jpg","id":"ea44a89f-a1e3-48db-87ca-ad6384ba780f"},{"t":"영조정순후가례도감의궤(1759년)","y":2010,"o":"서울대학교 규장각한국학연구원","s":"복제","c":"종이류","q":"1건","d":"UNESCO 등재 왕실 혼례 의식 문서로 궁중 의전을 기록","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F14-02.jpg","id":"2dc68c8c-ede3-4be7-b74d-629892897551"},{"t":"동아일보 창간호(1920년) 및 일장기 말소지면(1936년)","y":2009,"o":"동아일보사","s":"복원","c":"종이류","q":"1건","d":"한국 신문사가 올림픽 사진에서 일장기를 은밀히 제거한 저항의 기록","b":"https://www.archives.go.kr/next/images/contents/14-01.jpg","a":"https://www.archives.go.kr/next/images/contents/14-02.jpg","id":"e25b229c-e095-4f1b-bfaf-db765e6fe990"},{"t":"신정만국전도(新訂萬國全圖)(1810년)","y":2009,"o":"서울대학교 도서관","s":"복원","c":"종이류","q":"1건","d":"동해를 한국해(Korean Sea)로 표기한 1810년 일본 공식 지도","b":"https://www.archives.go.kr/next/images/contents/15-01.jpg","a":"https://www.archives.go.kr/next/images/contents/15-02.jpg","id":"f7cf7409-fdc1-4a66-82da-2e3aec74bb3d"}]</script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var CASES = [];
+  try { CASES = JSON.parse($("caseData").textContent); } catch (e) { CASES = []; }
+
+  /* ---------- menu ---------- */
+  var menuBtn = $("menuBtn"), nav = $("nav");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* ---------- reveal ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  function revealAll() {
+    Array.prototype.forEach.call(reveals, function (el) { el.classList.add("in"); });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+    window.setTimeout(revealAll, 6000);
+  } else { revealAll(); }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function caseUrl(id) { return "https://projectrestore.vercel.app/cases/" + id; }
+
+  /* ---------- before/after sliders ---------- */
+  function bindSlider(root) {
+    var range = root.querySelector("input[type=range]");
+    if (!range) return;
+    var set = function (v) { root.style.setProperty("--p", v + "%"); };
+    set(Number(range.value));
+    range.addEventListener("input", function () { set(Number(range.value)); });
+    /* 드래그(포인터)로도 조절 */
+    var dragging = false;
+    var fromEvent = function (e) {
+      var r = root.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      var p = Math.max(0, Math.min(100, (x / r.width) * 100));
+      range.value = String(p);
+      set(p);
+    };
+    root.addEventListener("pointerdown", function (e) {
+      if (e.target === range) return; /* 네이티브 range가 처리 */
+      dragging = true;
+      root.setPointerCapture && root.setPointerCapture(e.pointerId);
+      fromEvent(e);
+    });
+    root.addEventListener("pointermove", function (e) { if (dragging) fromEvent(e); });
+    root.addEventListener("pointerup", function () { dragging = false; });
+    root.addEventListener("pointercancel", function () { dragging = false; });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ba"), bindSlider);
+
+  /* ---------- featured gallery ---------- */
+  var FEATURED = [
+    "함평고구마 사건 경과 보고(1977) 등",
+    "로제타 셔우드 홀의 두루마리 기행편지(1890)",
+    "손기정 민족의 제전 기록영화(1936년)",
+    "안중근 단지 혈서 엽서(1909년)",
+    "김수연 홍패(1434) 및 김호인 교지(1450)",
+    "열차운행계획표(1953)"
+  ];
+  var gal = $("gal");
+  if (gal) {
+    var html = "";
+    FEATURED.forEach(function (title, i) {
+      var c = CASES.filter(function (x) { return x.t === title; })[0];
+      if (!c) return;
+      var label = title.replace(/\s*등$/, "");
+      html += '<article class="case reveal">' +
+        '<div class="ba card-ratio" style="--p:' + (i % 2 ? 45 : 55) + '%">' +
+        (c.a ? '<div class="layer-after"><img src="' + esc(c.a) + '" alt="복원 후 — ' + esc(label) + '" loading="lazy" decoding="async"></div>' : "") +
+        (c.b ? '<div class="layer-before"><img src="' + esc(c.b) + '" alt="복원 전 — ' + esc(label) + '" loading="lazy" decoding="async"></div>' : "") +
+        '<span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true"><span>◀ ▶</span></span>' +
+        '<span class="tag tag-b">복원 전</span><span class="tag tag-a">복원 후</span><span class="focusring" aria-hidden="true"></span>' +
+        '<input type="range" min="0" max="100" value="' + (i % 2 ? 45 : 55) + '" step="0.5" aria-label="' + esc(label) + ' 복원 전후 비교 슬라이더">' +
+        '</div>' +
+        '<div class="case-body">' +
+        '<div class="case-meta"><span class="yr">' + esc(c.y) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.o) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.s) + '</span></div>' +
+        '<h3>' + esc(label) + '</h3>' +
+        '<p>' + esc(c.d || "") + '</p>' +
+        '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">사례 보기 ↗</a>' +
+        '</div></article>';
+    });
+    gal.innerHTML = html;
+    Array.prototype.forEach.call(gal.querySelectorAll(".ba"), bindSlider);
+    if ("IntersectionObserver" in window) {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io2.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { io2.observe(el); });
+    } else {
+      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+    }
+  }
+
+  /* ---------- timeline ---------- */
+  var YEARS = [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+  var counts = {};
+  CASES.forEach(function (c) { if (c.y) counts[c.y] = (counts[c.y] || 0) + 1; });
+  var maxCount = Math.max.apply(null, Object.keys(counts).map(function (k) { return counts[k]; }).concat([1]));
+
+  var rail = $("rail");
+  var state = { year: null, cat: "all" };
+  if (rail) {
+    rail.innerHTML = YEARS.map(function (y) {
+      var n = counts[y] || 0;
+      var h = n ? Math.max(8, Math.round((n / maxCount) * 120)) : 3;
+      return '<button class="yr-btn" data-year="' + y + '" aria-pressed="false" aria-label="' + y + '년 ' + n + '건">' +
+        '<span class="col" style="height:' + h + 'px"></span>' +
+        '<span class="n">' + (n || "") + '</span>' +
+        '<span class="y">' + y + '</span></button>';
+    }).join("");
+    rail.addEventListener("click", function (e) {
+      var b = e.target.closest(".yr-btn");
+      if (!b) return;
+      var y = Number(b.dataset.year);
+      state.year = (state.year === y) ? null : y;
+      Array.prototype.forEach.call(rail.querySelectorAll(".yr-btn"), function (x) {
+        x.setAttribute("aria-pressed", Number(x.dataset.year) === state.year ? "true" : "false");
+      });
+      render();
+    });
+  }
+
+  var chips = document.querySelectorAll(".fchip");
+  Array.prototype.forEach.call(chips, function (ch) {
+    ch.addEventListener("click", function () {
+      state.cat = ch.dataset.cat;
+      Array.prototype.forEach.call(chips, function (x) { x.setAttribute("aria-pressed", x === ch ? "true" : "false"); });
+      render();
+    });
+  });
+
+  function render() {
+    var list = CASES.filter(function (c) {
+      if (state.year && c.y !== state.year) return false;
+      if (state.cat !== "all" && c.c !== state.cat) return false;
+      return true;
+    });
+    var rows = $("rows");
+    if (!rows) return;
+    $("listTitle").textContent = (state.year ? state.year + "년" : "전체") +
+      (state.cat === "all" ? " 사례" : " · " + state.cat);
+    $("listCount").textContent = list.length + "건";
+    if (!list.length) {
+      rows.innerHTML = '<p class="empty">조건에 맞는 사례가 없습니다. 다른 연도나 유형을 골라 보세요.</p>';
+      return;
+    }
+    rows.innerHTML = list.map(function (c) {
+      return '<a class="row" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' +
+        '<span class="y">' + esc(c.y || "—") + '</span>' +
+        '<span class="t">' + esc(c.t) + '<small>' + esc(c.o) + ' · ' + esc(c.s) + (c.q ? ' · ' + esc(c.q) : '') + '</small></span>' +
+        '<span class="go">보기 ↗</span></a>';
+    }).join("");
+  }
+  render();
+
+  /* ---------- types ---------- */
+  var TYPE_DESC = {
+    "복원": "훼손된 원본을 보존처리해 본래의 모습으로 되돌립니다.",
+    "복원·복제": "원본을 복원한 뒤 전시·활용을 위한 복제본을 함께 만듭니다.",
+    "복제": "원본의 추가 손상을 막기 위해 복제본 제작을 중심으로 진행합니다.",
+    "보존처리·디지털화": "물리적 보존처리와 고해상도 디지털화를 함께 수행합니다.",
+    "보존처리·디지털화·오디오복원": "보존처리·디지털화에 오디오 복원을 더한 사례입니다.",
+    "응급복구": "수침·훼손 직후 추가 손실을 막기 위한 긴급 안정화 작업입니다.",
+    "디지털화·디지털복원": "아날로그 매체를 디지털로 옮기고 영상을 복원합니다."
+  };
+  var tCount = {};
+  CASES.forEach(function (c) { if (c.s) tCount[c.s] = (tCount[c.s] || 0) + 1; });
+  var typesEl = $("typeGrid");
+  if (typesEl) {
+    typesEl.innerHTML = Object.keys(tCount).sort(function (a, b) { return tCount[b] - tCount[a]; }).map(function (k) {
+      return '<div class="type reveal"><b>' + esc(k) + ' <i>' + tCount[k] + '</i></b><p>' +
+        esc(TYPE_DESC[k] || "국가기록원이 기록한 지원 유형입니다.") + '</p>' +
+        '<div class="cnt">' + Math.round((tCount[k] / CASES.length) * 100) + '% of cases</div></div>';
+    }).join("");
+    if ("IntersectionObserver" in window) {
+      var io3 = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io3.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      Array.prototype.forEach.call(typesEl.querySelectorAll(".reveal"), function (el) { io3.observe(el); });
+    } else {
+      Array.prototype.forEach.call(typesEl.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -24,6 +24,7 @@
 
 <p align="center">
   <a href="https://projectrestore.vercel.app"><strong>Live Demo</strong></a> &middot;
+  <a href="https://changgi.github.io/archives-restore-kr/"><strong>Showcase</strong></a> &middot;
   <a href="https://github.com/changgi/archives-restore-kr"><strong>GitHub</strong></a> &middot;
   <a href="docs/PLAN.md"><strong>Plan</strong></a> &middot;
   <a href="docs/TECHNICAL.md"><strong>Technical Docs</strong></a> &middot;
@@ -35,7 +36,9 @@
 
 ## What is this?
 
-The National Archives of Korea publicly shares restoration case data across static HTML tables. This project transforms that data into a **museum-grade interactive experience** with before/after comparisons, exhibition-style storytelling, AI-analyzed video education, and real-time multilingual dubbing.
+The National Archives of Korea publicly shares restoration case data across static HTML tables.
+
+The **[showcase page](https://changgi.github.io/archives-restore-kr/)** (GitHub Pages) is a lightweight, dependency-free version of the experience: a draggable before/after slider over real restoration records, a 2009–2025 timeline, and treatment-type breakdowns — no build step required. This project transforms that data into a **museum-grade interactive experience** with before/after comparisons, exhibition-style storytelling, AI-analyzed video education, and real-time multilingual dubbing.
 
 > **45** restoration cases &middot; **4** curated exhibitions &middot; **8** educational videos &middot; **88** before/after images &middot; **13** languages &middot; **0** cost
 
