@@ -422,7 +422,9 @@
   .dx-budget .bd-head span{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--red);white-space:nowrap}
   .bd-rate{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
   .bd-rate label{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .bd-rate .bd-f{display:inline-flex;align-items:center;gap:6px;min-width:0}
   .bd-rate .bd-input{width:104px;flex:0 0 auto;font-family:var(--mono);font-size:12px;padding:6px 8px;text-align:right}
+  .bd-rate .bd-input-sm{width:64px}
   .bd-rate .u{font-size:9.5px;color:var(--dim);line-height:1.45;flex:1 1 140px;min-width:0}
   .bd-cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
   .bd-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:8px;background:#fffdf8;margin-bottom:9px}
@@ -1873,7 +1875,7 @@
     "이 시방서는 사전 검토용이며, 실제 처리 전 보존처리 전문가의 현장 상태 조사와 시료 시험을 거쳐 범위를 확정합니다."
   ];
 
-  var dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000 };
+  var dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000, matPct: 100 };
 
   /* 공수 배분 비중과 품목별 참고 단가 구간
      · MD_W: 본처리 인일을 공정별로 나눌 때 쓰는 표준 작업 부하 비중
@@ -1953,11 +1955,17 @@
     if (!v || isNaN(v)) v = 230000;
     return Math.max(50000, Math.min(1000000, Math.round(v)));
   }
+  function dxMatPctValue() {
+    var v = Number(dxState.matPct);
+    if (!v || isNaN(v)) v = 100;
+    return Math.max(50, Math.min(200, Math.round(v)));
+  }
   function dxRange(lo, hi) { return dxNum(Math.round(lo / 1000) * 1000) + "–" + dxNum(Math.round(hi / 1000) * 1000) + "원"; }
   function dxBudget(c) {
     var per = c.period;
     var qty = per.qty;
     var rate = dxRateValue();
+    var pct = dxMatPctValue();
     var wsum = 0;
     c.included.forEach(function (r) { wsum += (DX_MD_W[r.p.k] || 1); });
     var rows = [], used = 0;
@@ -1968,10 +1976,11 @@
         : +(per.workDays * w / wsum).toFixed(1);
       used = +(used + md).toFixed(1);
       var m = DX_MAT[r.p.k];
+      var uLo = Math.round(m.lo * pct / 100), uHi = Math.round(m.hi * pct / 100);
       rows.push({
         k: r.p.k, lv: r.lv, md: md, share: wsum ? w / wsum : 0,
         item: m.item, unit: m.unit, qty: qty,
-        uLo: m.lo, uHi: m.hi, matLo: qty * m.lo, matHi: qty * m.hi,
+        uLo: uLo, uHi: uHi, matLo: qty * uLo, matHi: qty * uHi,
         labor: Math.round(md * rate)
       });
     });
@@ -1979,17 +1988,17 @@
     var labor = Math.round(totalMd * rate);
     var matLo = 0, matHi = 0;
     rows.forEach(function (r) { matLo += r.matLo; matHi += r.matHi; });
-    var storeLo = qty * DX_STORE.lo, storeHi = qty * DX_STORE.hi;
+    var storeLo = qty * Math.round(DX_STORE.lo * pct / 100), storeHi = qty * Math.round(DX_STORE.hi * pct / 100);
     var matAllLo = matLo + storeLo, matAllHi = matHi + storeHi;
     var directLo = labor + matAllLo, directHi = labor + matAllHi;
     var ohLo = directLo * 0.08, ohHi = directHi * 0.12;
     var totLo = Math.round((directLo + ohLo) / 1000) * 1000;
     var totHi = Math.round((directHi + ohHi) / 1000) * 1000;
     return {
-      rate: rate, qty: qty, per: per, fmt: c.fmt,
+      rate: rate, pct: pct, qty: qty, per: per, fmt: c.fmt,
       rows: rows, survey: per.survey, workDays: per.workDays, dry: per.dry,
       totalMd: totalMd, labor: labor,
-      store: { qty: qty, unit: DX_STORE.unit, item: DX_STORE.item, lo: DX_STORE.lo, hi: DX_STORE.hi, amtLo: storeLo, amtHi: storeHi },
+      store: { qty: qty, unit: DX_STORE.unit, item: DX_STORE.item, lo: Math.round(DX_STORE.lo * pct / 100), hi: Math.round(DX_STORE.hi * pct / 100), amtLo: storeLo, amtHi: storeHi },
       matLo: matLo, matHi: matHi, matAllLo: matAllLo, matAllHi: matAllHi,
       directLo: directLo, directHi: directHi, ohLo: ohLo, ohHi: ohHi,
       totLo: totLo, totHi: totHi
@@ -2034,9 +2043,12 @@
     var b = dxBudget(c);
     return '<div class="dx-budget" id="dxBudget">' +
       '<div class="bd-head"><h4>💰 예산·공수 산출</h4><span id="bdHead">' + esc(bdHeadline(b)) + '</span></div>' +
-      '<div class="bd-rate"><label for="dxRate">1인일 노임 (원)</label>' +
-      '<input class="dx-input bd-input" id="dxRate" type="number" min="50000" max="1000000" step="10000" inputmode="numeric" value="' + b.rate + '" aria-label="1인일 노임 단가">' +
-      '<span class="u">기본 230,000원 · 등급·경력에 따라 직접 조정하세요.</span></div>' +
+      '<div class="bd-rate">' +
+      '<span class="bd-f"><label for="dxRate">1인일 노임 (원)</label>' +
+      '<input class="dx-input bd-input" id="dxRate" type="number" min="50000" max="1000000" step="10000" inputmode="numeric" value="' + b.rate + '" aria-label="1인일 노임 단가"></span>' +
+      '<span class="bd-f"><label for="dxMatPct">재료 단가 (%)</label>' +
+      '<input class="dx-input bd-input bd-input-sm" id="dxMatPct" type="number" min="50" max="200" step="5" inputmode="numeric" value="' + b.pct + '" aria-label="재료·장비 단가 보정 비율"></span>' +
+      '<span class="u">기본 230,000원 · 재료 단가는 참고 구간 대비 100%가 기준입니다.</span></div>' +
       '<p class="bd-cap">1. 공수·인건비</p><div class="bd-scroll">' + bdLaborHtml(b) + '</div>' +
       '<p class="bd-cap">2. 품목별 재료·장비비</p><div class="bd-scroll">' + bdMatHtml(b) + '</div>' +
       '<p class="bd-hint" id="bdHint">표를 좌우로 밀면 금액까지 볼 수 있습니다.</p>' +
@@ -2155,7 +2167,7 @@
     }).join("");
   }
   function dxReset() {
-    dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000 };
+    dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000, matPct: 100 };
     if ($("dxName")) $("dxName").value = "";
     if ($("dxQty")) $("dxQty").value = "1";
     dxRender();
@@ -2201,17 +2213,24 @@
     if (b && !b.disabled) downloadSpecDoc(b);
   });
   if (dxResultEl) dxResultEl.addEventListener("input", function (e) {
-    if (!e.target || e.target.id !== "dxRate") return;
+    if (!e.target) return;
     var v = parseInt(e.target.value, 10);
     if (isNaN(v)) return;
-    dxState.mdRate = Math.max(50000, Math.min(1000000, v));
-    updateBudget();
+    if (e.target.id === "dxRate") { dxState.mdRate = Math.max(50000, Math.min(1000000, v)); updateBudget(); }
+    else if (e.target.id === "dxMatPct") { dxState.matPct = Math.max(50, Math.min(200, v)); updateBudget(); }
   });
   if (dxResultEl) dxResultEl.addEventListener("focusout", function (e) {
-    if (!e.target || e.target.id !== "dxRate") return;
+    if (!e.target) return;
     var v = parseInt(e.target.value, 10);
-    if (isNaN(v)) { e.target.value = String(dxRateValue()); }
-    else { dxState.mdRate = Math.max(50000, Math.min(1000000, v)); e.target.value = String(dxState.mdRate); updateBudget(); }
+    if (e.target.id === "dxRate") {
+      dxState.mdRate = isNaN(v) ? dxRateValue() : Math.max(50000, Math.min(1000000, v));
+      e.target.value = String(dxState.mdRate);
+      updateBudget();
+    } else if (e.target.id === "dxMatPct") {
+      dxState.matPct = isNaN(v) ? dxMatPctValue() : Math.max(50, Math.min(200, v));
+      e.target.value = String(dxState.matPct);
+      updateBudget();
+    }
   });
   dxRender();
 
@@ -2469,7 +2488,7 @@
     g.push('<p class="muted">※ 본처리 인일 = ' + dxNum(per.qty) + '점·매 × ' + fmt.unit + '분/점 × 훼손 보정 ' + factor.toFixed(2) + ' × 공정 보정 ' + procFactor.toFixed(2) + ' ÷ 360분 = ' + dxNum(per.workDays) + '일(올림). 훼손 보정은 선택한 훼손 유형 수(' + n + '종)에, 공정 보정은 포함 공정 수(' + c.included.length + '개)에 따른 가산이다.</p>');
 
     g.push('<h2 class="sec">4. 품목별 예산 산출 내역</h2>');
-    g.push('<p class="body">재료·장비비는 공정별로 1점(매·면)당 소요량을 기준으로 한 참고 단가 구간에 수량을 곱해 산출하였다. 보존 용기·포장은 별도 항목으로 두었다.</p>');
+    g.push('<p class="body">재료·장비비는 공정별로 1점(매·면)당 소요량을 기준으로 한 참고 단가 구간에 수량을 곱해 산출하였다. 단가는 참고 구간을 기준으로 적용 보정 ' + b.pct + '%를 곱한 값이다(100%가 기준). 보존 용기·포장은 별도 항목으로 두었다.</p>');
     g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:34%"><col style="width:11%"><col style="width:21%"><col style="width:29%"></colgroup>' +
       '<tr><th class="c">연번</th><th>공정 · 품목</th><th class="c">물량</th><th class="r">참고 단가 (원)</th><th class="r">금액 (원, 참고)</th></tr>');
     b.rows.forEach(function (r, i) {
@@ -2496,7 +2515,7 @@
     g.push('<ul class="lim">');
     g.push("<li><b>이 문서는 발주 검토용 추정 내역서이며 공식 원가계산서가 아니다.</b> 「예정가격 작성기준」의 원가계산, 표준품셈, 시장 단가 조사를 적용한 결과가 아니므로 예정가격·기초금액으로 사용할 수 없다.</li>");
     g.push("<li>적용 노임 " + dxNum(b.rate) + "원/인일은 화면에서 입력한 값이다. 참고 범위로 2025년 국가유산청 고시 조사인력 등급별 인건비 기준단가(준조사원 167,758원, 조사원 246,686원, 책임조사원 281,642원/일 · 보험료·퇴직적립금 포함)를 제시한다. 보존처리 전용 고시 단가가 아니므로 기관 계약 기준과 인력 등급에 맞게 조정해야 한다.</li>");
-    g.push("<li>재료·장비 단가는 닥 한지·무산성 보존용품·탈산 시약·촬영 장비의 국내 유통가와 1점당 소요량을 기준으로 한 참고 구간이다. 실제 조달 단가, 규격, 면세 여부, 재고에 따라 달라진다.</li>");
+    g.push("<li>재료·장비 단가는 닥 한지·무산성 보존용품·탈산 시약·촬영 장비의 국내 유통가와 1점당 소요량을 기준으로 한 참고 구간에 적용 보정 " + b.pct + "%를 곱한 값이다. 실제 조달 단가, 규격, 면세 여부, 재고에 따라 달라지므로 견적으로 확인해야 한다.</li>");
     g.push("<li>공수는 1인 1일 6시간 기준이고, 유물의 실제 상태·면적·오염 정도, 습식 처리 가능 여부, 기관 인력·설비에 따라 달라진다. 2인 이상 병행 시 기간은 줄지만 인일과 간접비는 그대로이거나 늘어난다.</li>");
     g.push("<li>부대비는 포장·운송·보험·일반관리 비용을 직접비의 8–12%로 본 개략치이며, 기관의 계약 규정과 운송 거리에 따라 달라진다. 부가가치세는 별도이다.</li>");
     g.push("<li>실제 발주 전에는 보존처리 전문가의 현장 상태 조사와 시료 시험을 거쳐 처리 범위를 확정하고, 2인 이상 견적을 받아 단가를 검증해야 한다. 발주 방법(일반·제한경쟁, 수의계약)은 추정가격과 기관 계약 규정에 따른다.</li>");
@@ -2518,6 +2537,7 @@
       '<tr><td>훼손 유형</td><td>' + esc(pickedNames) + ' (' + n + '종) · 보정계수 ' + factor.toFixed(2) + '</td></tr>' +
       '<tr><td>공정 구성</td><td>' + esc(procNames) + ' (' + c.included.length + '개) · 보정계수 ' + procFactor.toFixed(2) + (c.excluded.length ? ' · 제외: ' + esc(c.excluded.map(function (r) { return r.p.k; }).join(", ")) : "") + '</td></tr>' +
       '<tr><td>적용 노임</td><td>' + dxNum(b.rate) + '원/인일 (1일 6시간)</td></tr>' +
+      '<tr><td>재료·장비 단가</td><td>참고 구간 × ' + b.pct + '% (100%가 기준)</td></tr>' +
       '<tr><td>공수</td><td>조사 ' + per.survey + '일 + 본처리 ' + dxNum(per.workDays) + '일 + 건조·검수 ' + per.dry + '일 = ' + dxNum(b.totalMd.toFixed(1)) + '인일</td></tr>' +
       '<tr><td>부대비</td><td>직접비의 8–12%</td></tr>' +
       '<tr><td>부가세</td><td>별도</td></tr></table>');
