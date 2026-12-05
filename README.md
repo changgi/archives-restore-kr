@@ -102,6 +102,19 @@ The **[showcase page](https://changgi.github.io/archives-restore-kr/)** (GitHub 
 ### PWA
 - **Installable** &mdash; Standalone mode, portrait orientation
 - **Custom icons** &mdash; 192px Android + 180px iOS via next/og ImageResponse
+
+## Showcase quality (GitHub Pages)
+
+The single-file showcase at [changgi.github.io/archives-restore-kr](https://changgi.github.io/archives-restore-kr/) (`docs/index.html`) is audited against 「AI 디자인 · UI/UX 레퍼런스 17선」 with [`scripts/design_17_audit.py`](scripts/design_17_audit.py) — Playwright Chromium at 1920×1080 and 390×844 (Mobbin).
+
+| Date | Score | H-overflow | Contrast (WCAG AA) | Touch 44px | Body text |
+|---|---|---|---|---|---|
+| 2026-12-05 (v2.0.0) | **100.0 / 100 · A+** | 0 / 0 px | 582 / 582 (100%) | 130 / 130 (100%) | 15 px |
+| 2026-12-05 (before) | 74.0 / 100 · C | 0 / 0 px | 384 / 576 (66.7%) | 72 / 130 (55.4%) | 12.5 px |
+
+```bash
+python3 scripts/design_17_audit.py https://changgi.github.io/archives-restore-kr/ --out-dir reports/design-17 --shots --fail-under 95
+```
 - **App shortcuts** &mdash; Cases, Exhibitions, Timeline from home screen long-press
 - **Theme color** &mdash; Gold `#D4A853` status bar
 
