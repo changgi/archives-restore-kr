@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc) 생성.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,6 +416,30 @@
   .dx-act .btn{flex:1 1 auto;justify-content:center}
   .dx-act .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
   .dx-note{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:9px}
+  .dx-budget{margin-top:15px;padding:13px;border:1px solid var(--hair-2);border-radius:10px;background:rgba(247,242,231,.5);min-width:0}
+  .dx-budget .bd-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .dx-budget .bd-head h4{font-family:var(--serif);font-size:14px;color:var(--ink);letter-spacing:-.01em;margin:0}
+  .dx-budget .bd-head span{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--red);white-space:nowrap}
+  .bd-rate{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+  .bd-rate label{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .bd-rate .bd-input{width:104px;flex:0 0 auto;font-family:var(--mono);font-size:12px;padding:6px 8px;text-align:right}
+  .bd-rate .u{font-size:9.5px;color:var(--dim);line-height:1.45;flex:1 1 140px;min-width:0}
+  .bd-cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
+  .bd-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:8px;background:#fffdf8;margin-bottom:9px}
+  .bd{width:100%;min-width:430px;border-collapse:collapse;font-size:11px}
+  .bd-hint{display:none;font-size:9.5px;color:var(--dim);margin:-3px 0 8px}
+  .bd th,.bd td{padding:6px 7px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;line-height:1.45}
+  .bd thead th{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:600;white-space:nowrap;background:rgba(21,18,14,.035)}
+  .bd tbody th{font-weight:700;font-size:11px;color:var(--ink);white-space:nowrap}
+  .bd td.num,.bd th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .bd tr.sum th,.bd tr.sum td{background:rgba(21,18,14,.045);border-bottom:0;font-weight:700}
+  .bd small{display:block;font-size:9.5px;color:var(--dim);line-height:1.4;font-weight:400;white-space:normal}
+  .bd-sum{display:flex;flex-direction:column;gap:4px}
+  .bd-sum .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:11px;color:var(--body);line-height:1.5}
+  .bd-sum .row b{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);text-align:right}
+  .bd-sum .row.tot{padding-top:6px;margin-top:2px;border-top:1px solid var(--hair-2);font-size:12px;color:var(--ink)}
+  .bd-sum .row.tot b{font-family:var(--serif);font-size:15.5px;color:var(--red);letter-spacing:-.01em}
+  .bd-sum .row.vat{font-size:9.5px;color:var(--dim);justify-content:flex-end}
 
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
@@ -506,6 +530,13 @@
     .dx-period{grid-template-columns:minmax(0,1fr)}
     .dx-period .urg{border-left:none;border-top:1px solid rgba(247,243,234,.16);padding-left:0;padding-top:10px;text-align:left}
     .dx-act .btn{flex:1 1 100%}
+    .bd{min-width:0;font-size:10px}
+    .bd th,.bd td{padding:5px 5px}
+    .bd thead th{font-size:8px}
+    .bd small{font-size:8.5px}
+  }
+  @media (max-width:420px){
+    .bd-rate .bd-input{width:96px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -690,10 +721,10 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Pre-Treatment Diagnosis</p>
-          <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서</h2>
-          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 결과는 「복원 처리 시방서·사전 진단서(.doc)」로 내려받아 검토·결재에 쓸 수 있습니다.</p>
+          <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
+          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다.</p>
         </div>
-        <span class="side">6개 훼손 유형 · 4개 형태</span>
+        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정</span>
       </div>
 
       <div class="dx-grid">
@@ -738,7 +769,7 @@
         <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
       </div>
 
-      <p class="note-strip"><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다.</p>
+      <p class="note-strip"><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다. 예산은 공정별 인일과 재료·장비의 참고 단가 구간을 곱해 낸 추정 범위로, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니며 부가세는 별도입니다. 발주 전에는 2인 이상 견적과 현장 조사로 확정해야 합니다.</p>
     </div>
   </section>
 
@@ -773,7 +804,9 @@
             <li>필터 결과를 개요·통계·상세표를 갖춘 공문서 보고서(.doc)로 내려받기</li>
             <li>충해·수해·산화·배접 탈락의 복원 공정과 AI 판독 연계 비교</li>
             <li>형태·훼손·긴급도·수량 기반 권장 복원 공정과 예상 기간 산출</li>
+            <li>공정별 예상 인일·소요 물량·참고 단가 구간으로 복원 예산 산출</li>
             <li>진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
+            <li>발주용 예산 산출 내역서(.doc) — 공정별 산출표·합계·근거·확인란</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
             <li>연도별 사례를 한눈에 보는 타임라인</li>
@@ -1840,7 +1873,20 @@
     "이 시방서는 사전 검토용이며, 실제 처리 전 보존처리 전문가의 현장 상태 조사와 시료 시험을 거쳐 범위를 확정합니다."
   ];
 
-  var dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1 };
+  var dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000 };
+
+  /* 공수 배분 비중과 품목별 참고 단가 구간
+     · MD_W: 본처리 인일을 공정별로 나눌 때 쓰는 표준 작업 부하 비중
+     · MAT: 1점(매·면)당 소요 재료·장비의 참고 단가 구간(원). 공식 단가가 아닌 시장 참고값 */
+  var DX_MD_W = { 세척: 0.9, 탈산: 0.6, 보강: 1.2, 배접: 1.4, 디지털화: 0.5 };
+  var DX_MAT = {
+    세척: { unit: "매", lo: 1500, hi: 4000, item: "탈이온수·흡인 테이블 소모품·연질 브러시·블로터" },
+    탈산: { unit: "매", lo: 3000, hi: 7000, item: "수산화칼슘·중탄산마그네슘, pH·색차 측정 소모품" },
+    보강: { unit: "매", lo: 6000, hi: 15000, item: "닥 한지·밀가루 풀·천연 접착제" },
+    배접: { unit: "매", lo: 9000, hi: 22000, item: "닥 한지(원지보다 얇은 것)·건조판·펠트 소모" },
+    디지털화: { unit: "면", lo: 3000, hi: 8000, item: "600dpi 촬영·색보정·저장매체(장비 사용료 포함)" }
+  };
+  var DX_STORE = { unit: "점", lo: 1500, hi: 4000, item: "무산성 상자·봉투·완충재(20매 기준 1상자)" };
 
   function dxNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function dxPicked() { return DX_DMG.filter(function (d) { return !!dxState.dmg[d.k]; }); }
@@ -1899,6 +1945,123 @@
         ? { t: "D+14일 이내", s: "2주 내 상태 조사 · 3개월 내 처리 착수" }
         : { t: "D+90일 이내", s: "연간 보존계획에 반영 · 처리 전 환경 관리" };
     return c;
+  }
+
+  /* ---------- 복원 공수·예산 산출 ---------- */
+  function dxRateValue() {
+    var v = Number(dxState.mdRate);
+    if (!v || isNaN(v)) v = 230000;
+    return Math.max(50000, Math.min(1000000, Math.round(v)));
+  }
+  function dxRange(lo, hi) { return dxNum(Math.round(lo / 1000) * 1000) + "–" + dxNum(Math.round(hi / 1000) * 1000) + "원"; }
+  function dxBudget(c) {
+    var per = c.period;
+    var qty = per.qty;
+    var rate = dxRateValue();
+    var wsum = 0;
+    c.included.forEach(function (r) { wsum += (DX_MD_W[r.p.k] || 1); });
+    var rows = [], used = 0;
+    c.included.forEach(function (r, i) {
+      var w = DX_MD_W[r.p.k] || 1;
+      var md = i === c.included.length - 1
+        ? Math.max(0, +(per.workDays - used).toFixed(1))
+        : +(per.workDays * w / wsum).toFixed(1);
+      used = +(used + md).toFixed(1);
+      var m = DX_MAT[r.p.k];
+      rows.push({
+        k: r.p.k, lv: r.lv, md: md, share: wsum ? w / wsum : 0,
+        item: m.item, unit: m.unit, qty: qty,
+        uLo: m.lo, uHi: m.hi, matLo: qty * m.lo, matHi: qty * m.hi,
+        labor: Math.round(md * rate)
+      });
+    });
+    var totalMd = +(per.survey + per.workDays + per.dry).toFixed(1);
+    var labor = Math.round(totalMd * rate);
+    var matLo = 0, matHi = 0;
+    rows.forEach(function (r) { matLo += r.matLo; matHi += r.matHi; });
+    var storeLo = qty * DX_STORE.lo, storeHi = qty * DX_STORE.hi;
+    var matAllLo = matLo + storeLo, matAllHi = matHi + storeHi;
+    var directLo = labor + matAllLo, directHi = labor + matAllHi;
+    var ohLo = directLo * 0.08, ohHi = directHi * 0.12;
+    var totLo = Math.round((directLo + ohLo) / 1000) * 1000;
+    var totHi = Math.round((directHi + ohHi) / 1000) * 1000;
+    return {
+      rate: rate, qty: qty, per: per, fmt: c.fmt,
+      rows: rows, survey: per.survey, workDays: per.workDays, dry: per.dry,
+      totalMd: totalMd, labor: labor,
+      store: { qty: qty, unit: DX_STORE.unit, item: DX_STORE.item, lo: DX_STORE.lo, hi: DX_STORE.hi, amtLo: storeLo, amtHi: storeHi },
+      matLo: matLo, matHi: matHi, matAllLo: matAllLo, matAllHi: matAllHi,
+      directLo: directLo, directHi: directHi, ohLo: ohLo, ohHi: ohHi,
+      totLo: totLo, totHi: totHi
+    };
+  }
+  function bdMoneyShort(n) {
+    if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
+    return dxNum(Math.round(n / 10000)) + "만";
+  }
+  function bdHeadline(b) {
+    return "총 " + dxNum(b.totalMd.toFixed(1)) + "인일 · 약 " + bdMoneyShort(b.totLo) + "–" + bdMoneyShort(b.totHi) + "원";
+  }
+  function bdLaborHtml(b) {
+    var h = '<table class="bd" id="bdTable"><thead><tr><th>단계 · 공정</th><th class="num">인일</th><th class="num">인건비 (원)</th></tr></thead><tbody>';
+    h += '<tr><th>상태 조사·기록<small>손상 지도 · 처리 전 촬영 · 시료 시험</small></th><td class="num">' + b.survey.toFixed(1) + '</td><td class="num">' + dxNum(b.survey * b.rate) + '</td></tr>';
+    b.rows.forEach(function (r) {
+      h += '<tr><th>' + esc(r.k) + '<small>본처리 배분 ' + Math.round(r.share * 100) + '%</small></th><td class="num">' + r.md.toFixed(1) + '</td><td class="num">' + dxNum(r.labor) + '</td></tr>';
+    });
+    h += '<tr><th>건조·검수<small>압착 건조 · 처리 후 촬영 · 품질 검수</small></th><td class="num">' + b.dry.toFixed(1) + '</td><td class="num">' + dxNum(b.dry * b.rate) + '</td></tr>';
+    h += '<tr class="sum"><th>합계</th><td class="num">' + dxNum(b.totalMd.toFixed(1)) + '</td><td class="num">' + dxNum(b.labor) + '</td></tr>';
+    return h + '</tbody></table>';
+  }
+  function bdMatHtml(b) {
+    var h = '<table class="bd" id="bdMat"><thead><tr><th>품목</th><th class="num">물량</th><th class="num">단가 (원)</th><th class="num">금액 (원, 참고)</th></tr></thead><tbody>';
+    b.rows.forEach(function (r) {
+      h += '<tr><th>' + esc(r.k) + '<small>' + esc(r.item) + '</small></th><td class="num">' + dxNum(r.qty) + esc(r.unit) + '</td><td class="num">' + dxNum(r.uLo) + '–' + dxNum(r.uHi) + '</td><td class="num">' + dxNum(r.matLo) + '–' + dxNum(r.matHi) + '</td></tr>';
+    });
+    h += '<tr><th>보존 용기·포장<small>' + esc(b.store.item) + '</small></th><td class="num">' + dxNum(b.store.qty) + esc(b.store.unit) + '</td><td class="num">' + dxNum(b.store.lo) + '–' + dxNum(b.store.hi) + '</td><td class="num">' + dxNum(b.store.amtLo) + '–' + dxNum(b.store.amtHi) + '</td></tr>';
+    h += '<tr class="sum"><th>합계</th><td class="num"></td><td class="num"></td><td class="num">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>';
+    return h + '</tbody></table>';
+  }
+  function bdSumHtml(b) {
+    return '<div class="bd-sum">' +
+      '<div class="row"><span>인건비 · ' + dxNum(b.totalMd.toFixed(1)) + '인일 × ' + dxNum(b.rate) + '원</span><b>' + dxNum(b.labor) + '원</b></div>' +
+      '<div class="row"><span>재료·장비·포장비</span><b>' + dxRange(b.matAllLo, b.matAllHi) + '</b></div>' +
+      '<div class="row"><span>부대비 · 직접비의 8–12% (포장·운송·보험·일반관리)</span><b>' + dxRange(b.ohLo, b.ohHi) + '</b></div>' +
+      '<div class="row tot"><span>합계 (부가세 별도)</span><b>' + dxRange(b.totLo, b.totHi) + '</b></div>' +
+      '<div class="row vat"><span>2025년 조사인력 기준단가 167,758–281,642원/일을 참고 범위로 표시 · 공식 원가계산 아님</span></div>' +
+      '</div>';
+  }
+  function bdBlockHtml(c) {
+    var b = dxBudget(c);
+    return '<div class="dx-budget" id="dxBudget">' +
+      '<div class="bd-head"><h4>💰 예산·공수 산출</h4><span id="bdHead">' + esc(bdHeadline(b)) + '</span></div>' +
+      '<div class="bd-rate"><label for="dxRate">1인일 노임 (원)</label>' +
+      '<input class="dx-input bd-input" id="dxRate" type="number" min="50000" max="1000000" step="10000" inputmode="numeric" value="' + b.rate + '" aria-label="1인일 노임 단가">' +
+      '<span class="u">기본 230,000원 · 등급·경력에 따라 직접 조정하세요.</span></div>' +
+      '<p class="bd-cap">1. 공수·인건비</p><div class="bd-scroll">' + bdLaborHtml(b) + '</div>' +
+      '<p class="bd-cap">2. 품목별 재료·장비비</p><div class="bd-scroll">' + bdMatHtml(b) + '</div>' +
+      '<p class="bd-hint" id="bdHint">표를 좌우로 밀면 금액까지 볼 수 있습니다.</p>' +
+      '<div id="bdSum">' + bdSumHtml(b) + '</div>' +
+      '</div>';
+  }
+  function updateBudget() {
+    var c = dxCompute();
+    if (!c.picked.length) return;
+    var b = dxBudget(c);
+    var t1 = $("bdTable"), t2 = $("bdMat"), sum = $("bdSum"), head = $("bdHead");
+    if (t1) t1.outerHTML = bdLaborHtml(b);
+    if (t2) t2.outerHTML = bdMatHtml(b);
+    if (sum) sum.innerHTML = bdSumHtml(b);
+    if (head) head.textContent = bdHeadline(b);
+    bdFit();
+  }
+  function bdFit() {
+    var hint = $("bdHint");
+    if (!hint) return;
+    var need = false;
+    Array.prototype.forEach.call(document.querySelectorAll("#dxBudget .bd-scroll"), function (e) {
+      if (e.scrollWidth > e.clientWidth + 1) need = true;
+    });
+    hint.style.display = need ? "block" : "none";
   }
 
   function dxChipState() {
@@ -1965,10 +2128,13 @@
         return '<li>' + esc(s) + '</li>';
       }).join('') + '</ul></div>' +
       '<div class="dx-block"><h4>보존 환경</h4><p class="dx-env">' + env + ' · 전체 기준은 시방서에 수록됩니다.</p></div>' +
+      bdBlockHtml(c) +
       '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
-      '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button></div>' +
-      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에 함께 들어갑니다.</p>' +
+      '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button>' +
+      '<button class="btn btn-solid" type="button" id="dxBudgetBtn">📑 예산 내역서 (.doc)</button></div>' +
+      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 함께 들어갑니다.</p>' +
       '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
+    bdFit();
   }
 
   function dxFmtChips() {
@@ -1988,7 +2154,7 @@
     }).join("");
   }
   function dxReset() {
-    dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1 };
+    dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1, mdRate: 230000 };
     if ($("dxName")) $("dxName").value = "";
     if ($("dxQty")) $("dxQty").value = "1";
     dxRender();
@@ -2028,8 +2194,23 @@
   if (dxName) dxName.addEventListener("input", function () { dxState.name = dxName.value; });
   if (dxResultEl) dxResultEl.addEventListener("click", function (e) {
     if (e.target.closest("#dxReset")) { dxReset(); return; }
+    var bd = e.target.closest("#dxBudgetBtn");
+    if (bd && !bd.disabled) { downloadBudgetDoc(bd); return; }
     var b = e.target.closest("#dxDocBtn");
     if (b && !b.disabled) downloadSpecDoc(b);
+  });
+  if (dxResultEl) dxResultEl.addEventListener("input", function (e) {
+    if (!e.target || e.target.id !== "dxRate") return;
+    var v = parseInt(e.target.value, 10);
+    if (isNaN(v)) return;
+    dxState.mdRate = Math.max(50000, Math.min(1000000, v));
+    updateBudget();
+  });
+  if (dxResultEl) dxResultEl.addEventListener("focusout", function (e) {
+    if (!e.target || e.target.id !== "dxRate") return;
+    var v = parseInt(e.target.value, 10);
+    if (isNaN(v)) { e.target.value = String(dxRateValue()); }
+    else { dxState.mdRate = Math.max(50000, Math.min(1000000, v)); e.target.value = String(dxState.mdRate); updateBudget(); }
   });
   dxRender();
 
@@ -2195,6 +2376,177 @@
     if (btn) {
       var old = btn.innerHTML;
       btn.innerHTML = "📄 내려받음 ✓";
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
+
+  /* ---------- 발주용 예산 산출 내역서(.doc) ---------- */
+  var BUDGET_EXTRA_CSS = [
+    "table.t td.r,table.t th.r{text-align:right;white-space:nowrap;}",
+    "table.t tr.sum th,table.t tr.sum td{background:#efe7d8;font-weight:700;}",
+    "table.t td.q{text-align:center;}",
+    ".totbox{margin:6pt 0 0;padding:9pt 11pt;border:1pt solid #14110d;background:#f7f2e7;}",
+    ".totbox .line{font-size:9pt;line-height:2;}",
+    ".totbox .line span.l{display:inline-block;width:58%;}",
+    ".totbox .big{font-family:'바탕','Batang',serif;font-size:13.5pt;font-weight:700;color:#8f2c22;}",
+    ".tag{font-size:7pt;letter-spacing:.14em;border:.75pt solid #8f2c22;color:#8f2c22;padding:1.5pt 5pt;}"
+  ].join("\n");
+
+  function buildBudgetDoc() {
+    var c = dxCompute();
+    if (!c.picked.length) return "";
+    var b = dxBudget(c);
+    var t = nowParts();
+    var fmt = c.fmt;
+    var per = c.period;
+    var rawName = (dxState.name || "").trim();
+    var name = rawName || "미기재";
+    var titleName = rawName ? rawName + " 복원 사업" : "기록물 복원 사업 (대상 미기재)";
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-BD-" + code;
+    var refNo = "ARC-DX-" + code;
+    var pickedNames = c.picked.map(function (d) { return d.k; }).join(", ");
+    var procNames = c.included.map(function (r) { return r.p.k; }).join(" → ");
+    var dpart = t.date.split("-");
+    var dateKr = dpart[0] + "년 " + Number(dpart[1]) + "월 " + Number(dpart[2]) + "일";
+    var n = c.picked.length;
+    var factor = Math.min(2.8, 1 + 0.32 * (n - 1));
+    var procFactor = 1 + 0.08 * Math.max(0, c.included.length - 2);
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록물 복원 사업 예산 산출 내역서 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + BUDGET_EXTRA_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록물 복원 사업<br>예산 산출 내역서</p>');
+    g.push('<p class="doc-sub">문서번호 ' + docNo + " · 작성일 " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">추정 예산 · 참고 범위</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>건명</th><td colspan="3">' + esc(titleName) + "</td></tr>");
+    g.push('<tr><th>기록물 형태</th><td class="c">' + esc(fmt.k) + '</td><th>수량</th><td class="c">' + dxNum(per.qty) + "점·매</td></tr>");
+    g.push('<tr><th>훼손 유형</th><td colspan="3">' + esc(pickedNames) + " (" + n + "종)</td></tr>");
+    g.push('<tr><th>권장 공정</th><td colspan="3">' + esc(procNames) + " (" + c.included.length + "개) · 긴급도 " + esc(dxState.urgency) + " · 종합 판정 시급성 " + esc(c.grade) + "</td></tr>");
+    g.push('<tr><th>발주(예정) 기관</th><td></td><th>담당 부서</th><td></td></tr>');
+    g.push('<tr><th>참조 진단번호</th><td class="c">' + refNo + '</td><th>예산 구분</th><td>☐ 추정  ☐ 본예산  ☐ 추가경정</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. 사업 개요</h2>');
+    g.push('<p class="body">본 내역서는 「기록유산 복원 아카이브」의 훼손 사전 진단 결과를 바탕으로, ‘' + esc(fmt.k) + '’ ' + dxNum(per.qty) + '점·매에 대해 훼손 ' + n + '종(‘' + esc(pickedNames) + '’)을 처리하기 위한 예상 공수와 품목별 소요 비용을 정리한 것이다. 권장 공정은 ' + esc(procNames) + '이며, 총 ' + dxNum(b.totalMd.toFixed(1)) + '인일과 참고 단가 구간으로 산출한 합계는 아래와 같다. 모든 금액은 공식 원가계산이 아닌 발주 검토용 추정 범위이고, 부가세는 별도이다.</p>');
+    g.push('<div class="totbox">');
+    g.push('<div class="line"><span class="l">총 소요 공수</span><b>' + dxNum(b.totalMd.toFixed(1)) + '인일</b> (본처리 ' + dxNum(per.workDays) + '일 + 조사·건조·검수 ' + (per.survey + per.dry) + '일 · 1인 1일 6시간)</div>');
+    g.push('<div class="line"><span class="l">추정 예산 합계 (부가세 별도)</span><span class="big">' + dxRange(b.totLo, b.totHi) + '</span></div>');
+    g.push('<div class="line"><span class="l">예상 작업 기간</span>약 ' + dxNum(per.lo) + '–' + dxNum(per.hi) + '일 · 착수 권고 ' + esc(c.sched.t) + '</div>');
+    g.push("</div>");
+
+    g.push('<h2 class="sec">2. 예산 총괄표</h2>');
+    g.push('<table class="t"><colgroup><col style="width:26%"><col style="width:22%"><col style="width:52%"></colgroup>' +
+      '<tr><th>구분</th><th class="r">금액 (원)</th><th>산출 내용</th></tr>');
+    g.push('<tr><td><b>인건비</b></td><td class="r">' + dxNum(b.labor) + '</td><td>총 ' + dxNum(b.totalMd.toFixed(1)) + '인일 × ' + dxNum(b.rate) + '원/인일</td></tr>');
+    g.push('<tr><td><b>재료·장비·포장비</b></td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td><td>공정별 소요 물량 × 참고 단가 구간 (3항 참조)</td></tr>');
+    g.push('<tr><td><b>직접비 소계</b></td><td class="r">' + dxNum(b.directLo) + '–' + dxNum(b.directHi) + '</td><td>인건비 + 재료·장비·포장비</td></tr>');
+    g.push('<tr><td><b>부대비</b></td><td class="r">' + dxNum(Math.round(b.ohLo / 1000) * 1000) + '–' + dxNum(Math.round(b.ohHi / 1000) * 1000) + '</td><td>직접비의 8–12% · 포장·운송·보험·일반관리</td></tr>');
+    g.push('<tr class="sum"><td>합계 (부가세 별도)</td><td class="r">' + dxNum(b.totLo) + '–' + dxNum(b.totHi) + '</td><td>천 원 단위 미만 반올림 · 부가가치세 별도</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">3. 공수 산출 내역</h2>');
+    g.push('<p class="body">본처리 인일은 수량과 형태별 기준 처리시간으로 먼저 계산하고, 이를 공정별 표준 작업 부하 비중에 따라 배분하였다. 조사·기록과 건조·검수는 별도 단계로 두었다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:23%"><col style="width:47%"><col style="width:12%"><col style="width:18%"></colgroup>' +
+      '<tr><th>단계 · 공정</th><th>산출 근거</th><th class="r">인일</th><th class="r">인건비 (원)</th></tr>');
+    g.push('<tr><td><b>상태 조사·기록</b></td><td>손상 지도 작성, 처리 전 촬영, pH·색차 측정, 시료 시험 (수량 ' + dxNum(per.qty) + '점·매 기준)</td><td class="r">' + per.survey.toFixed(1) + '</td><td class="r">' + dxNum(per.survey * b.rate) + '</td></tr>');
+    b.rows.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r.k) + '</b></td><td>본처리 ' + dxNum(per.workDays) + '일 × 배분 비중 ' + (r.share * 100).toFixed(1) + '% (표준 부하 ' + (DX_MD_W[r.k] || 1).toFixed(1) + ')</td><td class="r">' + r.md.toFixed(1) + '</td><td class="r">' + dxNum(r.labor) + '</td></tr>');
+    });
+    g.push('<tr><td><b>건조·검수</b></td><td>완만한 건조·압착, 처리 후 촬영, 품질 검수</td><td class="r">' + per.dry.toFixed(1) + '</td><td class="r">' + dxNum(per.dry * b.rate) + '</td></tr>');
+    g.push('<tr class="sum"><td>합계</td><td>' + dxNum(b.totalMd.toFixed(1)) + '인일 × ' + dxNum(b.rate) + '원/인일</td><td class="r">' + dxNum(b.totalMd.toFixed(1)) + '</td><td class="r">' + dxNum(b.labor) + '</td></tr>');
+    g.push("</table>");
+    g.push('<p class="muted">※ 본처리 인일 = ' + dxNum(per.qty) + '점·매 × ' + fmt.unit + '분/점 × 훼손 보정 ' + factor.toFixed(2) + ' × 공정 보정 ' + procFactor.toFixed(2) + ' ÷ 360분 = ' + dxNum(per.workDays) + '일(올림). 훼손 보정은 선택한 훼손 유형 수(' + n + '종)에, 공정 보정은 포함 공정 수(' + c.included.length + '개)에 따른 가산이다.</p>');
+
+    g.push('<h2 class="sec">4. 품목별 예산 산출 내역</h2>');
+    g.push('<p class="body">재료·장비비는 공정별로 1점(매·면)당 소요량을 기준으로 한 참고 단가 구간에 수량을 곱해 산출하였다. 보존 용기·포장은 별도 항목으로 두었다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:34%"><col style="width:11%"><col style="width:21%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c">연번</th><th>공정 · 품목</th><th class="c">물량</th><th class="r">참고 단가 (원)</th><th class="r">금액 (원, 참고)</th></tr>');
+    b.rows.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(r.k) + '</b><br><span class="muted">' + esc(r.item) + '</span></td><td class="c">' + dxNum(r.qty) + esc(r.unit) + '</td><td class="r">' + dxNum(r.uLo) + '–' + dxNum(r.uHi) + '<br><span class="muted">/' + esc(r.unit) + '</span></td><td class="r">' + dxNum(r.matLo) + '–' + dxNum(r.matHi) + '</td></tr>');
+    });
+    g.push('<tr><td class="c">' + (b.rows.length + 1) + '</td><td><b>보존 용기·포장</b><br><span class="muted">' + esc(b.store.item) + '</span></td><td class="c">' + dxNum(b.store.qty) + esc(b.store.unit) + '</td><td class="r">' + dxNum(b.store.lo) + '–' + dxNum(b.store.hi) + '<br><span class="muted">/' + esc(b.store.unit) + '</span></td><td class="r">' + dxNum(b.store.amtLo) + '–' + dxNum(b.store.amtHi) + '</td></tr>');
+    g.push('<tr class="sum"><td class="c">—</td><td>재료·장비·포장비 합계</td><td class="c"></td><td class="r"></td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">5. 합계</h2>');
+    g.push('<table class="t"><colgroup><col style="width:64%"><col style="width:36%"></colgroup>' +
+      '<tr><th>구분</th><th class="r">금액 (원)</th></tr>' +
+      '<tr><td>인건비 (' + dxNum(b.totalMd.toFixed(1)) + '인일)</td><td class="r">' + dxNum(b.labor) + '</td></tr>' +
+      '<tr><td>재료·장비·포장비</td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>' +
+      '<tr><td>부대비 (직접비의 8–12%)</td><td class="r">' + dxNum(Math.round(b.ohLo / 1000) * 1000) + '–' + dxNum(Math.round(b.ohHi / 1000) * 1000) + '</td></tr>' +
+      '<tr class="sum"><td>합계 (부가세 별도)</td><td class="r">' + dxNum(b.totLo) + '–' + dxNum(b.totHi) + '</td></tr>' +
+      "</table>");
+    g.push('<p class="body">위 금액은 적용 노임 ' + dxNum(b.rate) + '원/인일을 기준으로 한 추정 범위이다. 노임을 달리 적용할 경우 3항의 인건비와 합계가 같은 비율로 달라지고, 재료·장비비와 부대비도 이에 맞추어 재산정하여야 한다.</p>');
+    if (b.totalMd > 240 || per.qty >= 500) {
+      g.push('<p class="body"><b>규모 검토</b> 총 ' + dxNum(b.totalMd.toFixed(1)) + '인일은 1인 기준 1년을 넘는 물량이다. 단년도 예산으로 집행하려면 2인 이상 병행과 공정별·연차별 분할 발주를 검토하고, 수량이 많은 만큼 표본 상태 조사 결과로 점당 처리시간을 다시 산정하는 것이 좋다.</p>');
+    }
+
+    g.push('<h2 class="sec">6. 산출 근거 및 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li><b>이 문서는 발주 검토용 추정 내역서이며 공식 원가계산서가 아니다.</b> 「예정가격 작성기준」의 원가계산, 표준품셈, 시장 단가 조사를 적용한 결과가 아니므로 예정가격·기초금액으로 사용할 수 없다.</li>");
+    g.push("<li>적용 노임 " + dxNum(b.rate) + "원/인일은 화면에서 입력한 값이다. 참고 범위로 2025년 국가유산청 고시 조사인력 등급별 인건비 기준단가(준조사원 167,758원, 조사원 246,686원, 책임조사원 281,642원/일 · 보험료·퇴직적립금 포함)를 제시한다. 보존처리 전용 고시 단가가 아니므로 기관 계약 기준과 인력 등급에 맞게 조정해야 한다.</li>");
+    g.push("<li>재료·장비 단가는 닥 한지·무산성 보존용품·탈산 시약·촬영 장비의 국내 유통가와 1점당 소요량을 기준으로 한 참고 구간이다. 실제 조달 단가, 규격, 면세 여부, 재고에 따라 달라진다.</li>");
+    g.push("<li>공수는 1인 1일 6시간 기준이고, 유물의 실제 상태·면적·오염 정도, 습식 처리 가능 여부, 기관 인력·설비에 따라 달라진다. 2인 이상 병행 시 기간은 줄지만 인일과 간접비는 그대로이거나 늘어난다.</li>");
+    g.push("<li>부대비는 포장·운송·보험·일반관리 비용을 직접비의 8–12%로 본 개략치이며, 기관의 계약 규정과 운송 거리에 따라 달라진다. 부가가치세는 별도이다.</li>");
+    g.push("<li>실제 발주 전에는 보존처리 전문가의 현장 상태 조사와 시료 시험을 거쳐 처리 범위를 확정하고, 2인 이상 견적을 받아 단가를 검증해야 한다. 발주 방법(일반·제한경쟁, 수의계약)은 추정가격과 기관 계약 규정에 따른다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다. 워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다.</li>");
+    g.push("</ul>");
+
+    g.push('<h2 class="sec">7. 담당자 확인</h2>');
+    g.push('<table class="t sign"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:16%"><col style="width:24%"><col style="width:22%"></colgroup>' +
+      '<tr><th>구분</th><th>소속·직위</th><th>성명</th><th>서명</th><th>일자</th></tr>' +
+      '<tr><td class="c"><b>작성자</b><br><span class="muted">예산 담당</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>검토자</b><br><span class="muted">보존처리 전문가</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>승인자</b><br><span class="muted">부서장·기관장</span></td><td></td><td></td><td></td><td></td></tr></table>');
+
+    g.push('<h2 class="sec">부록. 적용 가정</h2>');
+    g.push('<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup>' +
+      '<tr><th>항목</th><th>적용값</th></tr>' +
+      '<tr><td>기록물 형태</td><td>' + esc(fmt.k) + ' (' + esc(fmt.sub) + ') · 기준 처리시간 ' + fmt.unit + '분/점</td></tr>' +
+      '<tr><td>수량</td><td>' + dxNum(per.qty) + '점·매</td></tr>' +
+      '<tr><td>훼손 유형</td><td>' + esc(pickedNames) + ' (' + n + '종) · 보정계수 ' + factor.toFixed(2) + '</td></tr>' +
+      '<tr><td>공정 구성</td><td>' + esc(procNames) + ' (' + c.included.length + '개) · 보정계수 ' + procFactor.toFixed(2) + (c.excluded.length ? ' · 제외: ' + esc(c.excluded.map(function (r) { return r.p.k; }).join(", ")) : "") + '</td></tr>' +
+      '<tr><td>적용 노임</td><td>' + dxNum(b.rate) + '원/인일 (1일 6시간)</td></tr>' +
+      '<tr><td>공수</td><td>조사 ' + per.survey + '일 + 본처리 ' + dxNum(per.workDays) + '일 + 건조·검수 ' + per.dry + '일 = ' + dxNum(b.totalMd.toFixed(1)) + '인일</td></tr>' +
+      '<tr><td>부대비</td><td>직접비의 8–12%</td></tr>' +
+      '<tr><td>부가세</td><td>별도</td></tr></table>');
+
+    g.push('<p style="margin-top:20pt;text-align:center;font-size:9.5pt">위와 같이 산출합니다.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(dateKr) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">발주(예정) 기관 : ______________________________  (직인)</p>');
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + esc(fmt.k) + " · " + n + "종 · " + dxNum(b.totalMd.toFixed(1)) + "인일 기준</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadBudgetDoc(btn) {
+    var html = buildBudgetDoc();
+    if (!html) return;
+    var t = nowParts();
+    var fname = "발주용-예산-산출-내역서_" + DX_FORMATS[dxState.fmt].k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = "📑 내려받음 ✓";
       window.setTimeout(function () { btn.innerHTML = old; }, 1800);
     }
   }
