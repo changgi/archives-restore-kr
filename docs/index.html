@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc) 생성.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 착수·검수</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,6 +205,19 @@
   .case p{font-size:15.5px;color:var(--muted);line-height:1.75}
   .case .link{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:13.5px;font-weight:650;color:var(--red);border-bottom:1px solid rgba(168,55,42,.3);padding-bottom:1px}
   .case .link:hover{color:#7f281e}
+  /* 대표 사례 복원 전·후 핵심 변화 요약 */
+  .case-delta{margin-top:13px;padding:12px 13px 11px;border:1px solid var(--hair);border-radius:10px;background:var(--paper)}
+  .cd-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 10px;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim)}
+  .cd-cap span{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+  .cd-rows{display:grid;margin:7px 0 0}
+  .cd-rows > div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--hair)}
+  .cd-rows > div:first-child{margin-top:0;padding-top:0;border-top:0}
+  .cd-rows dt{font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:.02em;color:var(--gold)}
+  .cd-rows dd{margin:0;font-size:12.5px;line-height:1.62;color:var(--body)}
+  .cd-rows dd b{font-weight:650;color:var(--ink)}
+  .cd-note{display:block;margin-top:2px;font-size:11px;line-height:1.5;color:var(--muted)}
+  .case-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+  .case-acts .link{margin-top:0}
 
   .note-strip{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:15px;line-height:1.75;margin-top:18px}
   .note-strip b{color:var(--ink);font-weight:700}
@@ -802,7 +815,7 @@
         <div>
           <p class="kicker">Pre-Treatment Diagnosis</p>
           <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
-          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다.</p>
+          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다.</p>
         </div>
         <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정</span>
       </div>
@@ -887,6 +900,8 @@
             <li>공정별 예상 인일·소요 물량·참고 단가 구간으로 복원 예산 산출</li>
             <li>진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
             <li>발주용 예산 산출 내역서(.doc) — 공정별 산출표·합계·근거·확인란</li>
+            <li>복원 착수·준공 검수 체크리스트(.doc) — 보존과학 10항목·재료·환경·촬영 검수·결재란</li>
+            <li>대표 사례 카드의 복원 전후 핵심 변화 요약 — 재질·손상 → 조치 → 보존 환경</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
             <li>연도별 사례를 한눈에 보는 타임라인</li>
@@ -950,7 +965,7 @@
     <div>
       <h4>저작권 · 버전</h4>
       <p>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</p>
-      <p class="ver">v2.0.0 · 최종 갱신 2026-12-05<br>GitHub Pages 정적 배포</p>
+      <p class="ver">v2.1.0 · 최종 갱신 2026-12-06<br>GitHub Pages 정적 배포</p>
     </div>
   </div>
 </footer>
@@ -1126,6 +1141,70 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll(".ba"), bindSlider);
 
+  /* ---------- 대표 사례 복원 전·후 핵심 변화 요약 ---------- */
+  /* 공개 사례의 재질·지원 유형만으로 정리한 요약. 손상 유형은 공개 문장에 적힌 표현만 쓴다. */
+  var CASE_PROF = {
+    paperModern: {
+      k: "근대 양지", sub: "신문·근대 출판물",
+      envShort: "18–20℃ · 45–50% · 50lx 이하 · 무산성 상자",
+      env: [["온도", "18–20℃"], ["상대습도", "45–50%"], ["조도", "50lx 이하 · 복사·스캔 시 노출 최소화"], ["보관", "무산성 완충 상자 · 신문·비닐·골판지 등 산성 재료와 분리"], ["전시", "복제본 전시 원칙 · 원본은 3개월 이내"], ["점검", "연 1회 상태 점검 · 황변·취화 진행 확인"]]
+    },
+    paperOld: {
+      k: "한지 고문서", sub: "닥섬유 한지·장황",
+      envShort: "20±2℃ · 50±5% · 50lx 이하 · 무산성 상자",
+      env: [["온도", "20±2℃"], ["상대습도", "50±5%"], ["조도", "50lx 이하 · 전시 100lx, 자외선 75μW/lm 이하"], ["보관", "무산성 상자에 평면 보관 · 장황(축·액자)은 보호 상자에 눕혀 보관"], ["전시", "연속 3개월 이내 · 조도·자외선 기록"], ["점검", "연 1회 상태 점검 · 곤충·곰팡이 흔적 확인"]]
+    },
+    film: {
+      k: "필름·영상", sub: "기록영화·필름 매체",
+      envShort: "5℃ 이하 · 30–40% · 밀봉·암소 보관",
+      env: [["온도", "5℃ 이하 (장기 보관 0–5℃)"], ["상대습도", "30–40% · 급변 금지"], ["조도", "암소 보관 · 전시는 디지털 복원본 사용"], ["보관", "밀봉 캔에 넣어 암소 보관 · 산화·아세트산 가스 배출 확인"], ["전시", "원본 투사 금지 · 복원본 상영"], ["점검", "연 1회 권취 상태·곰팡이·산화 확인 · 가연성 필름은 별도 내화 보관"]]
+    }
+  };
+  var CASE_BRIEF = {
+    "함평고구마 사건 경과 보고(1977) 등": {
+      p: "paperModern", mat: "종이(지류) · 필사·인쇄 문서",
+      dmg: "공개 설명 미기재 — 착수 전 상태 조사로 확정",
+      act: "세척 → 탈산 → 보강 → 배접 → 디지털화 중 상태에 맞춰 선별하고 건조·검수"
+    },
+    "로제타 셔우드 홀의 두루마리 기행편지(1890)": {
+      p: "paperOld", mat: "종이(지류) · 한지 두루마리 서신",
+      dmg: "공개 설명 미기재 — 착수 전 상태 조사로 확정",
+      act: "표장·배접층 조사 → 세척·보강·재배접 → 두루마리 형태 복원 · 보호 상자 보관"
+    },
+    "손기정 민족의 제전 기록영화(1936년)": {
+      p: "film", mat: "필름(영상) · 기록영화",
+      dmg: "열화 — 공개 문장 근거 ‘열화된 필름’",
+      act: "필름 세척·안정화 → 고해상 스캔·색보정 디지털 복원 → 상영용 복제본 제작, 원본은 암소 보존"
+    },
+    "안중근 단지 혈서 엽서(1909년)": {
+      p: "paperOld", mat: "종이(지류) · 엽서",
+      dmg: "공개 설명 미기재 — 착수 전 상태 조사로 확정",
+      act: "혈서 필적의 용해도 시험 → 건식 세척·국소 보강 → 열람용 복제본 제작"
+    },
+    "김수연 홍패(1434) 및 김호인 교지(1450)": {
+      p: "paperOld", mat: "종이(지류) · 고문서(교지·홍패)",
+      dmg: "공개 설명 미기재 — 착수 전 상태 조사로 확정",
+      act: "표장 조사 → 세척(용해도 시험)·보강·배접 → 평면 보관"
+    },
+    "열차운행계획표(1953)": {
+      p: "paperModern", mat: "종이(지류) · 인쇄 표",
+      dmg: "공개 설명 미기재 — 착수 전 상태 조사로 확정",
+      act: "세척 → 탈산 → 보강 → 배접 → 디지털화 → 건조·검수"
+    }
+  };
+  function caseDeltaHtml(c) {
+    var b = CASE_BRIEF[c.t];
+    if (!b) return "";
+    var pr = CASE_PROF[b.p];
+    return '<div class="case-delta">' +
+      '<p class="cd-cap">복원 전 → 후 핵심 변화<span>재질·손상 → 조치 → 보존 환경</span></p>' +
+      '<dl class="cd-rows">' +
+        '<div><dt>재질·손상</dt><dd><b>' + esc(b.mat) + '</b><span class="cd-note">' + esc(b.dmg) + '</span></dd></div>' +
+        '<div><dt>조치</dt><dd>' + esc(b.act) + '</dd></div>' +
+        '<div><dt>보존 환경</dt><dd>' + esc(pr.envShort) + '</dd></div>' +
+      '</dl></div>';
+  }
+
   /* ---------- featured gallery ---------- */
   var FEATURED = [
     "함평고구마 사건 경과 보고(1977) 등",
@@ -1154,11 +1233,21 @@
         '<div class="case-meta"><span class="yr">' + esc(c.y) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.o) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.s) + '</span></div>' +
         '<h3>' + esc(label) + '</h3>' +
         '<p>' + esc(c.d || "") + '</p>' +
+        caseDeltaHtml(c) +
+        '<div class="case-acts">' +
         '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">사례 보기 ↗</a>' +
+        '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다">📋 착수·검수 (.doc) ↓</button>' +
+        '</div>' +
         '</div></article>';
     });
     gal.innerHTML = html;
     Array.prototype.forEach.call(gal.querySelectorAll(".ba"), bindSlider);
+    gal.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-case]");
+      if (!btn) return;
+      var picked = CASES.filter(function (x) { return x.id === btn.dataset.case; })[0];
+      if (picked) downloadCaseChecklist(picked, btn);
+    });
     if ("IntersectionObserver" in window) {
       var io2 = new IntersectionObserver(function (es) {
         es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io2.unobserve(en.target); } });
@@ -2537,7 +2626,8 @@
         '<p class="dx-wait">훼손 유형을 하나 이상 선택하면 권장 복원 공정과 예상 기간, 공정별 공수와 예산까지 산출됩니다. 같은 손상이라도 형태에 따라 다른 공정이 권장됩니다 — 예를 들어 사진의 황변에는 탈산 대신 저습 보관과 디지털화를 권합니다.</p>' +
         '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
         '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>📄 시방서·진단서 (.doc)</button>' +
-        '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>📑 예산 내역서 (.doc)</button></div>' +
+        '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>📑 예산 내역서 (.doc)</button>' +
+        '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>📋 검수 체크리스트 (.doc)</button></div>' +
         '<p class="pc-cap" id="dxLive" aria-live="polite">훼손 유형을 선택하면 진단 결과가 표시됩니다.</p>';
       return;
     }
@@ -2581,8 +2671,9 @@
       bdBlockHtml(c) +
       '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
       '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button>' +
-      '<button class="btn btn-solid" type="button" id="dxBudgetBtn">📑 예산 내역서 (.doc)</button></div>' +
-      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 함께 들어갑니다.</p>' +
+      '<button class="btn btn-solid" type="button" id="dxBudgetBtn">📑 예산 내역서 (.doc)</button>' +
+      '<button class="btn btn-solid" type="button" id="dxCheckBtn">📋 검수 체크리스트 (.doc)</button></div>' +
+      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 들고, 보존과학 10항목·재료·환경·촬영 검수와 결재란은 검수 체크리스트(.doc)로 이어집니다.</p>' +
       '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
     bdFit();
   }
@@ -2646,6 +2737,8 @@
     if (e.target.closest("#dxReset")) { dxReset(); return; }
     var bd = e.target.closest("#dxBudgetBtn");
     if (bd && !bd.disabled) { downloadBudgetDoc(bd); return; }
+    var ck = e.target.closest("#dxCheckBtn");
+    if (ck && !ck.disabled) { downloadChecklistDoc(dxChecklistCtx(), ck); return; }
     var b = e.target.closest("#dxDocBtn");
     if (b && !b.disabled) downloadSpecDoc(b);
   });
@@ -3007,6 +3100,298 @@
       btn.innerHTML = "📑 내려받음 ✓";
       window.setTimeout(function () { btn.innerHTML = old; }, 1800);
     }
+  }
+
+  /* ---------- 복원 착수·준공 검수 체크리스트(.doc) ---------- */
+  var CK_CSS = [
+    ".tag{font-size:7pt;letter-spacing:.14em;border:.75pt solid #8f2c22;color:#8f2c22;padding:1.5pt 5pt;}",
+    "table.t td.chkcell{text-align:center;font-size:12pt;line-height:1.2;}",
+    "table.t td.judge{font-size:7.6pt;line-height:1.55;text-align:center;letter-spacing:0;}",
+    "table.t td.blank{height:30pt;}",
+    "table.t td.blank-lg{height:58pt;}",
+    "table.t.appr th{background:#f1ebe0;}",
+    "table.t.appr td.signcell{height:40pt;}",
+    ".lead{font-size:9.2pt;line-height:1.75;margin:0 0 6pt;}",
+    ".box{margin:6pt 0 10pt;padding:7pt 9pt;background:#f7f2e7;border-left:2.25pt solid #a8372a;font-size:8.2pt;line-height:1.65;}",
+    "table.t thead{display:table-header-group;}",
+    "table.t tr{page-break-inside:avoid;}",
+    "table.t.keep{page-break-inside:avoid;}",
+    "h2.sec{page-break-after:avoid;}"
+  ].join("\n");
+
+  /* 제2장 — 착수 전 보존과학 점검 10항목 */
+  var CK_SCI = [
+    ["기록물 상태 재조사", "처리 전 촬영·손상 지도와 실제 상태를 부위별로 대조하고, 수량과 결실·새 손상이 늘지 않았는지 확인한다.", "손상 지도 · 촬영 번호"],
+    ["재질·재료 동정", "지질(닥·양지 등), 충전재, 접착제, 안료와 먹의 종류를 확인하고, 이질 재료가 있으면 부위와 함께 기록한다.", "재질 동정 결과 · 시료 번호"],
+    ["생물 피해·오염 조사", "곰팡이 포자, 곤충 배설물·충도, 설치류 흔적을 확인한다. 생물 피해는 격리·건조 후에 착수한다.", "격리 조치 · HEPA 처리 기록"],
+    ["산도·열화도 측정", "표면 pH와 색차(ΔE)를 측정하고, 취화·바스라짐 정도를 비파괴로 판정해 수치로 남긴다.", "pH 측정값 · ΔE"],
+    ["필기·인장 용해도 시험", "먹·수성 잉크·인주·염료가 물과 알코올에 번지는지 여백에서 먼저 시험한다.", "시험 부위 · 결과"],
+    ["처리 재료 적합성", "닥 한지·풀·탈산제·무산성 상자가 원지와 색·평량·pH가 맞는지 확인하고, 시료로 먼저 시험한다.", "재료 성적서 · 시험편 결과"],
+    ["작업 환경", "작업실 온·습도(20±2℃, 50±5%), 조도, 환기·배기, 작업대 청결 상태를 측정해 기록한다.", "온습도계 · 측정 일시"],
+    ["안전·보안·인수인계", "유물 대장과 수량을 대조해 인수인계하고, 보관·출입·촬영 권한과 사고 대응 절차를 확인한다.", "인수인계서 · 수량 대조"],
+    ["촬영·기록 체계", "처리 전 촬영(600dpi 이상, 컬러 타깃·스케일 포함)과 처리 일지 번호가 서로 연결되는지 확인한다.", "촬영 번호 · 일지 번호"],
+    ["일정·인력·발주 조건", "시방서의 공정·기간과 실제 투입 인력·일정이 맞는지, 분할 발주 여부와 검수자 지정을 확인한다.", "시방서 번호 · 검수자"]
+  ];
+
+  /* 제4장 — 사용 재료·자재 검수 */
+  var CK_MAT = [
+    ["닥 한지 (보강·배접)", "원지와 같은 섬유·색. 평량은 원지보다 얇게. 무산성(pH 7.0–8.5) 확인", "매"],
+    ["밀가루 풀·천연 접착제", "정제 밀가루 풀 중심. 합성 접착제·테이프는 사용하지 않음", "회"],
+    ["탈산제 (수산화칼슘·중탄산마그네슘)", "농도·처리 시간을 기록하고 잔류 알칼리 0.5–1.5%를 확인", "회"],
+    ["무산성 상자·보관 봉투", "무산성·완충 재료, PVC-free. 유물보다 여유 있는 크기", "점"],
+    ["블로터·건조판·펠트", "무산성·무형광. 습식 처리 뒤 완만한 건조에 사용", "매"],
+    ["촬영·기록 매체", "600dpi 이상 무손실 파일, 컬러 타깃·스케일, 보존 매체 이중화", "건"]
+  ];
+
+  /* 제6장 — 촬영·기록 검수 */
+  var CK_PHOTO = [
+    ["처리 전 촬영", "전면·이면·손상부 부분 촬영. 600dpi 이상, 컬러 타깃과 스케일을 함께 배치"],
+    ["공정별 중간 촬영", "배접 분리 전 층 구조, 보강·충전 전후, 세척 전후를 같은 구도로 촬영"],
+    ["처리 후 촬영", "처리 전과 같은 조명·거리·색차 기준으로 다시 촬영해 비교가 가능하게 함"],
+    ["색·해상도 기준", "색차(ΔE)와 해상도 기준을 문서에 적고, 보정 전 원본 파일을 함께 보관"],
+    ["메타데이터", "기록물 번호·촬영일·촬영자·공정을 파일과 대장에 함께 기록"],
+    ["보존·이중화", "기관 저장장치와 별도 매체에 이중 보관하고 체크섬으로 무결성을 확인"]
+  ];
+
+  /* 제3장 — 공정별 완료 판정 기준 */
+  var CK_DONE = {
+    "세척": "표면 오염·분진이 제거되고 세척 부위에 번짐·변색이 없다. 건조 후 pH 변화를 기록한다.",
+    "탈산": "처리 부위 pH 상승과 잔류 알칼리(0.5–1.5%)를 측정해 기록한다. 색차 변화가 허용 범위 안이다.",
+    "보강": "결실부·찢김 접합이 어긋남 없이 맞고, 접합부가 원지와 두께·질감 차이 없이 마감되었다.",
+    "배접": "기포·주름·들뜸이 없고, 건조 후 뒤틀림이 육안과 평면 측정에서 허용 범위 안이다.",
+    "디지털화": "600dpi 이상, 색차 기준과 컬러 타깃이 포함되고, 파일 번호와 대장 번호가 일치한다."
+  };
+
+  var SUPPORT_CHAIN = {
+    "복원": ["세척", "탈산", "보강", "배접", "디지털화"],
+    "복원·복제": ["세척", "탈산", "보강", "배접", "디지털화"],
+    "복제": ["디지털화"],
+    "보존처리·디지털화": ["세척", "보강", "디지털화"],
+    "보존처리·디지털화·오디오복원": ["세척", "보강", "디지털화"],
+    "디지털화·디지털복원": ["디지털화"],
+    "응급복구": ["세척", "보강", "디지털화"]
+  };
+
+  function dxChecklistCtx() {
+    var c = dxCompute();
+    if (!c.picked.length) return null;
+    var n = c.picked.length;
+    return {
+      source: "dx",
+      name: (dxState.name || "").trim() || "미기재",
+      org: "", dept: "",
+      shape: c.fmt.k, media: c.fmt.sub,
+      qty: dxNum(c.period.qty) + "점·매",
+      support: "—",
+      dmgText: c.picked.map(function (d) { return d.k; }).join(", ") + " (" + n + "종)",
+      urgent: dxState.urgency, grade: c.grade, diff: c.diff,
+      procs: c.included.map(function (r) {
+        return { k: r.p.k, en: r.p.en, lv: r.lv.t, spec: r.notes.length ? r.notes.join(" ") : r.p.base, caution: r.p.caution + (r.risk ? " " + r.risk : "") };
+      }),
+      excluded: c.excluded.map(function (r) { return r.p.k; }),
+      env: c.fmt.env,
+      intro: "이 체크리스트는 훼손 사전 진단에서 입력한 기록물 형태·훼손 유형·수량·긴급도와, 그 결과로 만든 시방서·예산 내역서를 기준으로 작성한 착수·준공 확인서이다. 착수 전에는 제2장의 10항목으로 처리 전 상태를 수치와 사진으로 남기고, 그 결과로 시방서의 공정과 범위를 확정한다. 준공 시에는 같은 항목과 제6·7장으로 처리 결과를 확인한다.",
+      basis: "화면에서 입력한 값과 시방서(ARC-DX-), 예산 내역서(ARC-BD-)를 기준으로 자동 작성되었다."
+    };
+  }
+
+  function caseChecklistCtx(c) {
+    var b = CASE_BRIEF[c.t];
+    if (!b) return null;
+    var pr = CASE_PROF[b.p];
+    var chain = SUPPORT_CHAIN[c.s] || ["세척", "보강", "배접", "디지털화"];
+    var procs = chain.map(function (k) {
+      var base = null;
+      DX_PROCS.forEach(function (x) { if (x.k === k) base = x; });
+      return { k: k, en: base ? base.en : "", lv: "해당 시", spec: base ? base.base : "", caution: base ? base.caution : "" };
+    });
+    return {
+      source: "case",
+      name: c.t, org: c.o || "", dept: "",
+      shape: pr.k, media: pr.sub,
+      qty: c.q || "—",
+      support: c.s || "—",
+      dmgText: b.dmg,
+      urgent: "—", grade: "—", diff: "—",
+      procs: procs, excluded: [],
+      env: pr.env,
+      intro: "이 체크리스트는 공개된 복원 사례 「" + c.t + "」의 재질과 지원 유형(" + (c.s || "미기재") + ")을 기준으로 작성한 착수·준공 확인서이다. 공개 자료에는 세부 손상과 처리 공정이 나오지 않으므로, 제2장의 상태 점검과 제3장의 공정은 현장 조사에서 채운다.",
+      basis: "공개된 사례의 재질·지원 유형만을 기준으로 작성했고, 사례의 세부 공정·손상은 공개 문장에 없어 비워 두었다."
+    };
+  }
+
+  function buildChecklistDoc(ctx) {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-CK-" + code;
+    var refDx = "ARC-DX-" + code;
+    var refBd = "ARC-BD-" + code;
+    var dpart = t.date.split("-");
+    var dateKr = dpart[0] + "년 " + Number(dpart[1]) + "월 " + Number(dpart[2]) + "일";
+    var refText = ctx.source === "dx"
+      ? "시방서·사전 진단서 " + refDx + " · 예산 산출 내역서 " + refBd
+      : "공개 사례 자료 · " + (ctx.org || "소장 기관") + " · 사례 ID " + (ctx.id || "—");
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록물 복원 사업 착수·준공 검수 체크리스트 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + CK_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록물 복원 사업<br>착수·준공 검수 체크리스트</p>');
+    g.push('<p class="doc-sub">문서번호 ' + docNo + " · 작성일 " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">착수·준공 공용</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>기록물명</th><td colspan="3">' + esc(ctx.name) + "</td></tr>");
+    g.push('<tr><th>소장·요청 기관</th><td>' + esc(ctx.org || "") + '</td><th>담당 부서</th><td></td></tr>');
+    g.push('<tr><th>기록물 형태</th><td class="c">' + esc(ctx.shape) + '</td><th>수량</th><td class="c">' + esc(ctx.qty) + "</td></tr>");
+    g.push('<tr><th>매체·재질</th><td class="c">' + esc(ctx.media) + '</td><th>지원 유형</th><td class="c">' + esc(ctx.support) + "</td></tr>");
+    g.push('<tr><th>훼손 유형</th><td colspan="3">' + esc(ctx.dmgText) + "</td></tr>");
+    g.push('<tr><th>긴급도·시급성</th><td class="c">' + esc(ctx.urgent) + ' · ' + esc(ctx.grade) + '</td><th>복원 난이도</th><td class="c">' + esc(ctx.diff) + "</td></tr>");
+    g.push('<tr><th>착수 예정일</th><td></td><th>준공 예정일</th><td></td></tr>');
+    g.push('<tr><th>참조 문서</th><td colspan="3">' + esc(refText) + "</td></tr>");
+    g.push("</table>");
+
+    /* 1 */
+    g.push('<h2 class="sec">1. 적용 범위와 사용 방법</h2>');
+    g.push('<p class="lead">' + esc(ctx.intro) + "</p>");
+    g.push('<div class="box"><b>사용 방법</b> · 착수 전에는 제2~3장을, 준공 시에는 제6~7장을 다시 확인한다. 해당하지 않는 항목은 비우지 말고 ‘해당없음’으로 적는다. 모든 판정에는 측정값·사진 번호·확인자처럼 나중에 검증할 수 있는 근거를 남긴다.</div>');
+
+    /* 2 */
+    g.push('<h2 class="sec">2. 착수 전 보존과학 점검 10항목</h2>');
+    g.push('<p class="body">형태와 손상 이름만으로는 처리 범위를 정할 수 없다. 아래 10항목으로 처리 전 상태를 수치와 사진으로 남기고, 이 결과로 시방서의 공정과 범위를 확정한다. 측정값은 처리 후 비교의 기준이 되므로 단위와 측정기를 함께 적는다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:18%"><col style="width:44%"><col style="width:14%"><col style="width:19%"></colgroup><thead>' +
+      '<tr><th class="c">연번</th><th>점검 항목</th><th>확인 기준</th><th class="c">판정</th><th>근거·측정값</th></tr></thead><tbody>');
+    CK_SCI.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) +
+        '</td><td class="judge">☐ 적합　☐ 보완<br>☐ 해당없음</td><td></td></tr>');
+    });
+    g.push("</tbody></table>");
+
+    /* 3 */
+    g.push('<h2 class="sec">3. 공정별 착수·완료 확인</h2>');
+    g.push('<p class="body">' + (ctx.source === "dx"
+      ? "권장 공정과 시방 내용은 같은 입력으로 만든 시방서(" + refDx + ")와 같다. 실제 적용 공정과 범위는 제2장 점검 결과로 확정한다."
+      : "공개 사례에는 세부 공정이 나오지 않으므로 지원 유형 기준 대표 흐름으로 두었다. 실제 적용 공정은 제2장 점검 결과로 확정한다.") +
+      " 사용하지 않는 공정은 ‘해당없음’으로 적고, 순서를 바꾸면 그 사유를 비고에 남긴다.</p>");
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:33%"><col style="width:39%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">연번</th><th>공정</th><th>착수 전 확인</th><th>완료 판정 기준</th><th class="c">확인</th></tr></thead><tbody>');
+    ctx.procs.forEach(function (p, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(p.k) + "</b><br><span class=\"muted\">" + esc(p.en) +
+        "</span></td><td>" + esc(p.caution || "—") + "</td><td>" + esc(CK_DONE[p.k] || p.spec || "—") +
+        '</td><td class="chkcell">☐</td></tr>');
+    });
+    if (ctx.excluded.length) {
+      g.push('<tr><td class="c">—</td><td><b>적용 제외</b></td><td colspan="3">' + esc(ctx.excluded.join(", ")) + " — 이번 조건에서 시방서가 제외한 공정이다.</td></tr>");
+    }
+    g.push("</tbody></table>");
+
+    /* 4 */
+    g.push('<h2 class="sec">4. 사용 재료·자재 검수</h2>');
+    g.push('<p class="body">재료는 원지와 색·평량·pH가 맞는 것을 쓰고, 성적서와 시험편 결과를 남긴다. 원본에 직접 붙이는 재료는 시료로 먼저 시험한 뒤 사용하고, 규격이 다른 재료로 대체하면 사유를 적는다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:27%"><col style="width:44%"><col style="width:9%"><col style="width:15%"></colgroup><thead>' +
+      '<tr><th class="c">연번</th><th>재료·자재</th><th>규격·적합 기준</th><th class="c">단위</th><th class="c">검수 결과</th></tr></thead><tbody>');
+    CK_MAT.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + '</td><td class="c">' + esc(r[2]) + "</td><td></td></tr>");
+    });
+    g.push('<tr><th colspan="5">사용하지 않은 재료 · 추가 구입 내역</th></tr>');
+    g.push('<tr><td colspan="5" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 5 */
+    g.push('<h2 class="sec">5. 보존 환경 검수</h2>');
+    g.push('<p class="body">처리 후 보관·전시 환경이 권고 기준에 들어오는지 측정값으로 확인한다. 측정은 같은 날 같은 지점에서 3회 이상 하고, 서고는 월 1회 이상 기록을 남긴다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:42%"><col style="width:24%"><col style="width:18%"></colgroup><thead>' +
+      '<tr><th>항목</th><th>권고 기준</th><th>측정값</th><th class="c">판정</th></tr></thead><tbody>');
+    ctx.env.forEach(function (e) {
+      g.push('<tr><td><b>' + esc(e[0]) + "</b></td><td>" + esc(e[1]) + '</td><td class="blank">&nbsp;</td><td class="judge">☐ 적합<br>☐ 보완</td></tr>');
+    });
+    g.push('<tr><th>측정 일시·측정기</th><td colspan="3" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 6 */
+    g.push('<h2 class="sec">6. 촬영·기록 검수</h2>');
+    g.push('<p class="body">촬영은 처리 전·중·후를 같은 조건으로 남겨 복원 전후 비교와 이후 열화 판단의 기준이 되게 한다. 원본 파일은 덮어쓰지 않고, 보정본과 함께 보관한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:20%"><col style="width:65%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">연번</th><th>촬영·기록 항목</th><th>기준</th><th class="c">확인</th></tr></thead><tbody>');
+    CK_PHOTO.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + '</td><td class="chkcell">☐</td></tr>');
+    });
+    g.push('<tr><th colspan="4">촬영 파일 번호 · 보관 위치</th></tr>');
+    g.push('<tr><td colspan="4" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 7 */
+    g.push('<h2 class="sec">7. 준공 종합 판정</h2>');
+    g.push('<table class="t keep"><colgroup><col style="width:18%"><col style="width:82%"></colgroup>' +
+      '<tr><th>종합 판정</th><td class="judge">☐ 적합　　☐ 조건부 적합　　☐ 부적합</td></tr>' +
+      '<tr><th>보완 사항</th><td class="blank-lg">&nbsp;</td></tr>' +
+      '<tr><th>재검수 일자</th><td class="blank">&nbsp;</td></tr>' +
+      '<tr><th>검수 의견</th><td class="blank-lg">&nbsp;</td></tr></table>');
+    g.push('<p class="muted">※ 조건부 적합·부적합은 보완한 뒤 같은 항목으로 다시 검수하고, 그 결과를 이 문서에 이어 적는다.</p>');
+
+    /* 8 */
+    g.push('<h2 class="sec">8. 결재란</h2>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">결<br>재</th><th class="c">담당</th><th class="c">검수</th><th class="c">승인</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>소속·직위</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>성명</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>일자</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">※ 착수 시와 준공 시 각각 작성한다. 준공 검수는 착수 때와 다른 검수자가 맡는 것을 원칙으로 하며, 서명은 자필 또는 전자서명으로 한다.</p>');
+    g.push('<p class="body" style="margin-top:8pt">시행일 : ______년 ____월 ____일　·　접수번호 : ________________　·　처리과 : ________________</p>');
+
+    /* 부록 */
+    g.push('<h2 class="sec">부록. 근거와 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>제2장의 10항목은 종이·사진·필름 기록물 보존처리의 일반 점검 항목을 정리한 것이다. 기관의 보존처리 규정과 전문가 판단이 우선한다.</li>");
+    g.push("<li>판정 기준에 적은 수치(온·습도, 조도, 해상도, 잔류 알칼리 등)는 일반 권고 범위이며, 유물의 재질과 상태에 따라 달라질 수 있다.</li>");
+    g.push("<li>" + esc(ctx.basis) + "</li>");
+    g.push("<li>서명·측정값·사진 번호는 자동으로 채우지 않는다. 실제 처리 결과를 확인한 담당자가 직접 적는다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다. 한글에서는 ‘파일 → 불러오기’로 연다.</li>");
+    g.push("</ul>");
+
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">위와 같이 확인한다.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(dateKr) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">확인 기관 : ______________________________  (직인)</p>');
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + esc(ctx.shape) + " · " + esc(ctx.source === "dx" ? "진단 입력 기준" : "공개 사례 기준") + "</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadChecklistDoc(ctx, btn) {
+    if (!ctx) return;
+    var html = buildChecklistDoc(ctx);
+    if (!html) return;
+    var t = nowParts();
+    var nm = String(ctx.name || "기록물").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "").slice(0, 24) || "기록물";
+    var fname = "복원-착수-준공-검수-체크리스트_" + nm + "_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = "📋 내려받음 ✓";
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
+  function downloadCaseChecklist(c, btn) {
+    var ctx = caseChecklistCtx(c);
+    if (ctx) ctx.id = c.id;
+    downloadChecklistDoc(ctx, btn);
   }
 
   function render() {
