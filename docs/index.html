@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·좌우 나란히 보기·검색·다중 필터·CSV 내려받기까지.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교 가이드.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 검색·다중 필터 · CSV">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -294,6 +294,67 @@
   .type p{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.7}
   .type .cnt{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
 
+  /* process guide */
+  .proc{background:linear-gradient(180deg,var(--paper-2),var(--paper));border-top:1px solid var(--hair)}
+  .proc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .proc-tab{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair-2);background:rgba(255,253,248,.7);
+    color:var(--muted);border-radius:999px;padding:9px 15px;font-family:var(--sans);font-size:13px;font-weight:650;
+    cursor:pointer;transition:.18s;letter-spacing:-.01em
+  }
+  .proc-tab:hover{border-color:var(--ink);color:var(--ink)}
+  .proc-tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#f8f4ec}
+  .proc-tab .pi{font-size:14px;line-height:1}
+  .proc-tab .pn{font-family:var(--mono);font-size:10px;opacity:.72;font-weight:400}
+  .proc-panel{
+    display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,40px);
+    border:1px solid var(--hair);border-radius:14px;background:#fffdf8;padding:clamp(18px,2.4vw,30px)
+  }
+  .proc-panel[hidden]{display:none}
+  .pp-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .pp-title{font-size:clamp(19px,2vw,24px);margin:9px 0 8px;line-height:1.35}
+  .pp-lede{font-size:13px;color:var(--muted);line-height:1.8}
+  .pp-signs{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .pp-signs li{font-size:12.5px;color:var(--body);line-height:1.7;padding-left:14px;position:relative}
+  .pp-signs li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .pp-signs b{color:var(--ink)}
+  .pp-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--hair)}
+  .pp-meta span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+  .pp-meta b{display:block;font-size:12.5px;color:var(--ink);margin-top:5px;line-height:1.5}
+  .pp-cases{margin-top:18px}
+  .pp-cases h4{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .pp-cases ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .pp-cases a{font-size:12px;color:var(--red);border-bottom:1px solid rgba(168,55,42,.28);align-self:flex-start;line-height:1.6}
+  .pp-cases a:hover{color:#7f281e}
+  .pp-cases .none{font-size:12px;color:var(--dim);line-height:1.65}
+  .pp-flow-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:0 0 9px;border-bottom:1px solid var(--hair);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .steps{list-style:none;margin:0;padding:0}
+  .step{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--hair)}
+  .step:last-child{border-bottom:none;padding-bottom:2px}
+  .step .sn{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);padding-top:1px}
+  .step b{display:block;font-size:12.5px;color:var(--ink);line-height:1.5}
+  .step p{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:3px}
+  .step .sa b{color:var(--jade)}
+  .pp-synth{margin-top:14px;padding:12px 14px;border-radius:9px;background:rgba(63,101,85,.08);font-size:12px;color:var(--body);line-height:1.7}
+  .pp-synth b{color:var(--jade);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+  .pc-wrap{margin-top:clamp(22px,3vw,34px);border:1px solid var(--hair);border-radius:14px;background:rgba(255,253,248,.6);padding:clamp(16px,2vw,24px)}
+  .pc-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .pc-head h3{font-size:17px}
+  .pc-head p{font-size:12px;color:var(--dim)}
+  .pc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pc{width:100%;min-width:700px;border-collapse:collapse;font-size:12px}
+  .pc th,.pc td{border-bottom:1px solid var(--hair);padding:10px;text-align:left;vertical-align:top;line-height:1.6}
+  .pc thead th{font-family:var(--serif);font-size:12.5px;color:var(--ink);border-bottom:1px solid var(--hair-2);white-space:nowrap}
+  .pc thead th .pi{margin-right:5px}
+  .pc thead th .pn{font-family:var(--mono);font-size:9.5px;color:var(--dim);font-weight:400;margin-left:4px}
+  .pc tbody th{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);text-transform:uppercase;white-space:nowrap;font-weight:600}
+  .pc td{color:var(--body)}
+  .pc .sel{background:rgba(168,55,42,.07);color:var(--ink)}
+  .pc thead th.sel{color:var(--red)}
+  .pc-hint{display:none;font-size:11px;color:var(--dim);margin-top:8px}
+  .pc-cap{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
   .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
@@ -326,6 +387,7 @@
     .hero-grid{grid-template-columns:minmax(0,1fr)}
     .gal{grid-template-columns:minmax(0,1fr)}
     .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .proc-panel{grid-template-columns:minmax(0,1fr)}
     .method{grid-template-columns:minmax(0,1fr)}
     .source .grid{grid-template-columns:minmax(0,1fr)}
     .rows{grid-template-columns:minmax(0,1fr)}
@@ -345,6 +407,15 @@
     .fig-cap{flex-direction:column;gap:6px}
     .fig-cap .meta{text-align:left}
     .types{grid-template-columns:minmax(0,1fr)}
+    .proc-tab{font-size:12px;padding:8px 12px}
+    .proc-panel{padding:16px}
+    .pp-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .pp-flow-head{display:none}
+    .step{grid-template-columns:22px minmax(0,1fr);gap:9px}
+    .step .sa{grid-column:2;margin-top:7px;padding-left:10px;border-left:2px solid rgba(63,101,85,.25)}
+    .pc{min-width:640px;font-size:11.5px}
+    .pc th,.pc td{padding:9px 8px}
+    .pc-hint{display:block}
     .feat{grid-template-columns:minmax(0,1fr)}
     .stack div{grid-template-columns:96px 1fr;gap:10px}
     .ba .knob{width:32px;height:32px}
@@ -384,6 +455,7 @@
       <a href="#compare">복원 전후</a>
       <a href="#timeline">타임라인</a>
       <a href="#types">복원 유형</a>
+      <a href="#process">복원 공정</a>
       <a href="#method">아카이브 소개</a>
     </nav>
     <div class="top-act">
@@ -480,6 +552,7 @@
           <div class="filters" id="mediaChips" role="group" aria-label="매체 필터"></div>
           <div class="tf-act">
             <button class="btn btn-line btn-sm" id="resetBtn" type="button">필터 초기화</button>
+            <button class="btn btn-line btn-sm" id="docBtn" type="button" title="현재 조건에 맞는 사례를 개요·훼손 유형별 통계·사례별 상세표로 묶은 워드(.doc) 보고서로 내려받습니다"><span id="docLabel">📄 공문서 보고서 (.doc)</span> <span aria-hidden="true">↓</span></button>
             <button class="btn btn-solid btn-sm" id="csvBtn" type="button" title="현재 필터·검색에 맞는 사례 목록을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다"><span id="csvLabel">CSV 내려받기</span> <span aria-hidden="true">↓</span></button>
           </div>
         </div>
@@ -493,7 +566,7 @@
         <span id="listCount" aria-live="polite">44건</span>
       </div>
       <div class="rows reveal" id="rows"></div>
-      <p class="note-strip" style="margin-top:20px"><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다. CSV는 엑셀에서 한글이 깨지지 않도록 UTF-8(BOM)으로 저장됩니다.</p>
+      <p class="note-strip" style="margin-top:20px"><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다. CSV와 보고서(.doc)는 한글이 깨지지 않도록 UTF-8(BOM)으로 저장되며, 모든 변환은 브라우저 안에서 이루어져 데이터가 외부로 전송되지 않습니다. 워드에서 형식 확인 창이 뜨면 ‘예’를 누르면 열립니다.</p>
     </div>
   </section>
 
@@ -508,6 +581,32 @@
         <span class="side">7개 유형</span>
       </div>
       <div class="types" id="typeGrid"></div>
+    </div>
+  </section>
+
+  <section class="part proc" id="process">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">Damage × Treatment</p>
+          <h2 style="margin-top:10px">🔬 훼손 유형별 복원 공정 비교</h2>
+          <p>같은 종이라도 손상의 원인이 다르면 첫 조치와 공정 순서가 달라집니다. 유형을 고르면 전통 수복 공정과 AI 판독·디지털 복원의 접점이 여섯 단계로 이어지고, 아래 표에서 네 유형을 같은 기준으로 나란히 비교할 수 있습니다.</p>
+        </div>
+        <span class="side">4개 유형 · 6단계</span>
+      </div>
+      <div class="proc-tabs reveal" id="procTabs" role="tablist" aria-label="훼손 유형 선택"></div>
+      <div id="procPanels"></div>
+      <div class="pc-wrap reveal">
+        <div class="pc-head">
+          <h3>네 유형 한눈에 비교</h3>
+          <p>선택한 유형의 열이 강조됩니다</p>
+        </div>
+        <div class="pc-scroll">
+          <table class="pc" id="pcTable"></table>
+        </div>
+        <p class="pc-hint">표를 좌우로 밀면 네 유형을 모두 볼 수 있습니다.</p>
+      </div>
+      <p class="note-strip"><b>근거</b> 공정 서술은 국내 종이 기록물 보존처리의 일반 절차를 정리한 것이고, AI 연계는 적용할 수 있는 접점을 정리한 것으로 실제 적용 여부는 기관이 판단할 몫입니다. 유형별 ‘원문 근거 사례’ 수는 국가기록원이 공개한 사례 설명문에 해당 손상이 명시된 건수이며, 설명문에 없는 유형을 추정해 채우지 않았습니다.</p>
     </div>
   </section>
 
@@ -539,6 +638,8 @@
             <li>복원 전후를 겹쳐 보는 드래그 비교 슬라이더와 2.6배 돋보기</li>
             <li>45건 사례의 검색·연도·기관·유형 필터</li>
             <li>필터 결과를 엑셀용 CSV로 내려받기</li>
+            <li>필터 결과를 개요·통계·상세표를 갖춘 공문서 보고서(.doc)로 내려받기</li>
+            <li>충해·수해·산화·배접 탈락의 복원 공정과 AI 판독 연계 비교</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
             <li>연도별 사례를 한눈에 보는 타임라인</li>
@@ -861,6 +962,7 @@
   /* 컨트롤 채우기 */
   var qInput = $("q"), qClear = $("qClear"), yearSel = $("yearSel"), typeSel = $("typeSel");
   var mediaWrap = $("mediaChips"), resetBtn = $("resetBtn"), csvBtn = $("csvBtn"), csvLabel = $("csvLabel");
+  var docBtn = $("docBtn"), docLabel = $("docLabel");
 
   var catDefs = [
     ["all", "전체"],
@@ -978,6 +1080,435 @@
   }
   if (csvBtn) csvBtn.addEventListener("click", downloadCSV);
 
+  /* ---------- 훼손 유형 정의 (복원 공정 가이드 · 보고서 공용) ---------- */
+  var DMG = [
+    {
+      k: "충해",
+      icon: "🪲",
+      en: "Insect & pest damage",
+      title: "곤충이 파고든 자리, 섬유가 끊긴 종이",
+      lede: "충식(蟲蝕)은 표지를 뚫고 본문까지 이어집니다. 문제는 구멍 자체보다 끊긴 섬유와 남은 배설물입니다. 분진이 습기를 머금으면 2차 곰팡이로 번집니다.",
+      signs: [
+        ["충식(蟲蝕)", "가장자리에서 시작해 안쪽으로 이어지는 원형·불규칙 구멍."],
+        ["분진·배설물", "접힌 사이에 남은 알갱이가 습기를 머금어 얼룩과 곰팡이의 씨앗이 됩니다."],
+        ["섬유 약화", "구멍 주변이 바스러져 손으로 넘기기만 해도 결실이 늘어납니다."]
+      ],
+      first: "격리 · 저온 보관",
+      level: "중",
+      symptoms: "충식 구멍 · 가장자리 갉힘 · 분진",
+      phys: "건식 세척 · 결실부 보수 · 배접",
+      tech: "고해상 촬영 · 결실부 텍스처",
+      ai: "충식 분포 자동 검출 · 결실 글자 후보",
+      kw: ["충해", "충식", "해충", "곤충", "좀", "벌레"],
+      steps: [
+        ["격리·상태 조사", "해충의 종류와 활동 흔적을 확인하고 문서별 손상 지도를 만듭니다.", "고해상 촬영본에서 충식 구멍을 자동 검출해 손상 지도를 함께 만듭니다."],
+        ["살충·안정화", "진공·저산소(질소) 처리나 저온 냉동을 씁니다. 약제 훈증은 종이와 잉크에 잔류 위험이 있습니다.", "처리 전후 촬영을 비교해 살아 있는 개체가 남았는지 사진으로 점검합니다."],
+        ["건식 세척", "연질 브러시와 미세 진공으로 분진·알·사체 잔해를 걷어냅니다.", "표면 결함 검출로 세척이 필요한 영역을 표시합니다."],
+        ["결실부 보수", "닥섬유 펄프와 한지 조각으로 구멍을 메우고 주변과 색을 맞춥니다.", "주변 결·색 통계로 보수지의 색과 두께를 추천하고 결실 글자 후보를 근거·신뢰도와 함께 제시합니다. 원문은 덮지 않습니다."],
+        ["배접", "원지보다 얇은 닥 한지를 뒷면에 붙여 끊긴 섬유를 지지합니다.", "배접 뒤 기복과 주름을 3D 스캔으로 비교합니다."],
+        ["건조·압착·보관", "완만하게 건조해 압착하고 20±2℃·상대습도 45~55%에서 방충과 정기 점검으로 관리합니다.", "보관 환경 기록과 손상 변화를 시계열로 추적합니다."]
+      ]
+    },
+    {
+      k: "수해",
+      icon: "🌊",
+      en: "Water damage & soaking",
+      title: "젖은 종이는 마르는 순간 블록이 됩니다",
+      lede: "수용성 잉크는 물을 따라 번지고, 48시간을 넘기면 곰팡이가 폭발합니다. 첫 조치가 결과의 대부분을 정합니다.",
+      signs: [
+        ["블록화", "젖은 장이 마르며 서로 붙어 한 덩어리로 굳습니다. 분리하지 못하면 원문을 잃습니다."],
+        ["잉크 번짐", "수용성 잉크가 물을 따라 퍼져 글자 경계가 무너집니다."],
+        ["오염·곰팡이", "흙과 녹이 침전하고, 습한 채 방치하면 48시간 안에 곰팡이가 번집니다."]
+      ],
+      first: "동결(-20℃) · 습윤 유지",
+      level: "상",
+      symptoms: "블록화 · 잉크 번짐 · 곰팡이",
+      phys: "동결·동결건조 · 블록 분리 · 재배접",
+      tech: "다중 분광 촬영 · 정합(registration)",
+      ai: "소실 잉크 탐지 · 번짐 경계 추적",
+      kw: ["수침", "침수", "수해", "물에 젖", "습윤", "곰팡이", "동결"],
+      steps: [
+        ["긴급 안정화", "마르기 전에 젖은 상태를 유지한 채 비닐로 싸서 -20℃에서 동결합니다. 자연 건조는 금지입니다.", "수침 범위와 오염 분포를 촬영해 응급복구 우선순위를 정합니다."],
+        ["해동·블록 분리", "진공동결건조로 수분을 승화시키거나 해동 후 마이크로 스패튤라로 장을 하나씩 떼어냅니다.", "건조 전후 이미지를 정합해 변형량과 수축률을 측정합니다."],
+        ["세척", "탈이온수 흡인 테이블에서 오염과 산을 씻어 확산을 멈춥니다.", "다중 분광 촬영으로 육안에 보이지 않는 잉크 흔적을 찾아냅니다."],
+        ["보수·재배접", "결실부를 보수하고 새 배접으로 지지합니다.", "소실 필획 후보를 제시하고 번짐 경계를 자동으로 따라갑니다."],
+        ["재판독", "번지고 지워진 글자를 돋보기와 광학 장비로 다시 읽습니다.", "적외선·초분광 이미지를 겹쳐 지워진 층의 글자를 판독 보조합니다."],
+        ["건조·보관", "저습 서랍에서 천천히 건조하고 곰팡이 재발을 살핍니다.", "곰팡이 반점을 자동 검출해 조기 경보를 냅니다."]
+      ]
+    },
+    {
+      k: "산화",
+      icon: "🍂",
+      en: "Acidification & oxidation",
+      title: "종이가 스스로 산이 되어 바스러집니다",
+      lede: "갈변과 취화는 되돌릴 수 없고, 탈산은 진행을 늦추는 처리입니다. 철갈산 잉크는 글자 주변을 파먹습니다.",
+      signs: [
+        ["갈변·취화", "여백이 노랗게 변하고 가장자리부터 바스러집니다. 산성도는 pH 4~5로 떨어집니다."],
+        ["잉크 부식", "철갈산 잉크가 산화하며 글자 주변에 구멍을 뚫습니다."],
+        ["열화·바램", "필름 유제층이 열화하고 색이 바랩니다."]
+      ],
+      first: "산성 재료와 분리 · 차광·저온",
+      level: "중",
+      symptoms: "갈변 · 취화 · 잉크 부식",
+      phys: "탈산·알칼리 완충 · 세척 · 배접",
+      tech: "색차(ΔE) · pH 기록 · 투과 촬영",
+      ai: "부식 지도 · 열화 등급 분류",
+      kw: ["탈산", "산성", "산화", "변색", "갈변", "열화", "취화", "바스라"],
+      steps: [
+        ["산성도 측정", "pH와 잉크 부식을 조사해 처리 범위를 정합니다.", "반사·투과 촬영으로 잉크 부식 지도를 만들고 열화 등급을 자동 분류합니다."],
+        ["건식 세척", "표면 오염을 걷어내 처리약이 고르게 스며들게 합니다.", "미세 균열과 박리를 검출해 세척 전 위험부를 표시합니다."],
+        ["탈산·알칼리 완충", "수산화칼슘·중탄산마그네슘으로 잔류 산을 중화하고 알칼리 완충을 남깁니다.", "처리 전후 색차와 pH를 기록해 문서에 자동으로 붙입니다."],
+        ["세척·건조", "탈이온수로 세척하고 뒤틀림 없이 건조합니다.", "건조 중 균열 발생을 검출합니다."],
+        ["배접·보수", "취약부를 얇은 한지로 지지합니다.", "3D 스캔으로 기복과 두께 변화를 측정합니다."],
+        ["보관", "무산성 상자와 완충지, 18~20℃·상대습도 45~50%에서 보관합니다.", "시계열 색 변화로 열화 속도를 예측합니다."]
+      ]
+    },
+    {
+      k: "배접 탈락",
+      icon: "📜",
+      en: "Backing detachment",
+      title: "지지대가 떨어져 나간 층의 기록",
+      lede: "배접지는 원지의 지지대입니다. 접착제가 늙으면 층이 들뜨고 주름이 잡히며, 순서를 틀리면 원지가 찢어집니다. 층 구조를 먼저 읽는 일이 절반입니다.",
+      signs: [
+        ["들뜸·주름", "배접지가 원지에서 떨어져 물결처럼 들뜹니다."],
+        ["층간 박리", "밀가루 풀의 접착력이 떨어져 층이 갈라지고 두루마리·족자가 뒤틀립니다."],
+        ["지지체 분리", "유리·판넬에 붙은 사진처럼 지지체와 원지가 갈라진 상태입니다."]
+      ],
+      first: "평면 보관 · 누르지 않기",
+      level: "상",
+      symptoms: "들뜸 · 주름 · 층간 박리",
+      phys: "건식 박리 · 잔여 풀 제거 · 재배접",
+      tech: "OCT·적외선 단층 촬영",
+      ai: "박리면 시각화 · 필획 정합 추적",
+      kw: ["배접", "박리", "들뜸", "탈락", "분리", "유리부착"],
+      steps: [
+        ["층 구조 조사", "섬유 방향과 층별 두께, 접착제를 확인합니다.", "OCT·적외선 단층 촬영으로 박리면을 시각화합니다."],
+        ["건식 박리", "안전한 모서리부터 마이크로 스패튤라로 조금씩 떼어냅니다.", "필획 정합을 추적해 박리 중 어긋남을 감지합니다."],
+        ["잔여 풀 제거", "습식·효소 정제로 접착제 잔류를 없앱니다.", "자외선 형광 촬영으로 남은 풀 자리를 찾습니다."],
+        ["재배접", "원지보다 얇은 닥 한지로 섬유 방향을 맞춰 다시 붙입니다.", "배접지의 두께와 평량을 추천합니다."],
+        ["건조·압착", "건조판과 펠트로 완만하게 말려 뒤틀림을 막습니다.", "평면도와 기복을 3D로 비교합니다."],
+        ["표구·보관", "축·액자 형태를 복원하고 환경을 관리합니다.", "복원 전후 비교 영상과 보고서를 자동으로 만듭니다."]
+      ]
+    }
+  ];
+
+  function dmgHay(c) { return [c.t, c.d, c.s, c.q, c.o, c.c].join(" "); }
+  function classify(c) {
+    var hay = dmgHay(c), out = [];
+    DMG.forEach(function (d) {
+      for (var i = 0; i < d.kw.length; i++) {
+        if (hay.indexOf(d.kw[i]) > -1) { out.push({ k: d.k, kw: d.kw[i] }); break; }
+      }
+    });
+    return out;
+  }
+  function dmgLabel(c) { return classify(c).map(function (x) { return x.k; }).join("·"); }
+  function relatedTo(d, list) {
+    return (list || CASES).filter(function (c) {
+      return classify(c).some(function (x) { return x.k === d.k; });
+    });
+  }
+
+  /* ---------- 복원 공정 비교 가이드 ---------- */
+  var procTabs = $("procTabs"), procPanels = $("procPanels"), pcTable = $("pcTable");
+  var dmgActive = 0;
+
+  function stepHtml(st, i) {
+    var n = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<li class="step"><span class="sn" aria-hidden="true">' + n + "</span>" +
+      '<div class="st"><b>' + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></div>" +
+      '<div class="sa"><b>AI 연계</b><p>' + esc(st[2]) + "</p></div></li>";
+  }
+  function panelHtml(d, i) {
+    var rel = relatedTo(d);
+    var casesHtml = rel.length
+      ? "<ul>" + rel.map(function (c) {
+          return '<li><a href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' + esc(c.y) + " · " + esc(c.t) + " ↗</a></li>";
+        }).join("") + "</ul>"
+      : '<p class="none">수록된 44건 가운데 설명문에 ‘' + esc(d.k) + "’가 명시된 사례는 아직 없습니다. 유형을 추정해 채우지 않았습니다.</p>";
+    return '<div class="proc-panel" role="tabpanel" id="dmgPanel' + i + '" aria-labelledby="dmgTab' + i + '" tabindex="0"' + (i === dmgActive ? "" : " hidden") + ">" +
+      '<div class="pp-side">' +
+        '<p class="pp-kicker">' + esc(d.en) + "</p>" +
+        '<h3 class="pp-title">' + esc(d.title) + "</h3>" +
+        '<p class="pp-lede">' + esc(d.lede) + "</p>" +
+        '<ul class="pp-signs">' + d.signs.map(function (sg) {
+          return "<li><b>" + esc(sg[0]) + "</b> " + esc(sg[1]) + "</li>";
+        }).join("") + "</ul>" +
+        '<div class="pp-meta">' +
+          "<div><span>첫 24시간</span><b>" + esc(d.first) + "</b></div>" +
+          "<div><span>회복 난이도</span><b>" + esc(d.level) + "</b></div>" +
+          "<div><span>원문 근거 사례</span><b>" + rel.length + "건</b></div>" +
+        "</div>" +
+        '<div class="pp-cases"><h4>관련 사례</h4>' + casesHtml + "</div>" +
+      "</div>" +
+      '<div class="pp-flow">' +
+        '<div class="pp-flow-head"><span>전통 수복 공정</span><span>AI 판독 · 디지털 복원 연계</span></div>' +
+        '<ol class="steps">' + d.steps.map(stepHtml).join("") + "</ol>" +
+        '<p class="pp-synth"><b>연계 흐름</b>촬영 → 판독 → 가설 → 전문가 검증 → 복원 → 재검증. 디지털 결과는 원문을 덮지 않고 근거와 신뢰도를 함께 남깁니다.</p>' +
+      "</div></div>";
+  }
+  function tabsHtml() {
+    return DMG.map(function (d, i) {
+      var n = relatedTo(d).length;
+      return '<button class="proc-tab" type="button" role="tab" id="dmgTab' + i + '" aria-controls="dmgPanel' + i +
+        '" aria-selected="' + (i === dmgActive ? "true" : "false") + '" tabindex="' + (i === dmgActive ? "0" : "-1") +
+        '" data-i="' + i + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(d.k) +
+        '<span class="pn">' + n + "건</span></button>";
+    }).join("");
+  }
+  var PC_ROWS = [
+    ["대표 증상", "symptoms"],
+    ["첫 24시간 조치", "first"],
+    ["핵심 물리 공정", "phys"],
+    ["판독·기록 기술", "tech"],
+    ["AI·디지털 연계", "ai"],
+    ["회복 난이도", "level"]
+  ];
+  function tableHtml() {
+    if (!pcTable) return;
+    var head = '<caption class="pc-cap">훼손 유형별 복원 공정 비교표</caption><thead><tr><th scope="col">비교 항목</th>' +
+      DMG.map(function (d, i) {
+        return '<th scope="col" class="' + (i === dmgActive ? "sel" : "") + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(d.k) +
+          '<span class="pn">' + relatedTo(d).length + "건</span></th>";
+      }).join("") + "</tr></thead><tbody>";
+    var body = PC_ROWS.map(function (r) {
+      return '<tr><th scope="row">' + esc(r[0]) + "</th>" + DMG.map(function (d, i) {
+        return '<td class="' + (i === dmgActive ? "sel" : "") + '">' + esc(d[r[1]]) + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    pcTable.innerHTML = head + body + "</tbody>";
+  }
+  function selectDmg(i) {
+    if (!procTabs || !procPanels) return;
+    dmgActive = i;
+    Array.prototype.forEach.call(procTabs.querySelectorAll(".proc-tab"), function (b, j) {
+      b.setAttribute("aria-selected", j === i ? "true" : "false");
+      b.tabIndex = j === i ? 0 : -1;
+    });
+    Array.prototype.forEach.call(procPanels.querySelectorAll(".proc-panel"), function (p, j) {
+      if (j === i) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", "hidden"); }
+    });
+    tableHtml();
+  }
+  if (procTabs && procPanels && pcTable) {
+    procTabs.innerHTML = tabsHtml();
+    procPanels.innerHTML = DMG.map(panelHtml).join("");
+    tableHtml();
+    procTabs.addEventListener("click", function (e) {
+      var b = e.target.closest(".proc-tab");
+      if (b) selectDmg(Number(b.dataset.i));
+    });
+    procTabs.addEventListener("keydown", function (e) {
+      var k = e.key, n = DMG.length;
+      if (k !== "ArrowRight" && k !== "ArrowLeft" && k !== "Home" && k !== "End") return;
+      e.preventDefault();
+      var i = k === "Home" ? 0 : (k === "End" ? n - 1 : (dmgActive + (k === "ArrowRight" ? 1 : n - 1)) % n);
+      selectDmg(i);
+      var tb = $("dmgTab" + i);
+      if (tb) tb.focus();
+    });
+  }
+
+  /* ---------- 공문서 보고서(.doc) 내려받기 ---------- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function nowParts() {
+    var d = new Date();
+    return {
+      date: d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()),
+      time: pad2(d.getHours()) + ":" + pad2(d.getMinutes()),
+      stamp: "" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate())
+    };
+  }
+  function pct(n, t) { return t ? ((n / t) * 100).toFixed(1) + "%" : "0.0%"; }
+  function tally(list, key) {
+    var m = {}, order = [];
+    list.forEach(function (c) {
+      var v = key(c);
+      if (v == null || v === "") return;
+      if (!Object.prototype.hasOwnProperty.call(m, v)) { m[v] = 0; order.push(v); }
+      m[v] += 1;
+    });
+    return order.map(function (v) { return [v, m[v]]; });
+  }
+  function condText() {
+    var p = [];
+    if (state.q) p.push("검색어 ‘" + state.q + "’");
+    if (state.year) p.push(state.year + "년");
+    if (state.cat !== "all") p.push("매체 " + state.cat);
+    if (state.type !== "all") p.push("지원 유형 " + state.type);
+    return p.length ? p.join(" · ") : "조건 없음(전체)";
+  }
+  var DOC_CSS = [
+    "@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 45.4pt 56.7pt 45.4pt;}",
+    "div.WordSection1{page:WordSection1;}",
+    "body{margin:0;font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:10pt;color:#141210;line-height:1.6;word-break:keep-all;}",
+    "p{margin:0;}",
+    ".doc-top{border-bottom:2.25pt solid #14110d;padding-bottom:10pt;margin-bottom:16pt;}",
+    ".agency{font-size:7.5pt;letter-spacing:.22em;color:#6f6555;}",
+    ".doc-title{font-family:'바탕','Batang',serif;font-size:22pt;font-weight:700;margin-top:9pt;line-height:1.3;}",
+    ".doc-sub{font-size:9pt;color:#5b5245;margin-top:5pt;}",
+    "h2.sec{font-family:'바탕','Batang',serif;font-size:13pt;font-weight:700;margin:20pt 0 7pt;padding-bottom:4pt;border-bottom:.75pt solid #9a9081;}",
+    "h3.sub{font-size:9.5pt;font-weight:700;margin:12pt 0 4pt;color:#241f18;}",
+    "p.body{font-size:9pt;line-height:1.75;color:#332c23;margin:0 0 6pt;}",
+    "table.t{border-collapse:collapse;width:100%;font-size:8pt;margin:3pt 0 10pt;}",
+    "table.t th,table.t td{border:.5pt solid #999;padding:3.2pt 4pt;vertical-align:top;line-height:1.5;}",
+    "table.t th{background:#f1ebe0;font-weight:700;font-size:7.8pt;text-align:left;}",
+    "table.t td.c,table.t th.c{text-align:center;}",
+    "table.info th{width:20%;background:#f7f2e7;}",
+    ".muted{color:#6f6555;font-size:7.2pt;line-height:1.45;}",
+    "ul.lim{margin:2pt 0 0 12pt;padding:0;font-size:8pt;line-height:1.7;color:#332c23;}",
+    "ul.lim li{margin:0 0 2pt;}",
+    ".sig{margin-top:24pt;text-align:right;font-size:9pt;color:#241f18;}",
+    ".sig b{font-family:'바탕','Batang',serif;font-size:11pt;}",
+    ".stamp{font-size:7.5pt;color:#6f6555;margin-top:3pt;}",
+    "a{color:#8f2c22;text-decoration:underline;}"
+  ].join("\n");
+
+  function buildDoc(list) {
+    var t = nowParts();
+    var total = list.length;
+    var years = list.map(function (c) { return c.y; }).filter(function (v) { return typeof v === "number"; });
+    var yMin = years.length ? Math.min.apply(null, years) : null;
+    var yMax = years.length ? Math.max.apply(null, years) : null;
+    var orgN = Object.keys(tally(list, function (c) { return c.o; }).reduce(function (m, r) { m[r[0]] = 1; return m; }, {})).length;
+    var medias = tally(list, function (c) { return c.c; });
+    var types = tally(list, function (c) { return c.s; }).sort(function (a, b) { return b[1] - a[1]; });
+    var byYear = tally(list, function (c) { return c.y; }).sort(function (a, b) { return Number(b[0]) - Number(a[0]); });
+    var dmgRows = DMG.map(function (d) {
+      var hit = relatedTo(d, list);
+      var kws = {};
+      hit.forEach(function (c) {
+        classify(c).forEach(function (x) { if (x.k === d.k) kws[x.kw] = 1; });
+      });
+      return { k: d.k, n: hit.length, kw: Object.keys(kws).join(" · ") || "—", cases: hit };
+    });
+    var rest = list.filter(function (c) { return classify(c).length === 0; });
+    dmgRows.push({ k: "미기재", n: rest.length, kw: "—", cases: rest });
+    var named = total - rest.length;
+
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록유산 복원 사례 보고서 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록유산 복원 사례 보고서</p>');
+    g.push('<p class="doc-sub">국가기록원 복원 지원 사업 공개 자료 기준 · ' + esc(yMin || "-") + "–" + esc(yMax || "-") + "</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>문서번호</th><td class="c">ARC-RS-' + t.stamp + "-" + (total < 10 ? "0" + total : total) + "</td><th>작성일시</th><td class=\"c\">" + esc(t.date) + " " + esc(t.time) + " (KST)</td></tr>");
+    g.push('<tr><th>열람 조건</th><td colspan="3">' + esc(condText()) + " · 전체 " + CASES.length + "건 중 " + total + "건</td></tr>");
+    g.push('<tr><th>자료 출처</th><td colspan="3">국가기록원 공개 복원 지원 사업 정보 · https://changgi.github.io/archives-restore-kr/ · 사례 상세 https://projectrestore.vercel.app/cases/{id}</td></tr>');
+    g.push('<tr><th>작성</th><td colspan="3">기록유산 복원 아카이브 (브라우저에서 자동 생성 · 데이터 외부 전송 없음)</td></tr>');
+    g.push("</table>");
+
+    /* 1. 개요 */
+    g.push('<h2 class="sec">1. 개요</h2>');
+    g.push('<p class="body">본 보고서는 국가기록원이 공개한 복원 지원 사업 정보를 바탕으로, 상세 페이지가 공개된 44건 가운데 열람 조건에 해당하는 ' + total + '건을 개요·훼손 유형별 통계·사례별 상세로 정리한 것이다. 전체 사업은 45건이며 1건은 상세 페이지가 아직 공개되지 않았다. 원문과 공식 해설은 국가기록원과 각 사례의 상세 페이지에서 확인한다.</p>');
+    g.push('<h3 class="sub">1.1 주요 지표</h3>');
+    g.push('<table class="t"><tr><th style="width:22%">수록 사례</th><th style="width:28%">연도 범위</th><th style="width:22%">요청 기관</th><th>매체 구성</th></tr><tr>' +
+      '<td class="c"><b>' + total + "건</b></td>" +
+      '<td class="c">' + esc(yMin || "-") + "–" + esc(yMax || "-") + "</td>" +
+      '<td class="c">' + orgN + "곳</td>" +
+      '<td class="c">' + medias.map(function (m) { return esc(m[0]) + " " + m[1]; }).join(" · ") + "</td>" +
+      "</tr></table>");
+    g.push('<h3 class="sub">1.2 지원 유형별 분포</h3>');
+    g.push('<table class="t"><colgroup><col style="width:52%"><col style="width:16%"><col style="width:32%"></colgroup><tr><th>지원 유형</th><th class="c">건수</th><th class="c">비율</th></tr>' +
+      types.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + '</td><td class="c">' + r[1] + '</td><td class="c">' + pct(r[1], total) + "</td></tr>";
+      }).join("") + "</table>");
+    g.push('<h3 class="sub">1.3 연도별 분포</h3>');
+    g.push('<table class="t"><colgroup><col style="width:52%"><col style="width:16%"><col style="width:32%"></colgroup><tr><th>연도</th><th class="c">건수</th><th class="c">비율</th></tr>' +
+      byYear.map(function (r) {
+        return "<tr><td>" + esc(r[0]) + '년</td><td class="c">' + r[1] + '</td><td class="c">' + pct(r[1], total) + "</td></tr>";
+      }).join("") + "</table>");
+
+    /* 2. 훼손 유형 통계 */
+    g.push('<h2 class="sec">2. 훼손 유형별 통계</h2>');
+    g.push('<p class="body">국가기록원이 공개한 사례 설명문에는 훼손 유형 항목이 따로 없다. 그래서 설명문에 손상 원인이 명시된 사례만 유형을 붙이고(' + named + '건), 명시되지 않은 ' + rest.length + '건은 ‘미기재’로 두었다. 설명문에 없는 유형을 추정해 채우지 않았다. 유형별 복원 공정과 AI 연계는 부록 A에 정리하였다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:13%"><col style="width:8%"><col style="width:9%"><col style="width:20%"><col style="width:50%"></colgroup>' +
+      '<tr><th>훼손 유형</th><th class="c">건수</th><th class="c">비율</th><th>근거 키워드</th><th>해당 사례</th></tr>' +
+      dmgRows.map(function (r) {
+        var ex = r.k === "미기재" ? "—(설명문에 손상 유형 없음)" : (r.cases.slice(0, 2).map(function (c) { return esc(c.t); }).join(" / ") || "—");
+        if (r.k !== "미기재" && r.cases.length > 2) ex += " 외 " + (r.cases.length - 2) + "건";
+        return "<tr><td><b>" + esc(r.k) + "</b></td><td class=\"c\">" + r.n + '</td><td class="c">' + pct(r.n, total) + "</td><td>" + esc(r.kw) + "</td><td>" + ex + "</td></tr>";
+      }).join("") + "</table>");
+    g.push('<p class="muted">※ 근거 키워드는 사례 설명문에 실제로 적힌 표현이며, 유형 분류의 유일한 근거다. 미기재 사례는 손상 유형이 없는 것이 아니라 공개 문장에 드러나지 않은 것이다.</p>');
+
+    /* 3. 사례별 상세 */
+    g.push('<h2 class="sec">3. 사례별 상세</h2>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:6%"><col style="width:30%"><col style="width:16%"><col style="width:7%"><col style="width:12%"><col style="width:7%"><col style="width:10%"><col style="width:8%"></colgroup>' +
+      '<tr><th class="c">연번</th><th class="c">연도</th><th>기록물명 및 설명</th><th>요청 기관</th><th class="c">매체</th><th>지원 유형</th><th class="c">수량</th><th class="c">훼손 유형</th><th class="c">상세</th></tr>' +
+      list.map(function (c, i) {
+        return "<tr><td class=\"c\">" + (i + 1) + '</td>' +
+          '<td class="c">' + esc(c.y || "—") + "</td>" +
+          "<td><b>" + esc(c.t) + '</b><br><span class="muted">' + esc(c.d || "") + "</span></td>" +
+          "<td>" + esc(c.o || "—") + "</td>" +
+          '<td class="c">' + esc(c.c || "—") + "</td>" +
+          "<td>" + esc(c.s || "—") + "</td>" +
+          '<td class="c">' + esc(c.q || "—") + "</td>" +
+          '<td class="c">' + esc(dmgLabel(c) || "미기재") + "</td>" +
+          '<td class="c"><a href="' + caseUrl(c.id) + '">상세</a></td></tr>';
+      }).join("") + "</table>");
+
+    /* 부록 A */
+    g.push('<h2 class="sec">부록 A. 훼손 유형별 복원 공정 비교</h2>');
+    g.push('<table class="t"><colgroup><col style="width:11%"><col style="width:41%"><col style="width:48%"></colgroup>' +
+      '<tr><th>훼손 유형</th><th>전통 수복 공정</th><th>AI 판독 · 디지털 복원 연계</th></tr>' +
+      DMG.map(function (d) {
+        var trad = d.steps.map(function (s, i) { return (i + 1) + ". " + s[0]; }).join(" → ");
+        var marks = ["①", "②", "③", "④", "⑤", "⑥"];
+        var ai = d.steps.map(function (s, i) { return marks[i] + " " + s[2]; }).join(" ");
+        return "<tr><td><b>" + esc(d.k) + "</b><br><span class=\"muted\">" + esc(d.symptoms) + "</span></td><td>" + esc(trad) + '</td><td class="muted">' + esc(ai) + "</td></tr>";
+      }).join("") + "</table>");
+
+    /* 부록 B */
+    g.push('<h2 class="sec">부록 B. 작성 기준과 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>수록 대상은 상세 페이지가 공개된 44건이며, 전체 사업 45건 가운데 1건은 상세 페이지가 공개되지 않아 제외했다.</li>");
+    g.push("<li>훼손 유형은 공개 설명문에 적힌 손상 표현으로 분류한 참고값이다. 명시되지 않은 사례는 ‘미기재’로 두었고, 추정해 채우지 않았다.</li>");
+    g.push("<li>부록 A의 공정은 국내 종이 기록물 보존처리의 일반 절차를 정리한 것이다. 개별 유물의 실제 처리 순서와 범위는 상태 조사 결과에 따라 달라진다.</li>");
+    g.push("<li>AI 연계는 적용할 수 있는 접점을 정리한 것이며, 실제 적용 여부와 범위는 기관이 판단할 몫이다. 디지털 결과는 원문을 덮지 않고 근거와 신뢰도를 함께 남기는 것을 원칙으로 한다.</li>");
+    g.push("<li>이미지와 원문은 이 보고서에 담지 않았다. 원문과 공식 해설은 국가기록원 누리집(archives.go.kr)과 각 사례 상세 페이지에서 확인한다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다.</li>");
+    g.push("</ul>");
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + total + "건 기준</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadDoc() {
+    var list = currentList();
+    if (!list.length) return;
+    var t = nowParts();
+    var tag = [];
+    if (state.year) tag.push(String(state.year));
+    if (state.cat !== "all") tag.push(state.cat);
+    if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
+    var name = "기록유산-복원-사례-보고서" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + buildDoc(list)], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (docLabel) {
+      docLabel.textContent = "📄 내려받음 " + list.length + "건 ✓";
+      window.setTimeout(function () { docLabel.textContent = "📄 공문서 보고서 (" + currentList().length + "건)"; }, 1800);
+    }
+  }
+  if (docBtn) docBtn.addEventListener("click", downloadDoc);
+
   function render() {
     renderRail();
     var list = currentList();
@@ -1004,6 +1535,11 @@
       csvBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다" : "조건에 맞는 사례가 없어 내려받을 수 없습니다";
     }
     if (csvLabel) csvLabel.textContent = "CSV 내려받기 (" + list.length + "건)";
+    if (docBtn) {
+      docBtn.disabled = !list.length;
+      docBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 개요·훼손 유형별 통계·사례별 상세표를 갖춘 워드(.doc) 보고서로 내려받습니다" : "조건에 맞는 사례가 없어 보고서를 만들 수 없습니다";
+    }
+    if (docLabel) docLabel.textContent = "📄 공문서 보고서 (" + list.length + "건)";
 
     if (!list.length) {
       var msg = state.q

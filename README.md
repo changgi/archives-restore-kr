@@ -38,7 +38,7 @@
 
 The National Archives of Korea publicly shares restoration case data across static HTML tables.
 
-The **[showcase page](https://changgi.github.io/archives-restore-kr/)** (GitHub Pages) is a lightweight, dependency-free version of the experience: a draggable before/after slider over real restoration records, a 2009–2025 timeline, and treatment-type breakdowns — no build step required. This project transforms that data into a **museum-grade interactive experience** with before/after comparisons, exhibition-style storytelling, AI-analyzed video education, and real-time multilingual dubbing.
+The **[showcase page](https://changgi.github.io/archives-restore-kr/)** (GitHub Pages) is a lightweight, dependency-free version of the experience: a draggable before/after slider over real restoration records with a 2.6× loupe and side-by-side view, a 2009–2025 timeline with multi-filter search, UTF-8 CSV and Word-compatible `.doc` report export (overview, damage statistics, per-case table — generated in the browser, nothing sent to a server), a damage-type conservation guide (insect, water, acidification, backing detachment) pairing traditional treatment steps with AI reading and digital restoration, and treatment-type breakdowns — no build step required. This project transforms that data into a **museum-grade interactive experience** with before/after comparisons, exhibition-style storytelling, AI-analyzed video education, and real-time multilingual dubbing.
 
 > **45** restoration cases &middot; **4** curated exhibitions &middot; **8** educational videos &middot; **88** before/after images &middot; **13** languages &middot; **0** cost
 
