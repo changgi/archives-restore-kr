@@ -682,7 +682,7 @@
           <div>
             <p class="dist-kicker">Distribution Summary</p>
             <h3 id="distTitle">📊 44건 복원 사례 시대·재질·기법 분포</h3>
-            <p class="dist-sub" id="distSub">현재 조건 44건 · 연도·매체·유형 조건 없음 · 전체 44건 중</p>
+            <p class="dist-sub" id="distSub">전체 44건 · 필터·검색 조건 없음</p>
           </div>
           <div class="dist-act">
             <button class="btn btn-line btn-sm" id="sumBtn" type="button" title="현재 조건에 맞는 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다"><span id="sumLabel">📖 복원 사례 요약 보고서 (.doc)</span> <span aria-hidden="true">↓</span></button>
@@ -1871,7 +1871,7 @@
     body.innerHTML = axes.map(distAxisHtml).join("");
     if (sub) {
       var p = condChips();
-      sub.textContent = "현재 조건 " + list.length + "건 · " + (p.length ? p.join(" · ") : "연도·매체·유형 조건 없음") + " · 전체 " + CASES.length + "건 중";
+      sub.textContent = p.length ? "현재 조건 " + list.length + "건 · " + p.join(" · ") + " · 전체 " + CASES.length + "건 중" : "전체 " + CASES.length + "건 · 필터·검색 조건 없음";
     }
     if (sbtn) {
       sbtn.disabled = false;
@@ -2019,7 +2019,7 @@
     /* 4. 보존 의의 */
     g.push('<h2 class="sec">4. 보존 의의</h2>');
     if (yMin && oldest && newest) {
-      g.push('<p class="body">이번 조건의 ' + total + '건은 ' + yMin + '년 「' + esc(oldest.c.t) + '」에서 ' + yMax + '년 「' + esc(newest.c.t) + '」까지 약 ' + (yMax - yMin) + '년의 제작 연대를 아우른다. ' +
+      g.push('<p class="body">이번 조건의 ' + total + '건은 제작 연대 기준 ' + yMin + '년부터 ' + yMax + '년까지 약 ' + (yMax - yMin) + '년을 아우른다. 가장 이른 사례는 「' + esc(oldest.c.t) + '」, 가장 늦은 사례는 「' + esc(newest.c.t) + '」이다. ' +
         (eraTop.length ? '시대별로는 ' + eraTop.slice(0, 2).map(function (r) { return r.k + ' ' + r.n + '건(' + pct(r.n, total) + ')'; }).join(", ") + '이 중심을 이룬다.' : '') +
         (unk ? ' 연대를 공개 문장에서 확인할 수 없는 ' + unk + '건은 ‘연대 미상’으로 두었다.' : '') + '</p>');
     } else {
@@ -2034,7 +2034,7 @@
     /* 5. 작성 기준과 한계 */
     g.push('<h2 class="sec">5. 작성 기준과 한계</h2>');
     g.push('<ul class="lim">');
-    g.push("<li>수록 대상은 상세 페이지가 공개된 44건 가운데 열람 조건에 해당하는 " + total + "건이다. 전체 사업 45건 중 1건은 상세 페이지가 공개되지 않아 제외했다.</li>");
+    g.push("<li>수록 대상은 상세 페이지가 공개된 44건 " + (total === 44 ? "전부" : "가운데 열람 조건에 해당하는 " + total + "건") + "이다. 전체 사업 45건 중 1건은 상세 페이지가 공개되지 않아 제외했다.</li>");
     g.push("<li>시대는 제목·설명에 적힌 가장 이른 제작 연대로 나눈 참고값이다. 연대 표기가 없는 사례는 ‘연대 미상’으로 두었고, 주변 사례로 추정해 채우지 않았다.</li>");
     g.push("<li>재질·매체는 공개 매체 구분(종이류·시청각)을 기준으로 하고, 시청각은 공개 설명의 재질 표현으로만 세분했다. 종이류 안의 세부 형태(지도·사진첩·신문 등)는 나누지 않았다.</li>");
     g.push("<li>보존처리 기법은 공개된 지원 유형을 그대로 쓴 값이며, 실제 처리 공정의 세부 순서와 범위는 유물 상태에 따라 달라진다.</li>");
