@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교 가이드.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -355,6 +355,68 @@
   .pc-hint{display:none;font-size:11px;color:var(--dim);margin-top:8px}
   .pc-cap{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
+  /* pre-treatment diagnosis */
+  .dx{background:linear-gradient(180deg,var(--paper),var(--paper-2));border-top:1px solid var(--hair)}
+  .dx-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(18px,2.6vw,32px);align-items:start}
+  .dx-form,.dx-result{border:1px solid var(--hair);border-radius:14px;background:#fffdf8;padding:clamp(16px,2.2vw,26px);min-width:0}
+  .dx-field+.dx-field{margin-top:18px;padding-top:16px;border-top:1px dashed var(--hair)}
+  .dx-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .dx-label b{font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:-.02em}
+  .dx-label span{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+  .dx-input{width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);padding:10px 12px;border:1px solid var(--hair-2);border-radius:8px;background:#fffdf8;letter-spacing:-.01em}
+  .dx-input::placeholder{color:var(--dim)}
+  .dx-input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(168,55,42,.12)}
+  .dx-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dx-chip{display:flex;align-items:flex-start;gap:9px;text-align:left;border:1px solid var(--hair-2);background:rgba(255,253,248,.6);border-radius:9px;padding:10px 11px;cursor:pointer;font-family:var(--sans);transition:.16s;min-width:0}
+  .dx-chip:hover{border-color:var(--ink)}
+  .dx-chip .ic{font-size:15px;line-height:1.35;flex-shrink:0}
+  .dx-chip .tx{min-width:0}
+  .dx-chip b{display:block;font-size:12.5px;color:var(--ink);line-height:1.4;letter-spacing:-.01em}
+  .dx-chip small{display:block;font-size:10.5px;color:var(--dim);line-height:1.45;margin-top:2px}
+  .dx-chip[aria-checked="true"],.dx-chip[aria-pressed="true"]{background:rgba(168,55,42,.08);border-color:var(--red)}
+  .dx-chip[aria-checked="true"] b,.dx-chip[aria-pressed="true"] b{color:var(--red)}
+  .dx-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .dx-mini{flex:1 1 160px;min-width:0}
+  .dx-seg{display:flex;gap:6px;flex-wrap:wrap}
+  .dx-seg button{border:1px solid var(--hair-2);background:transparent;color:var(--muted);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:650;font-family:var(--sans);cursor:pointer;transition:.16s;letter-spacing:-.01em}
+  .dx-seg button:hover{border-color:var(--ink);color:var(--ink)}
+  .dx-seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#f8f4ec}
+  .dx-unit{display:flex;align-items:center;gap:7px}
+  .dx-unit .u{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap}
+  .dx-result{min-width:0}
+  .dx-res-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+  .dx-res-head h3{font-size:18px}
+  .dx-badge{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;color:var(--red);border:1px solid rgba(168,55,42,.3);border-radius:999px;padding:4px 9px;white-space:nowrap}
+  .dx-wait{padding:22px 0 6px;color:var(--muted);font-size:12.5px;line-height:1.75}
+  .dx-procs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .dx-proc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--hair);border-radius:9px;background:rgba(255,253,248,.72)}
+  .dx-proc .no{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;background:var(--ink);color:#f8f4ec}
+  .dx-proc.must .no{background:var(--red)}
+  .dx-proc b{font-size:12.5px;color:var(--ink);display:block;line-height:1.4}
+  .dx-proc p{font-size:10.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+  .dx-proc .lv{font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:3px 6px;border-radius:4px;background:rgba(21,18,14,.07);color:var(--muted);white-space:nowrap}
+  .dx-proc.must .lv{background:rgba(168,55,42,.12);color:var(--red)}
+  .dx-proc.cond .lv{background:rgba(154,123,52,.16);color:#7d621f}
+  .dx-off{margin-top:9px;font-size:10.5px;color:var(--dim);line-height:1.6}
+  .dx-period{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:14px;padding:14px;border-radius:10px;background:var(--ink);color:#ded5c6}
+  .dx-period .k{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#93876f}
+  .dx-period b{display:block;font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);color:#f6f0e4;line-height:1.15;margin-top:4px;letter-spacing:-.02em}
+  .dx-period small{display:block;font-size:10px;color:#a99d86;margin-top:6px;line-height:1.5}
+  .dx-period .urg{text-align:right;font-size:10.5px;color:#c9bfad;line-height:1.65;border-left:1px solid rgba(247,243,234,.16);padding-left:13px;min-width:92px}
+  .dx-period .urg b{font-family:var(--sans);font-size:12px;color:#e6dccb;letter-spacing:-.01em;margin-top:4px}
+  .dx-block{margin-top:15px}
+  .dx-block h4{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+  .dx-first{font-size:11.5px;color:var(--ink);line-height:1.65;padding:9px 11px;border-left:3px solid var(--red);background:rgba(168,55,42,.05);border-radius:0 7px 7px 0}
+  .dx-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .dx-list li{font-size:11px;color:var(--body);line-height:1.6;padding-left:11px;position:relative}
+  .dx-list li::before{content:"·";position:absolute;left:1px;top:0;color:var(--gold);font-weight:700}
+  .dx-env{font-size:10.5px;color:var(--muted);line-height:1.65}
+  .dx-env b{color:var(--body);font-weight:700}
+  .dx-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--hair)}
+  .dx-act .btn{flex:1 1 auto;justify-content:center}
+  .dx-act .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+  .dx-note{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:9px}
+
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
   .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
@@ -388,9 +450,16 @@
     .gal{grid-template-columns:minmax(0,1fr)}
     .types{grid-template-columns:repeat(2,minmax(0,1fr))}
     .proc-panel{grid-template-columns:minmax(0,1fr)}
+    .dx-grid{grid-template-columns:minmax(0,1fr)}
+    .dx-result{position:static}
     .method{grid-template-columns:minmax(0,1fr)}
     .source .grid{grid-template-columns:minmax(0,1fr)}
     .rows{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:1020px){
+    .nav{display:none}
+    .nav.open{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--hair);padding:10px 12px}
+    .menu{display:inline-flex}
   }
   @media (max-width:760px){
     .wrap{width:calc(100% - 32px)}
@@ -433,6 +502,10 @@
     .tf-act{width:100%;margin-left:0}
     .tf-act .btn{flex:1 1 auto;justify-content:center}
     .list-head{align-items:flex-start}
+    .dx-chips{grid-template-columns:minmax(0,1fr)}
+    .dx-period{grid-template-columns:minmax(0,1fr)}
+    .dx-period .urg{border-left:none;border-top:1px solid rgba(247,243,234,.16);padding-left:0;padding-top:10px;text-align:left}
+    .dx-act .btn{flex:1 1 100%}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -456,7 +529,8 @@
       <a href="#timeline">타임라인</a>
       <a href="#types">복원 유형</a>
       <a href="#process">복원 공정</a>
-      <a href="#method">아카이브 소개</a>
+      <a href="#diagnose">사전 진단</a>
+      <a href="#method">소개</a>
     </nav>
     <div class="top-act">
       <a class="btn btn-line btn-sm" href="https://github.com/changgi/archives-restore-kr">GitHub</a>
@@ -480,6 +554,7 @@
         </p>
         <div class="cta">
           <a class="btn btn-red" href="#compare">복원 전후 비교하기</a>
+          <a class="btn btn-line" href="#diagnose">훼손 사전 진단</a>
           <a class="btn btn-line" href="https://projectrestore.vercel.app" target="_blank" rel="noopener">전체 45건 탐색 ↗</a>
         </div>
         <div class="hstats">
@@ -610,6 +685,63 @@
     </div>
   </section>
 
+  <section class="part dx" id="diagnose">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">Pre-Treatment Diagnosis</p>
+          <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서</h2>
+          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 결과는 「복원 처리 시방서·사전 진단서(.doc)」로 내려받아 검토·결재에 쓸 수 있습니다.</p>
+        </div>
+        <span class="side">6개 훼손 유형 · 4개 형태</span>
+      </div>
+
+      <div class="dx-grid">
+        <div class="dx-form reveal">
+          <div class="dx-field">
+            <div class="dx-label"><b>기록물명</b><span>선택 입력</span></div>
+            <input class="dx-input" id="dxName" type="text" maxlength="120" placeholder="예: 1919년 3.1독립선언서" autocomplete="off" aria-label="기록물명">
+          </div>
+
+          <div class="dx-field">
+            <div class="dx-label"><b>기록물 형태</b><span>1개 선택</span></div>
+            <div class="dx-chips" id="dxFmts" role="radiogroup" aria-label="기록물 형태"></div>
+          </div>
+
+          <div class="dx-field">
+            <div class="dx-label"><b>훼손 유형</b><span>복수 선택</span></div>
+            <div class="dx-chips" id="dxDmgs" role="group" aria-label="훼손 유형"></div>
+          </div>
+
+          <div class="dx-field">
+            <div class="dx-label"><b>긴급도와 수량</b><span>처리 일정 산출</span></div>
+            <div class="dx-row">
+              <div class="dx-mini">
+                <div class="dx-seg" id="dxUrg" role="group" aria-label="긴급도">
+                  <button type="button" data-urg="긴급" aria-pressed="false">긴급</button>
+                  <button type="button" data-urg="보통" aria-pressed="true">보통</button>
+                  <button type="button" data-urg="여유" aria-pressed="false">여유</button>
+                </div>
+              </div>
+              <div class="dx-mini" style="flex:0 1 170px">
+                <div class="dx-unit">
+                  <input class="dx-input" id="dxQty" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" aria-label="수량">
+                  <span class="u">점 · 매</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="dx-note">형태와 훼손 유형을 바꾸면 결과가 즉시 다시 계산됩니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 쓰입니다.</p>
+        </div>
+
+        <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
+      </div>
+
+      <p class="note-strip"><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다.</p>
+    </div>
+  </section>
+
   <section class="part" id="method" style="background:linear-gradient(180deg,var(--paper),var(--paper-2))">
     <div class="wrap">
       <div class="part-head reveal">
@@ -640,6 +772,8 @@
             <li>필터 결과를 엑셀용 CSV로 내려받기</li>
             <li>필터 결과를 개요·통계·상세표를 갖춘 공문서 보고서(.doc)로 내려받기</li>
             <li>충해·수해·산화·배접 탈락의 복원 공정과 AI 판독 연계 비교</li>
+            <li>형태·훼손·긴급도·수량 기반 권장 복원 공정과 예상 기간 산출</li>
+            <li>진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
             <li>연도별 사례를 한눈에 보는 타임라인</li>
@@ -1508,6 +1642,562 @@
     }
   }
   if (docBtn) docBtn.addEventListener("click", downloadDoc);
+
+  /* ---------- 훼손 사전 진단 · 복원 처리 시방서 ---------- */
+  var DX_FORMATS = [
+    {
+      k: "한지 고문서", icon: "📜", sub: "닥섬유 한지 · 장황", unit: 40, frag: 2,
+      mod: { 세척: 1, 탈산: -1, 보강: 1, 배접: 1, 디지털화: 0 },
+      cautions: [
+        { s: "표장(축·액자)과 배접층을 먼저 조사하고, 층을 분리하기 전에는 물을 쓰지 않습니다.", p: ["배접"] },
+        { s: "전통 염색과 먹은 물에 민감하므로 세척 전 여백에서 용해도 시험을 합니다.", p: ["세척"] }
+      ],
+      env: [
+        ["온도", "20±2℃"],
+        ["상대습도", "50±5%"],
+        ["조도", "50lx 이하 · 전시 100lx, 자외선 75μW/lm 이하"],
+        ["보관", "무산성 상자에 평면 보관 · 장황(축·액자)은 보호 상자에 눕혀 보관"],
+        ["전시", "연속 3개월 이내 · 조도·자외선 기록"],
+        ["점검", "연 1회 상태 점검 · 곤충·곰팡이 흔적 확인"]
+      ]
+    },
+    {
+      k: "도면", icon: "📐", sub: "설계도 · 청사진", unit: 60, frag: 2,
+      mod: { 세척: -1, 탈산: 0, 보강: 1, 배접: 1, 디지털화: 1 },
+      cautions: [
+        { s: "대형 도면은 접힘선과 롤 자국이 먼저 파손되므로 평면 보관을 원칙으로 합니다.", p: ["배접", "세척"] },
+        { s: "청사진·오자라이드 도면은 알칼리와 물에 민감해 탈산·세척을 적용하지 않거나 국소 시험 후 시행합니다.", p: ["탈산", "세척"] }
+      ],
+      fnote: {
+        세척: "대형 도면은 흡인 테이블에서 국소 세척. 청사진·오자라이드 감광층과 수성 잉크는 용해도 시험 후 시행.",
+        탈산: "청사진·오자라이드 도면은 알칼리 민감성이 있어 시료 시험 전에는 적용하지 않음.",
+        배접: "대형 도면은 부분 배접과 전체 배접을 나누고, 접힘선을 펴는 방향으로 시행."
+      },
+      env: [
+        ["온도", "18–20℃"],
+        ["상대습도", "45–55%"],
+        ["조도", "50lx 이하"],
+        ["보관", "대형 평면 서랍 · 지관 사용 시 직경 10cm 이상, 도면면이 안쪽으로"],
+        ["전시", "장기 걸이는 변형을 부르므로 3개월 이내 · 받침판 사용"],
+        ["점검", "연 1회 펴서 상태 점검 · 접힘선·롤 자국 확인"]
+      ]
+    },
+    {
+      k: "근대 양지", icon: "📰", sub: "신문 · 근대 출판물", unit: 25, frag: 3,
+      mod: { 세척: 0, 탈산: 1, 보강: 1, 배접: 1, 디지털화: 1 },
+      cautions: [
+        { s: "1930–1990년대 양지·신문은 이미 취화가 진행된 경우가 많아, 조사 전 취급만으로도 결실이 늘 수 있습니다.", p: null },
+        { s: "탈산 후에도 종이의 강도는 회복되지 않으므로 취급과 보관 환경 관리가 함께 필요합니다.", p: ["탈산"] }
+      ],
+      env: [
+        ["온도", "18–20℃"],
+        ["상대습도", "45–50%"],
+        ["조도", "50lx 이하 · 복사·스캔 시 노출 최소화"],
+        ["보관", "무산성 완충 상자 · 신문·비닐·골판지 등 산성 재료와 분리"],
+        ["전시", "복제본 전시를 원칙 · 원본은 3개월 이내"],
+        ["점검", "연 1회 상태 점검 · 황변·취화 진행 확인"]
+      ]
+    },
+    {
+      k: "사진", icon: "🖼️", sub: "인화지 · 유리건판", unit: 30, frag: 3,
+      mod: { 세척: -1, 탈산: -3, 보강: -1, 배접: -1, 디지털화: 2 },
+      cautions: [
+        { s: "젤라틴 유제는 물에 팽윤·용해되므로 사진 보존 전문가의 판단 없이 습식 세척을 하지 않습니다.", p: ["세척"] },
+        { s: "유리·판넬에 부착된 사진은 분리 전에 유제 상태를 조사하고, 무리하게 떼어내지 않습니다.", p: ["배접"] }
+      ],
+      fnote: {
+        세척: "유제면은 물에 팽윤하므로 연질 브러시·미세 진공으로 건식 세척. 접착제 잔여는 여백 시험 후 용제·겔 팩으로 국소 제거하고, 습식 세척은 사진 보존 전문가의 판단에 맡김.",
+        탈산: "사진 유제에는 탈산을 적용하지 않음. 산성 마운트·봉투·상자만 무산성 재료로 교체.",
+        보강: "유제층을 종이 보강재로 덮지 않음. 지지체·마운트의 결실만 무산성 재료로 보강하고, 유제 손상은 별도 전문 처리.",
+        배접: "원판 뒤편 지지에 한정하고 유제면 접촉을 피함. 유리·판넬 부착 사진은 분리부터 전문가 판단."
+      },
+      env: [
+        ["온도", "15–18℃ (가능하면 낮게)"],
+        ["상대습도", "30–40% · 급변 금지"],
+        ["조도", "50lx 이하 · 전시 3개월 이내"],
+        ["보관", "유제면 비접촉 · 무산성·PVC-free 봉투와 상자 · 필름은 별도 격리"],
+        ["전시", "복제본 전시 권장 · 원본은 자외선 차단"],
+        ["점검", "연 1회 상태 점검 · 은거울화·변색 확인"]
+      ]
+    }
+  ];
+
+  var DX_DMG = [
+    {
+      k: "산성화·황변", icon: "🍂", sign: "갈변 · 취화 · pH 저하",
+      w: { 세척: 2, 탈산: 3, 보강: 1, 배접: 1, 디지털화: 2 },
+      first: "산성 재료(신문·비닐·골판지)와 분리해 무산성 상자에 평면 보관",
+      cautions: [
+        { s: "탈산은 진행을 늦추는 처리이며, 이미 갈변·취화된 종이의 색과 강도를 되돌리지 않습니다.", p: ["탈산"] },
+        { s: "철갈산 잉크가 있는 문서는 탈산 전에 잉크 부식 상태를 조사하고 알칼리 접촉을 피합니다.", p: ["탈산"] }
+      ],
+      notes: {
+        세척: "표면 건식 세척 후 잉크 용해도 시험을 거쳐 탈이온수 흡인 세척. pH 5.0 이하 부위는 완충 세척.",
+        탈산: "수산화칼슘 또는 중탄산마그네슘으로 탈산하고 잔류 알칼리 0.5~1.5%를 남김. 처리 전후 pH·색차 측정.",
+        보강: "취화한 가장자리와 접힘선에 얇은 닥 한지로 국소 보강.",
+        배접: "전면 배접은 원지 강도에 따라 판단하고, 취화가 심하면 배접보다 무산성 상자 보관을 우선.",
+        디지털화: "처리 전후 600dpi 이상 촬영, 색차(ΔE)를 기록해 이후 열화 속도 비교 기준으로 남김."
+      }
+    },
+    {
+      k: "찢어짐·결실", icon: "✂️", sign: "찢김 · 결실 · 접힘 파손",
+      w: { 세척: 0, 탈산: 0, 보강: 3, 배접: 3, 디지털화: 2 },
+      first: "찢긴 조각을 봉투에 모아 평면 보관하고, 테이프로 임시 접착하지 않기",
+      cautions: [
+        { s: "찢긴 조각은 잃지 않도록 봉투에 따로 보관하고, 임시로 테이프를 붙이지 않습니다.", p: null },
+        { s: "결실부를 메우기 전에 원래 위치와 겹침을 촬영해 기록합니다.", p: null }
+      ],
+      notes: {
+        세척: "찢김 단면이 어긋나지 않도록 평면에서 건식 세척만 하고, 물세척은 보강 전에 하지 않음.",
+        탈산: "결실부가 많은 경우 탈산은 보강 뒤로 미룸.",
+        보강: "밀가루 풀과 닥섬유 펄프로 결실부를 메우고, 찢김은 섬유 방향을 맞춰 접합. 접합부는 뒤에서 얇은 한지로 지지.",
+        배접: "보강 후 전체 배접으로 하중을 분산. 원지보다 얇은 닥 한지를 사용.",
+        디지털화: "보수 전 결실 위치를 촬영·기록해 손상 이력을 남기고, 보수 후 같은 조건으로 재촬영."
+      }
+    },
+    {
+      k: "곰팡이·오염", icon: "🦠", sign: "곰팡이 반점 · 얼룩 · 분진",
+      w: { 세척: 3, 탈산: 1, 보강: 1, 배접: 1, 디지털화: 2 },
+      first: "즉시 격리·봉인하고 습도 50% 이하로 낮춰 다른 기록물과 분리",
+      cautions: [
+        { s: "포자가 공기 중으로 퍼지므로 작업 전 격리하고 마스크·장갑·환기를 갖춥니다.", p: null },
+        { s: "상대습도 60% 이상에서는 재발하므로 세척보다 환경 건조를 먼저 합니다.", p: null }
+      ],
+      notes: {
+        세척: "격리 후 HEPA 진공과 연질 브러시로 포자·분진을 제거. 오염 부위는 흡인 테이블에서 국소 세척하고, 곰팡이 반점은 표백을 최소 범위로.",
+        탈산: "곰팡이 대사산물로 산성이 된 부위는 세척·건조 후 탈산.",
+        보강: "곰팡이로 약해진 섬유에 국소 보강.",
+        배접: "세척과 건조가 끝난 뒤 재배접. 습한 상태에서는 배접하지 않음.",
+        디지털화: "처리 전 상태를 고해상 촬영해 오염 분포를 기록하고 이후 변화의 비교 기준으로 삼음."
+      }
+    },
+    {
+      k: "배접 박리", icon: "📜", sign: "들뜸 · 주름 · 층간 박리",
+      w: { 세척: 1, 탈산: 0, 보강: 2, 배접: 3, 디지털화: 2 },
+      first: "평면 보관, 누르지 않기, 습도 급변 피하기",
+      cautions: [
+        { s: "들뜬 층을 손으로 누르거나 무리하게 떼어내지 않습니다.", p: ["배접"] },
+        { s: "습도가 급변하면 박리가 커지므로 이동·보관 중 완충 포장을 유지합니다.", p: null }
+      ],
+      notes: {
+        세척: "박리층에 물이 스며들면 층이 더 갈라지므로 건식 세척만 하고, 습식은 박리 후에 시행.",
+        탈산: "배접을 분리한 뒤 원지에만 적용.",
+        보강: "박리된 원지 가장자리와 결실부를 국소 보강.",
+        배접: "층 구조 조사 → 건식 박리 → 잔여 풀 제거 → 원지보다 얇은 닥 한지로 재배접 → 건조판·펠트 압착.",
+        디지털화: "분리 전후를 층별로 촬영하고 필획 정합(registration)을 확인."
+      }
+    },
+    {
+      k: "먹번짐·잉크 번짐", icon: "🖋️", sign: "번짐 · 필획 소실 · 잉크 확산",
+      w: { 세척: -2, 탈산: -1, 보강: 1, 배접: 1, 디지털화: 3 },
+      first: "물 접촉 금지, 평면 보관, 추가 마찰 금지",
+      cautions: [
+        { s: "물·알코올로 문지르면 번짐이 넓어집니다. 용해도 시험 없이 습식 처리하지 않습니다.", p: ["세척"] },
+        { s: "번진 원문은 디지털 판독본과 함께 보존해 판독 이력을 남깁니다.", p: ["디지털화"] }
+      ],
+      risk: {
+        세척: "먹·수용성 잉크가 번질 수 있어 습식 세척은 금지하고 건식 세척만 합니다.",
+        탈산: "알칼리 용액이 번짐을 키울 수 있어 탈산은 보류하고 전문가 판단을 받습니다."
+      },
+      notes: {
+        세척: "물 접촉을 피하고 건식 세척만 시행. 습식은 잉크 고정(고착) 처리 후 전문가 판단으로 국소 시험.",
+        탈산: "수용성 잉크·먹이 있는 문서는 탈산을 보류. 알칼리 용액이 번짐을 키울 수 있음.",
+        보강: "번진 부위는 건식으로 보강하고 젖은 풀로 문지르지 않음.",
+        배접: "잉크 고정 후 최소 습식 또는 건식 접착으로 배접.",
+        디지털화: "적외선·초분광 촬영으로 지워진 층을 판독하고 다중 분광 이미지를 보존. 원문 대체 열람본을 제작."
+      }
+    },
+    {
+      k: "테이프·접착제 잔여", icon: "🩹", sign: "테이프 자국 · 접착제 변색 · 끈적임",
+      w: { 세척: 2, 탈산: 0, 보강: 2, 배접: 1, 디지털화: 2 },
+      first: "가열·용제 금지, 테이프 위에 다른 것을 붙이지 않기",
+      cautions: [
+        { s: "가열 스패튤라를 잉크·필름 유제 위에 직접 대지 않습니다.", p: ["세척"] },
+        { s: "접착제가 오래된 경우 변색과 취화가 남을 수 있음을 이용자에게 미리 알립니다.", p: null }
+      ],
+      notes: {
+        세척: "테이프 캐리어는 건식으로, 접착제 잔여는 용제·겔 팩으로 국소 제거. 용제는 여백에서 먼저 시험.",
+        탈산: "접착제를 제거한 뒤 잔류 산성 부위만 탈산.",
+        보강: "테이프 제거로 드러난 결실과 섬유 손상을 국소 보강.",
+        배접: "접착제와 용제가 완전히 제거·건조된 후 배접.",
+        디지털화: "제거 전후를 촬영해 접착제 자국과 필획 손실을 기록."
+      }
+    }
+  ];
+
+  var DX_PROCS = [
+    { k: "세척", en: "Cleaning", base: "표면 분진·오염과 산성 물질을 걷어내 후속 처리가 고르게 스며들게 합니다.", caution: "잉크·염색 용해도 시험 후 시행하고, 습식은 국소부터 시작합니다." },
+    { k: "탈산", en: "Deacidification", base: "잔류 산을 중화하고 알칼리 완충을 남겨 황변·취화의 진행을 늦춥니다.", caution: "처리 전 pH·색차를 측정하고, 철갈산 잉크와 사진 유제에는 적용하지 않습니다." },
+    { k: "보강", en: "Mending & consolidation", base: "끊긴 섬유와 결실부를 같은 재질로 메워 원지의 강도를 되찾습니다.", caution: "원지와 같은 재질·색을 쓰고, 접착제는 밀가루 풀 중심으로 최소 사용합니다." },
+    { k: "배접", en: "Backing", base: "원지보다 얇은 닥 한지를 뒤에 붙여 이송·열람 하중을 견디게 합니다.", caution: "원지보다 얇은 닥 한지를 쓰고, 건조 중 뒤틀림을 막습니다." },
+    { k: "디지털화", en: "Digitization", base: "처리 전후 상태와 판독 결과를 고해상으로 남겨 원문 대체 열람과 이력을 확보합니다.", caution: "600dpi 이상으로 촬영하고 색차·해상도 기준을 기록합니다. 원문을 대체하지 않습니다." }
+  ];
+
+  var DX_UNIV = [
+    "자가 접착 테이프·순간접착제·일반 문구용 풀을 원본에 직접 붙이지 않습니다.",
+    "원본을 물로 닦거나 직사광선·난방기 근처에서 말리지 않습니다.",
+    "모든 처리는 원본을 덮지 않는 최소 개입 원칙으로 하고, 작업 전후 사진과 처리 일지를 남깁니다.",
+    "이 시방서는 사전 검토용이며, 실제 처리 전 보존처리 전문가의 현장 상태 조사와 시료 시험을 거쳐 범위를 확정합니다."
+  ];
+
+  var dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1 };
+
+  function dxNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function dxPicked() { return DX_DMG.filter(function (d) { return !!dxState.dmg[d.k]; }); }
+  function dxLevel(score) {
+    if (score >= 3) return { t: "필수", c: "must" };
+    if (score === 2) return { t: "권장", c: "" };
+    if (score === 1) return { t: "조건부", c: "cond" };
+    return { t: "제외", c: "off" };
+  }
+  function dxPeriod(c) {
+    var qty = Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1));
+    var n = Math.max(1, c.picked.length);
+    var factor = Math.min(2.8, 1 + 0.32 * (n - 1));
+    var procFactor = 1 + 0.08 * Math.max(0, c.included.length - 2);
+    var minutes = qty * c.fmt.unit * factor * procFactor;
+    var workDays = Math.max(1, Math.ceil(minutes / 360));
+    var survey = qty >= 100 ? 2 : 1;
+    var dry = qty >= 30 ? 2 : 1;
+    var total = workDays + survey + dry;
+    var lo = Math.max(1, Math.round(total * 0.8));
+    var hi = Math.max(lo + 1, Math.round(total * 1.3));
+    return { qty: qty, workDays: workDays, survey: survey, dry: dry, total: total, lo: lo, hi: hi, minutes: minutes };
+  }
+  function dxCompute() {
+    var fmt = DX_FORMATS[dxState.fmt] || DX_FORMATS[0];
+    var picked = dxPicked();
+    var rows = DX_PROCS.map(function (p) {
+      var base = 0, risk = "", notes = [];
+      picked.forEach(function (d) {
+        var w = d.w[p.k] || 0;
+        if (w > base) base = w;
+        if (w < 0 && d.risk && d.risk[p.k]) risk = d.risk[p.k];
+        if (d.notes && d.notes[p.k]) notes.push(d.notes[p.k]);
+      });
+      if (!picked.length) base = 0;
+      if (fmt.fnote && fmt.fnote[p.k]) notes = [fmt.fnote[p.k]];
+      var strong = picked.filter(function (d) { return (d.w[p.k] || 0) >= 2; }).length;
+      var score = base + (fmt.mod[p.k] || 0);
+      if (base > 0 && strong >= 2 && (fmt.mod[p.k] || 0) >= 0) score += 1;
+      score = Math.max(-3, Math.min(4, score));
+      return { p: p, score: score, lv: dxLevel(score), risk: risk, notes: notes };
+    });
+    var included = rows.filter(function (r) { return r.score > 0; });
+    var excluded = rows.filter(function (r) { return r.score <= 0; });
+    var n = picked.length;
+    var c = { fmt: fmt, picked: picked, rows: rows, included: included, excluded: excluded };
+    c.period = dxPeriod(c);
+    var sev = (dxState.urgency === "긴급" ? 3 : dxState.urgency === "보통" ? 1 : 0) +
+      (n >= 4 ? 3 : n >= 3 ? 2 : n === 2 ? 1 : 0) + (fmt.frag >= 3 ? 1 : 0) + (dxState.dmg["곰팡이·오염"] ? 1 : 0);
+    c.grade = sev >= 5 ? "상" : sev >= 3 ? "중" : "하";
+    var diff = fmt.frag + n;
+    c.diff = diff >= 6 ? "상" : diff >= 4 ? "중" : "하";
+    c.sched = dxState.urgency === "긴급"
+      ? { t: "D+0~1일", s: "응급 안정화 후 1주 내 본처리 착수" }
+      : dxState.urgency === "보통"
+        ? { t: "D+14일 이내", s: "2주 내 상태 조사 · 3개월 내 처리 착수" }
+        : { t: "D+90일 이내", s: "연간 보존계획에 반영 · 처리 전 환경 관리" };
+    return c;
+  }
+
+  function dxChipState() {
+    Array.prototype.forEach.call(document.querySelectorAll("#dxFmts [data-fmt]"), function (b) {
+      b.setAttribute("aria-checked", Number(b.dataset.fmt) === dxState.fmt ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#dxDmgs [data-dmg]"), function (b) {
+      b.setAttribute("aria-checked", dxState.dmg[b.dataset.dmg] ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#dxUrg [data-urg]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.urg === dxState.urgency ? "true" : "false");
+    });
+  }
+
+  function dxRender() {
+    var res = $("dxResult");
+    if (!res) return;
+    dxChipState();
+    var c = dxCompute();
+    var fmt = c.fmt;
+    var picked = c.picked;
+    if (!picked.length) {
+      res.innerHTML = '<div class="dx-res-head"><h3>진단 결과</h3><span class="dx-badge">선택 대기</span></div>' +
+        '<p class="dx-wait">훼손 유형을 하나 이상 선택하면 권장 복원 공정과 예상 기간이 산출됩니다. 같은 손상이라도 형태에 따라 다른 공정이 권장됩니다 — 예를 들어 사진의 황변에는 탈산 대신 저습 보관과 디지털화를 권합니다.</p>' +
+        '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
+        '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>📄 시방서·진단서 (.doc)</button></div>' +
+        '<p class="pc-cap" id="dxLive" aria-live="polite">훼손 유형을 선택하면 진단 결과가 표시됩니다.</p>';
+      return;
+    }
+    var procsHtml = c.included.map(function (r, i) {
+      var note = r.risk || r.notes[0] || r.p.base;
+      return '<li class="dx-proc ' + r.lv.c + '"><span class="no" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div><b>' + esc(r.p.k) + '</b><p>' + esc(note) + '</p></div>' +
+        '<span class="lv">' + r.lv.t + '</span></li>';
+    }).join("");
+    var cautions = [];
+    var inc = {};
+    c.included.forEach(function (r) { inc[r.p.k] = true; });
+    function addCaut(list) {
+      list.forEach(function (x) {
+        if (x.p && !x.p.some(function (k) { return inc[k]; })) return;
+        if (cautions.indexOf(x.s) === -1) cautions.push(x.s);
+      });
+    }
+    addCaut(fmt.cautions);
+    picked.forEach(function (d) { addCaut(d.cautions); });
+    var env = fmt.env.slice(0, 3).map(function (e) { return '<b>' + esc(e[0]) + '</b> ' + esc(e[1]); }).join(' · ');
+    var offNote = "";
+    if (fmt.k === "사진" && c.excluded.some(function (r) { return r.p.k === "탈산"; })) {
+      offNote = " 사진 유제에는 탈산을 적용하지 않고 산성 마운트·봉투만 무산성으로 교체합니다.";
+    }
+    var per = c.period;
+    var perLabel = per.hi > 730 ? "약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년" : "약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일";
+    res.innerHTML = '<div class="dx-res-head"><h3>진단 결과</h3><span class="dx-badge">' + esc(fmt.icon + ' ' + fmt.k) + ' · ' + picked.length + '종</span></div>' +
+      '<ol class="dx-procs">' + procsHtml + '</ol>' +
+      (c.excluded.length ? '<p class="dx-off">적용하지 않음: ' + c.excluded.map(function (r) { return esc(r.p.k); }).join(' · ') + ' — 이번 손상·형태 조합에서는 권장하지 않습니다.' + offNote + '</p>' : '') +
+      '<div class="dx-period"><div><span class="k">예상 작업 기간 · 1인 기준</span><b>' + perLabel + '</b>' +
+      '<small>본처리 ' + dxNum(per.workDays) + '일 + 조사·건조·검수 ' + (per.survey + per.dry) + '일 · 1일 6시간 기준</small></div>' +
+      '<div class="urg"><span class="k">착수 권고</span><b>' + esc(c.sched.t) + '</b><span>' + esc(c.sched.s) + '</span></div></div>' +
+      '<div class="dx-block"><h4>지금 해야 할 첫 조치</h4><ul class="dx-list">' + picked.map(function (d) {
+        return '<li>' + esc(d.first) + '</li>';
+      }).join('') + '</ul></div>' +
+      '<div class="dx-block"><h4>주의사항</h4><ul class="dx-list">' + cautions.slice(0, 5).map(function (s) {
+        return '<li>' + esc(s) + '</li>';
+      }).join('') + '</ul></div>' +
+      '<div class="dx-block"><h4>보존 환경</h4><p class="dx-env">' + env + ' · 전체 기준은 시방서에 수록됩니다.</p></div>' +
+      '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
+      '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button></div>' +
+      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에 함께 들어갑니다.</p>' +
+      '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
+  }
+
+  function dxFmtChips() {
+    var wrap = $("dxFmts");
+    if (!wrap) return;
+    wrap.innerHTML = DX_FORMATS.map(function (f, i) {
+      return '<button type="button" class="dx-chip" role="radio" data-fmt="' + i + '" aria-checked="' + (dxState.fmt === i ? "true" : "false") + '">' +
+        '<span class="ic" aria-hidden="true">' + f.icon + '</span><span class="tx"><b>' + esc(f.k) + '</b><small>' + esc(f.sub) + '</small></span></button>';
+    }).join("");
+  }
+  function dxDmgChips() {
+    var wrap = $("dxDmgs");
+    if (!wrap) return;
+    wrap.innerHTML = DX_DMG.map(function (d) {
+      return '<button type="button" class="dx-chip" role="checkbox" data-dmg="' + esc(d.k) + '" aria-checked="' + (dxState.dmg[d.k] ? "true" : "false") + '">' +
+        '<span class="ic" aria-hidden="true">' + d.icon + '</span><span class="tx"><b>' + esc(d.k) + '</b><small>' + esc(d.sign) + '</small></span></button>';
+    }).join("");
+  }
+  function dxReset() {
+    dxState = { name: "", fmt: 0, dmg: {}, urgency: "보통", qty: 1 };
+    if ($("dxName")) $("dxName").value = "";
+    if ($("dxQty")) $("dxQty").value = "1";
+    dxRender();
+  }
+
+  var dxFmts = $("dxFmts"), dxDmgs = $("dxDmgs"), dxUrg = $("dxUrg"), dxQty = $("dxQty"), dxName = $("dxName"), dxResultEl = $("dxResult");
+  dxFmtChips();
+  dxDmgChips();
+  if (dxFmts) dxFmts.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-fmt]");
+    if (!b) return;
+    dxState.fmt = Number(b.dataset.fmt);
+    dxRender();
+  });
+  if (dxDmgs) dxDmgs.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dmg]");
+    if (!b) return;
+    var k = b.dataset.dmg;
+    if (dxState.dmg[k]) delete dxState.dmg[k]; else dxState.dmg[k] = true;
+    dxRender();
+  });
+  if (dxUrg) dxUrg.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-urg]");
+    if (!b) return;
+    dxState.urgency = b.dataset.urg;
+    dxRender();
+  });
+  if (dxQty) dxQty.addEventListener("input", function () {
+    var v = parseInt(dxQty.value, 10);
+    if (isNaN(v)) v = 1;
+    dxState.qty = Math.max(1, Math.min(9999, v));
+    dxRender();
+  });
+  if (dxQty) dxQty.addEventListener("blur", function () {
+    dxQty.value = String(dxState.qty);
+  });
+  if (dxName) dxName.addEventListener("input", function () { dxState.name = dxName.value; });
+  if (dxResultEl) dxResultEl.addEventListener("click", function (e) {
+    if (e.target.closest("#dxReset")) { dxReset(); return; }
+    var b = e.target.closest("#dxDocBtn");
+    if (b && !b.disabled) downloadSpecDoc(b);
+  });
+  dxRender();
+
+  /* ---------- 복원 처리 시방서·사전 진단서(.doc) ---------- */
+  var SPEC_EXTRA_CSS = [
+    "table.t td.chkcell{text-align:center;font-size:13pt;line-height:1.2;}",
+    "table.sign td{height:34pt;}",
+    ".lead{font-size:9.2pt;line-height:1.75;margin:0 0 6pt;}",
+    ".box{margin:6pt 0 10pt;padding:7pt 9pt;background:#f7f2e7;border-left:2.25pt solid #a8372a;font-size:8.2pt;line-height:1.65;}",
+    "ol.cau{margin:2pt 0 0 14pt;padding:0;font-size:8.2pt;line-height:1.7;}",
+    "ol.cau li{margin:0 0 3pt;}"
+  ].join("\n");
+
+  function dxDocCautions(c) {
+    var out = DX_UNIV.slice();
+    var inc = {};
+    c.included.forEach(function (r) { inc[r.p.k] = true; });
+    function addCaut(list) {
+      list.forEach(function (x) {
+        if (x.p && !x.p.some(function (k) { return inc[k]; })) return;
+        if (out.indexOf(x.s) === -1) out.push(x.s);
+      });
+    }
+    addCaut(c.fmt.cautions);
+    c.picked.forEach(function (d) { addCaut(d.cautions); });
+    return out;
+  }
+
+  function buildSpecDoc() {
+    var c = dxCompute();
+    if (!c.picked.length) return "";
+    var t = nowParts();
+    var fmt = c.fmt;
+    var per = c.period;
+    var name = (dxState.name || "").trim() || "미기재";
+    var docNo = "ARC-DX-" + t.stamp + "-" + t.time.replace(":", "");
+    var pickedNames = c.picked.map(function (d) { return d.k; }).join(", ");
+    var procNames = c.included.map(function (r) { return r.p.k; }).join(" → ");
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록물 훼손 상태 사전 진단서 및 복원 처리 시방서 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + SPEC_EXTRA_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록물 훼손 상태 사전 진단서<br>및 복원 처리 시방서</p>');
+    g.push('<p class="doc-sub">문서번호 ' + docNo + " · 진단일 " + esc(t.date) + " " + esc(t.time) + " (KST)</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>기록물명</th><td>' + esc(name) + '</td><th>진단 번호</th><td class="c">' + docNo + "</td></tr>");
+    g.push('<tr><th>기록물 형태</th><td class="c">' + esc(fmt.k) + '</td><th>수량</th><td class="c">' + dxNum(per.qty) + "점 · 매</td></tr>");
+    g.push('<tr><th>긴급도</th><td class="c">' + esc(dxState.urgency) + '</td><th>종합 시급성</th><td class="c">' + esc(c.grade) + "</td></tr>");
+    g.push('<tr><th>소장·요청 기관</th><td></td><th>담당 부서</th><td></td></tr>');
+    g.push('<tr><th>진단 목적</th><td colspan="3">☐ 보존처리 발주  ☐ 예산·인력 산정  ☐ 전시·열람 전 점검  ☐ 기타 : ________________</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. 진단 개요</h2>');
+    g.push('<p class="body">본 진단서는 「기록유산 복원 아카이브」의 훼손 사전 진단 도구로 작성한 검토 자료이다. 기록물 형태는 ‘' + esc(fmt.k) + '’, 확인된 훼손 유형은 ‘' + esc(pickedNames) + '’ ' + c.picked.length + '종, 수량은 ' + dxNum(per.qty) + '점·매, 긴급도는 ‘' + esc(dxState.urgency) + '’로 입력되었다. 이에 따라 ' + esc(procNames) + '을(를) 권장 공정으로 제시하며, 예상 작업 기간은 1인 기준 약 ' + dxNum(per.lo) + '–' + dxNum(per.hi) + '일로 산출되었다. 실제 처리 범위와 순서는 현장 상태 조사와 시료 시험으로 확정한다.</p>');
+    g.push('<div class="box"><b>종합 판정</b> · 시급성 <b>' + esc(c.grade) + '</b> · 복원 난이도 <b>' + esc(c.diff) + '</b> · 착수 권고 <b>' + esc(c.sched.t) + '</b> (' + esc(c.sched.s) + ')</div>');
+
+    g.push('<h2 class="sec">2. 훼손 상태 점검표</h2>');
+    g.push('<p class="body">입력된 훼손 유형에 ☑를 표시하였다. 관찰 소견은 입력값을 요약한 것이며, 현장 조사에서 부위·범위·정도를 보완한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:22%"><col style="width:9%"><col style="width:64%"></colgroup>' +
+      '<tr><th class="c">연번</th><th>점검 항목</th><th class="c">확인</th><th>관찰 소견</th></tr>');
+    DX_DMG.forEach(function (d, i) {
+      var on = !!dxState.dmg[d.k];
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(d.k) + '</b></td><td class="chkcell">' + (on ? "☑" : "☐") + '</td><td>' + (on ? esc(d.sign) : "—") + '</td></tr>');
+    });
+    g.push('<tr><td class="c">7</td><td><b>기타 관찰</b></td><td class="chkcell">☐</td><td>&nbsp;</td></tr>');
+    g.push('<tr><th colspan="4">종합 소견</th></tr>');
+    g.push('<tr><td colspan="4" style="height:46pt">&nbsp;</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">3. 종합 판정</h2>');
+    g.push('<table class="t"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup>' +
+      '<tr><th>시급성</th><td class="c"><b>' + esc(c.grade) + '</b></td><th>복원 난이도</th><td class="c"><b>' + esc(c.diff) + '</b></td></tr>' +
+      '<tr><th>권장 공정</th><td>' + esc(procNames) + ' (' + c.included.length + '개)</td><th>예상 기간</th><td class="c">약 ' + dxNum(per.lo) + '–' + dxNum(per.hi) + '일 (1인)</td></tr>' +
+      '<tr><th>착수 권고</th><td colspan="3">' + esc(c.sched.t) + ' · ' + esc(c.sched.s) + '</td></tr></table>');
+
+    g.push('<h2 class="sec">4. 권장 복원 공정 및 처리 시방</h2>');
+    g.push('<p class="lead">공정 순서는 일반적인 종이 기록물 보존처리 흐름을 따랐다. 굵게 표시한 필수 공정을 먼저 확정하고, 조건부 공정은 시료 시험 결과에 따라 포함 여부를 정한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:8%"><col style="width:48%"><col style="width:26%"></colgroup>' +
+      '<tr><th class="c">순서</th><th>공정</th><th class="c">판정</th><th>시방 내용</th><th>주의</th></tr>');
+    c.included.forEach(function (r, i) {
+      var body = r.notes.length ? r.notes.join(" ") : r.p.base;
+      var caution = r.p.caution + (r.risk ? " " + r.risk : "");
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(r.p.k) + '</b><br><span class="muted">' + esc(r.p.en) + '</span></td><td class="c">' + r.lv.t + '</td><td>' + esc(body) + '</td><td class="muted">' + esc(caution) + '</td></tr>');
+    });
+    if (c.excluded.length) {
+      g.push('<tr><td class="c">—</td><td><b>적용 제외</b></td><td class="c">제외</td><td colspan="2">' + c.excluded.map(function (r) { return esc(r.p.k); }).join(", ") + ' — 이번 손상·형태 조합에서는 권장하지 않거나 안전하지 않아 제외하였다.</td></tr>');
+    }
+    g.push("</table>");
+
+    g.push('<h2 class="sec">5. 예상 작업 기간 및 투입</h2>');
+    g.push('<table class="t"><colgroup><col style="width:24%"><col style="width:16%"><col style="width:60%"></colgroup>' +
+      '<tr><th>구분</th><th class="c">기간</th><th>내용</th></tr>' +
+      '<tr><td>상태 조사·기록</td><td class="c">' + per.survey + '일</td><td>부위별 손상 지도 작성, 처리 전 촬영, 시료 시험</td></tr>' +
+      '<tr><td>본처리</td><td class="c">' + dxNum(per.workDays) + '일</td><td>' + esc(procNames) + '</td></tr>' +
+      '<tr><td>건조·검수</td><td class="c">' + per.dry + '일</td><td>완만한 건조·압착, 처리 후 촬영, 품질 검수</td></tr>' +
+      '<tr><th>합계</th><td class="c"><b>약 ' + dxNum(per.lo) + '–' + dxNum(per.hi) + '일</b></td><td>1인 1일 6시간 기준 · 유물 상태와 기관 여건에 따라 달라짐</td></tr></table>');
+    g.push('<p class="muted">※ 본처리 일수는 수량 ' + dxNum(per.qty) + '점·매, 훼손 ' + c.picked.length + '종, 형태별 기준 처리시간(' + fmt.unit + '분/점)으로 산출한 개략값이다.' + (per.workDays > 20 || per.qty >= 100 ? ' 수량이 많아 2인 이상 병행과 공정별 분할 발주를 검토할 것을 권한다.' : '') + '</p>');
+
+    g.push('<h2 class="sec">6. 보존 환경 권고</h2>');
+    g.push('<table class="t"><colgroup><col style="width:18%"><col style="width:82%"></colgroup><tr><th>항목</th><th>권고 기준</th></tr>');
+    fmt.env.forEach(function (e) {
+      g.push('<tr><td><b>' + esc(e[0]) + '</b></td><td>' + esc(e[1]) + '</td></tr>');
+    });
+    g.push("</table>");
+    g.push('<p class="muted">※ 온도·습도는 24시간 급변하지 않도록 하고, 서고는 월 1회 이상 측정값을 기록한다. 전시·열람 시 조도와 자외선 노출을 함께 관리한다.</p>');
+
+    g.push('<h2 class="sec">7. 주의사항 및 금지 행위</h2>');
+    g.push('<ol class="cau">');
+    dxDocCautions(c).forEach(function (s) { g.push("<li>" + esc(s) + "</li>"); });
+    g.push("</ol>");
+
+    g.push('<h2 class="sec">8. 담당자·검토자 확인</h2>');
+    g.push('<table class="t sign"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:16%"><col style="width:24%"><col style="width:22%"></colgroup>' +
+      '<tr><th>구분</th><th>소속·직위</th><th>성명</th><th>서명</th><th>일자</th></tr>' +
+      '<tr><td class="c"><b>작성자</b><br><span class="muted">진단 담당</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>검토자</b><br><span class="muted">보존처리 전문가</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>승인자</b><br><span class="muted">부서장·기관장</span></td><td></td><td></td><td></td><td></td></tr></table>');
+
+    g.push('<h2 class="sec">부록. 산출 근거와 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>권장 공정은 기록물 형태와 훼손 유형별로 국내 종이·사진 기록물 보존처리의 일반 절차를 조합해 산출한 사전 검토값이다.</li>");
+    g.push("<li>형태 보정: 사진 유제에는 탈산을 적용하지 않고, 사진의 습식 세척은 보존 전문가의 판단에 맡긴다. 청사진·오자라이드 도면도 알칼리·물에 민감해 제외하거나 국소 시험 후 시행한다.</li>");
+    g.push("<li>예상 기간은 1인 1일 6시간, 상태 조사·본처리·건조·검수를 포함한 개략값이며, 유물의 실제 상태·면적·오염 정도와 기관의 인력·설비에 따라 달라진다.</li>");
+    g.push("<li>수량이 많거나 기간이 1년을 넘으면 분할 발주와 전담 인력 배치를 검토한다. 이 문서는 발주·예산 검토용이며 완료된 처리 계획이 아니다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다.</li>");
+    g.push("</ul>");
+
+    g.push('<p style="margin-top:20pt;text-align:center;font-size:9.5pt">위와 같이 진단합니다.</p>');
+    var dparts = t.date.split("-");
+    var dateKr = dparts[0] + "년 " + Number(dparts[1]) + "월 " + Number(dparts[2]) + "일";
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(dateKr) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">진단 기관 : ______________________________  (직인)</p>');
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + esc(fmt.k) + " · " + c.picked.length + "종 기준</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadSpecDoc(btn) {
+    var html = buildSpecDoc();
+    if (!html) return;
+    var t = nowParts();
+    var fname = "복원-처리-시방서_" + DX_FORMATS[dxState.fmt].k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = "📄 내려받음 ✓";
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
 
   function render() {
     renderRail();
