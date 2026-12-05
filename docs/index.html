@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출</title>
 <meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
@@ -23,13 +24,13 @@
     --ink-2:#241f18;
     --ink-3:#332c23;
     --body:#3d372e;
-    --muted:#6f6555;
-    --dim:#8d8272;
+    --muted:#5f5748;
+    --dim:#665d4d;
     --hair:rgba(21,18,14,.13);
     --hair-2:rgba(21,18,14,.22);
     --red:#a8372a;
     --red-soft:#c25a44;
-    --gold:#9a7b34;
+    --gold:#7a5c20;
     --jade:#3f6555;
     --max:1240px;
     --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
@@ -159,8 +160,8 @@
   .ba-bar{position:absolute;top:9px;right:9px;z-index:6;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:calc(100% - 18px)}
   .ba-btn{
     display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid rgba(247,243,234,.26);
-    background:rgba(13,15,18,.68);color:#f0e9da;font-family:var(--sans);font-size:10.5px;font-weight:700;
-    letter-spacing:-.01em;padding:5px 9px;cursor:pointer;line-height:1.2;white-space:nowrap;
+    background:rgba(13,15,18,.68);color:#f0e9da;font-family:var(--sans);font-size:11.5px;font-weight:700;
+    letter-spacing:-.01em;padding:7px 11px;cursor:pointer;line-height:1.2;white-space:nowrap;
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .16s,color .16s,border-color .16s
   }
   .ba-btn:hover{background:rgba(13,15,18,.9);border-color:rgba(247,243,234,.5)}
@@ -189,7 +190,7 @@
   section.part{padding:clamp(52px,6.5vw,88px) 0;position:relative}
   .part-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
   .part-head h2{font-size:clamp(24px,2.7vw,34px)}
-  .part-head p{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:62ch}
+  .part-head p{color:var(--muted);font-size:16px;margin-top:10px;max-width:64ch;line-height:1.75}
   .part-head .side{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
 
   .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
@@ -201,11 +202,11 @@
   .case-meta .yr{color:var(--red);font-weight:700}
   .case-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--hair-2);display:inline-block}
   .case h3{font-size:17px;margin:7px 0 6px;letter-spacing:-.02em;line-height:1.4}
-  .case p{font-size:13px;color:var(--muted);line-height:1.7}
-  .case .link{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12px;font-weight:650;color:var(--red);border-bottom:1px solid rgba(168,55,42,.3);padding-bottom:1px}
+  .case p{font-size:15.5px;color:var(--muted);line-height:1.75}
+  .case .link{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:13.5px;font-weight:650;color:var(--red);border-bottom:1px solid rgba(168,55,42,.3);padding-bottom:1px}
   .case .link:hover{color:#7f281e}
 
-  .note-strip{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12.5px;margin-top:18px}
+  .note-strip{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:15px;line-height:1.75;margin-top:18px}
   .note-strip b{color:var(--ink);font-weight:700}
 
   /* timeline */
@@ -318,7 +319,7 @@
   .type{border:1px solid var(--hair);border-radius:10px;padding:18px;background:#fffdf8;position:relative;overflow:hidden}
   .type b{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:16px;color:var(--ink)}
   .type b i{font-family:var(--mono);font-size:11px;font-style:normal;color:var(--red);font-weight:700}
-  .type p{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .type p{font-size:15px;color:var(--muted);margin-top:7px;line-height:1.75}
   .type .cnt{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
 
   /* process guide */
@@ -340,9 +341,9 @@
   .proc-panel[hidden]{display:none}
   .pp-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
   .pp-title{font-size:clamp(19px,2vw,24px);margin:9px 0 8px;line-height:1.35}
-  .pp-lede{font-size:13px;color:var(--muted);line-height:1.8}
+  .pp-lede{font-size:15.5px;color:var(--muted);line-height:1.8}
   .pp-signs{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
-  .pp-signs li{font-size:12.5px;color:var(--body);line-height:1.7;padding-left:14px;position:relative}
+  .pp-signs li{font-size:15px;color:var(--body);line-height:1.75;padding-left:14px;position:relative}
   .pp-signs li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
   .pp-signs b{color:var(--ink)}
   .pp-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--hair)}
@@ -360,10 +361,10 @@
   .step{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--hair)}
   .step:last-child{border-bottom:none;padding-bottom:2px}
   .step .sn{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);padding-top:1px}
-  .step b{display:block;font-size:12.5px;color:var(--ink);line-height:1.5}
-  .step p{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:3px}
+  .step b{display:block;font-size:14.5px;color:var(--ink);line-height:1.5}
+  .step p{font-size:15px;color:var(--muted);line-height:1.7;margin-top:3px}
   .step .sa b{color:var(--jade)}
-  .pp-synth{margin-top:14px;padding:12px 14px;border-radius:9px;background:rgba(63,101,85,.08);font-size:12px;color:var(--body);line-height:1.7}
+  .pp-synth{margin-top:14px;padding:12px 14px;border-radius:9px;background:rgba(63,101,85,.08);font-size:14px;color:var(--body);line-height:1.75}
   .pp-synth b{color:var(--jade);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
   .pc-wrap{margin-top:clamp(22px,3vw,34px);border:1px solid var(--hair);border-radius:14px;background:rgba(255,253,248,.6);padding:clamp(16px,2vw,24px)}
   .pc-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
@@ -473,30 +474,39 @@
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
   .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
-  .stack div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 2px;border-bottom:1px solid var(--hair);font-size:13px}
+  .stack div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 2px;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.7}
   .stack dt{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
   .stack dd{margin:0;color:var(--body)}
   .feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
-  .feat li{font-size:13px;color:var(--body);display:grid;grid-template-columns:auto 1fr;gap:10px;line-height:1.65}
+  .feat li{font-size:15px;color:var(--body);display:grid;grid-template-columns:auto 1fr;gap:10px;line-height:1.7}
   .feat li::before{content:"";width:6px;height:6px;background:var(--gold);margin-top:8px;border-radius:1px;transform:rotate(45deg)}
 
   /* source */
   .source{background:var(--ink);color:#c9bfad;padding:clamp(44px,5vw,64px) 0}
   .source h2{color:#f6f0e4}
   .source .grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(20px,3vw,40px)}
-  .source p{font-size:13px;line-height:1.85;color:#a89c87}
+  .source p{font-size:15px;line-height:1.85;color:#b3a795}
   .source h4{color:#e6dccb;font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
   .source a{color:#d9b061;border-bottom:1px solid rgba(217,176,97,.3);padding-bottom:1px}
   .source a:hover{color:#f0d6a0}
   .source ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;font-size:12.5px}
 
-  footer{background:#0f0d0a;color:#8b8271;padding:30px 0;font-size:12px}
-  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
-  .foot .links{display:flex;gap:16px;flex-wrap:wrap}
+  footer{background:#0f0d0a;color:#9a917f;padding:clamp(30px,4vw,46px) 0 clamp(22px,3vw,30px);font-size:13px;border-top:1px solid rgba(247,243,234,.09)}
+  .foot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+  .foot h4{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c9bfad;margin:0 0 10px}
+  .foot p{margin:0 0 7px;color:#9a917f;font-size:12.5px;line-height:1.75}
+  .foot p b{color:#ded5c6;font-weight:600}
+  .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+  .foot li{min-width:0}
+  .foot a{display:inline-flex;align-items:center;min-height:32px;color:#b3a893;font-size:12.5px;transition:color .18s}
   .foot a:hover{color:#d9b061}
+  .foot .ver{font-family:var(--mono);font-size:11.5px;color:#8b8271;letter-spacing:.02em;line-height:1.8;margin-top:9px}
+  @media (max-width:760px){.foot{grid-template-columns:minmax(0,1fr)}}
 
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  /* 등장 모션 — JS가 살아 있을 때만 숨긴다(스크립트 차단·인쇄에서는 본문이 그대로 보임) */
+  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .26s cubic-bezier(.2,.7,.2,1),transform .26s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
 
   @media (max-width:1080px){
     .hero-grid{grid-template-columns:minmax(0,1fr)}
@@ -543,7 +553,7 @@
     .ba .knob{width:32px;height:32px}
     .ba .tag{font-size:9.5px;bottom:8px;padding:3px 7px}
     .ba-bar{top:6px;right:6px;gap:3px}
-    .ba-btn{font-size:9.5px;padding:4px 7px}
+    .ba-btn{font-size:11px;padding:0 11px;min-height:44px;min-width:44px;justify-content:center}
     .ba-hint{font-size:9px;padding:2px 6px;left:6px;top:6px}
     .ba .loupe{width:104px;height:104px}
     .tl-filters{padding:11px}
@@ -571,14 +581,26 @@
     .bd th,.bd td{padding:5px 5px}
     .bd thead th{font-size:8px}
     .bd small{font-size:8.5px}
+
+    /* 44px 터치 타겟 (BeUI · Mobbin) — 모바일 전용 */
+    .brand{min-height:44px}
+    .menu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+    .btn{min-height:44px}
+    .btn-sm{min-height:44px}
+    .case .link{min-height:44px}
+    .proc-tab{min-height:44px}
+    .fchip{display:inline-flex;align-items:center;min-height:44px}
+    .tf-search input,.tf-field select,.dx-input{min-height:44px}
+    #dxUrg button{min-height:44px}
+    .foot a{min-height:44px}
   }
   @media (max-width:420px){
     .bd-rate .bd-input{width:96px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
-    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+    .reveal{opacity:1 !important;transform:none !important}
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   }
   @media print{.reveal{opacity:1 !important;transform:none !important}.top{position:static}}
 </style>
@@ -906,12 +928,24 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</span>
-    <span class="links">
-      <a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원</a>
-      <a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 사이트</a>
-      <a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">GitHub</a>
-    </span>
+    <div>
+      <h4>원문 · 관련 링크</h4>
+      <ul>
+        <li><a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원 원문 검색</a></li>
+        <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 아카이브</a></li>
+        <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">소스 코드 (GitHub)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>출처 · 이용 조건</h4>
+      <p><b>원본 이미지·서지 출처</b> — 국가기록원이 공개한 복원 지원 사업 기록물(archives.go.kr)과 각 소장 기관의 공개 자료입니다.</p>
+      <p>화면의 복원 전후 이미지와 설명은 공개 자료를 정리한 것이며, 원 기록물의 권리는 소장 기관에 있습니다. 복원 공정 서술과 예산 단가는 국내 보존처리 일반 절차와 공개 단가 구간을 참고한 추정치입니다.</p>
+    </div>
+    <div>
+      <h4>저작권 · 버전</h4>
+      <p>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</p>
+      <p class="ver">v2.0.0 · 최종 갱신 2026-12-05<br>GitHub Pages 정적 배포</p>
+    </div>
   </div>
 </footer>
 
@@ -948,7 +982,7 @@
       es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
     Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
-    window.setTimeout(revealAll, 6000);
+    window.setTimeout(revealAll, 2600);
   } else { revealAll(); }
 
   function esc(s) {
