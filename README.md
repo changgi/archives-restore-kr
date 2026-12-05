@@ -109,8 +109,10 @@ The single-file showcase at [changgi.github.io/archives-restore-kr](https://chan
 
 | Date | Score | H-overflow | Contrast (WCAG AA) | Touch 44px | Body text |
 |---|---|---|---|---|---|
-| 2026-12-05 (v2.0.0) | **100.0 / 100 · A+** | 0 / 0 px | 582 / 582 (100%) | 130 / 130 (100%) | 15 px |
+| 2026-12-05 (v2.0.0) | **100.0 / 100 · A+** | 0 / 0 px | 582 / 582 (100%) | 129 / 129 (100%) | 15 px |
 | 2026-12-05 (before) | 74.0 / 100 · C | 0 / 0 px | 384 / 576 (66.7%) | 72 / 130 (55.4%) | 12.5 px |
+
+Narrow widths are checked separately: the header used to overflow by 51 px at 320 px and 11 px at 360 px; both are now 0 px (320 / 360 / 375 / 390 / 414 / 768 / 1024 / 1920).
 
 ```bash
 python3 scripts/design_17_audit.py https://changgi.github.io/archives-restore-kr/ --out-dir reports/design-17 --shots --fail-under 95
