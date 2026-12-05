@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 착수·검수</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc) 생성.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 착수·검수 · 사후 보존관리</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc), 재질별 온·습도·조도·보관용기·점검주기 기준표와 복원 후 사후 보존관리 매뉴얼(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트 · 재질별 보존환경 기준표 · 사후 보존관리 매뉴얼">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -484,6 +484,47 @@
   .bd-sum .row.tot b{font-family:var(--serif);font-size:15.5px;color:var(--red);letter-spacing:-.01em}
   .bd-sum .row.vat{font-size:9.5px;color:var(--dim);justify-content:flex-end}
 
+  /* 재질별 보존환경 기준 패널 */
+  .envp{margin-top:18px;border:1px solid var(--hair);border-radius:14px;background:#fffdf8;padding:clamp(16px,2.2vw,26px);min-width:0}
+  .envp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;margin-bottom:13px}
+  .envp-head h3{font-family:var(--serif);font-size:clamp(18px,1.9vw,22px);color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+  .envp-head p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:6px;max-width:74ch}
+  .envp-head .side{flex:0 0 auto}
+  .envp-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+  .envp-chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid var(--hair-2);border-radius:999px;background:transparent;font-family:var(--sans);font-size:12.5px;font-weight:650;color:var(--muted);cursor:pointer;transition:.16s;letter-spacing:-.01em}
+  .envp-chip:hover{border-color:var(--ink);color:var(--ink)}
+  .envp-chip .ic{font-size:14px;line-height:1}
+  .envp-chip[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:#f8f4ec}
+  .envp-main{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,.66fr);gap:clamp(14px,2vw,22px);align-items:start}
+  .envp-card{min-width:0}
+  .envp-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:3px}
+  .envp-title h4{font-family:var(--serif);font-size:16.5px;color:var(--ink);letter-spacing:-.01em}
+  .envp-title span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--dim)}
+  .envp-lede{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0 10px}
+  .envp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:9px;background:#fffdf8}
+  table.envt{width:100%;min-width:420px;border-collapse:collapse;font-size:12px}
+  .envt th,.envt td{border-bottom:1px solid var(--hair);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+  .envt tr:last-child th,.envt tr:last-child td{border-bottom:0}
+  .envt th{width:23%;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700;background:rgba(239,232,218,.5);white-space:nowrap}
+  .envt td{color:var(--body)}
+  .envt td b{color:var(--ink);font-weight:700}
+  .envp-cau{margin-top:11px}
+  .envp-cau h5{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .envp-cau ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .envp-cau li{font-size:11.5px;color:var(--body);line-height:1.6;padding-left:12px;position:relative}
+  .envp-cau li::before{content:"·";position:absolute;left:1px;top:0;color:var(--gold);font-weight:700}
+  .envp-side{border:1px solid var(--hair-2);border-radius:10px;background:rgba(247,242,231,.55);padding:14px;min-width:0}
+  .envp-side .k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .envp-side h4{font-family:var(--serif);font-size:15px;color:var(--ink);margin:5px 0 9px;line-height:1.4}
+  .envp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .envp-steps li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;font-size:11.5px;color:var(--body);line-height:1.55}
+  .envp-steps b{font-family:var(--mono);font-size:10px;color:var(--red);font-weight:700;padding-top:1px}
+  .envp-side p{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:10px}
+  .envp-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .envp-act .btn{flex:1 1 auto;justify-content:center}
+  .dx-envbtn{margin-top:9px}
+  .dx-env .envnow{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em}
+
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
   .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
@@ -595,6 +636,14 @@
     .bd th,.bd td{padding:5px 5px}
     .bd thead th{font-size:8px}
     .bd small{font-size:8.5px}
+    .envp-main{grid-template-columns:minmax(0,1fr)}
+    .envp-head .side{display:none}
+    table.envt{min-width:0}
+    .envt tr{display:grid;grid-template-columns:86px minmax(0,1fr);border-bottom:1px solid var(--hair)}
+    .envt tr:last-child{border-bottom:0}
+    .envt th,.envt td{border-bottom:0;padding:7px 9px}
+    .envt th{width:auto;white-space:normal;background:transparent;padding-right:0}
+    .envt td{padding-left:0}
 
     /* 44px 터치 타겟 (BeUI · Mobbin) — 모바일 전용 */
     .brand{min-height:44px}
@@ -815,9 +864,9 @@
         <div>
           <p class="kicker">Pre-Treatment Diagnosis</p>
           <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
-          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다.</p>
+          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다. 복원 후에는 재질별 보존환경 기준표에서 온도·상대습도·조도·보관용기·점검주기를 확인하고, 「복원 기록물 사후 보존관리 매뉴얼(.doc)」로 환경 기준표·복원 직후 30일 안정화·분기별 점검표·결재란을 내려받습니다.</p>
         </div>
-        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정</span>
+        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정 · 8개 재질 환경 기준</span>
       </div>
 
       <div class="dx-grid">
@@ -862,6 +911,35 @@
         <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
       </div>
 
+      <div class="envp reveal" id="envPanel">
+        <div class="envp-head">
+          <div>
+            <p class="kicker">Post-Treatment Environment</p>
+            <h3 style="margin-top:8px">🌡️ 재질별 보존환경 기준표</h3>
+            <p>복원을 마친 기록물을 어디에, 몇 도에, 얼마의 빛으로 두고 얼마나 자주 볼 것인지 재질별로 바로 조회합니다. 진단 결과의 형태와 대표 사례의 재질이 이 표에 연결되며, 같은 기준이 「복원 기록물 사후 보존관리 매뉴얼(.doc)」의 환경 기준표가 됩니다.</p>
+          </div>
+          <span class="side">8개 재질 · 온습도·조도·용기·점검주기</span>
+        </div>
+        <div class="envp-chips" id="envChips" role="radiogroup" aria-label="보존환경을 조회할 재질 선택"></div>
+        <div class="envp-main">
+          <div class="envp-card" id="envCard" aria-live="polite"></div>
+          <aside class="envp-side">
+            <p class="k">First 30 Days</p>
+            <h4>복원 직후 안정화 30일</h4>
+            <ul class="envp-steps">
+              <li><b>D+1</b><span>처리 후 상태·색·치수 촬영, 새 균열·들뜸·변색 확인</span></li>
+              <li><b>D+7</b><span>보관 용기 안 온·습도 첫 기록, 곰팡이 냄새·습기 확인</span></li>
+              <li><b>D+14</b><span>전시·열람 없이 안정화 상태만 재확인, 필요 시 완충재 보완</span></li>
+              <li><b>D+30</b><span>기준값과 비교해 첫 안정화 판정, 이후 분기 점검으로 전환</span></li>
+            </ul>
+            <p>분기마다 온·습도 측정값과 외관·충해·용기 상태를 적고, 권고 점검주기에 맞춰 심화 점검을 더합니다. 측정값·서명은 매뉴얼에 직접 적습니다.</p>
+            <div class="envp-act">
+              <button class="btn btn-solid btn-sm" type="button" id="envManualBtn">📘 사후관리 매뉴얼 (.doc)</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
       <p class="note-strip"><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다. 예산은 공정별 인일과 재료·장비의 참고 단가 구간을 곱해 낸 추정 범위로, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니며 부가세는 별도입니다. 발주 전에는 2인 이상 견적과 현장 조사로 확정해야 합니다.</p>
     </div>
   </section>
@@ -901,6 +979,8 @@
             <li>진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
             <li>발주용 예산 산출 내역서(.doc) — 공정별 산출표·합계·근거·확인란</li>
             <li>복원 착수·준공 검수 체크리스트(.doc) — 보존과학 10항목·재료·환경·촬영 검수·결재란</li>
+            <li>재질별 보존환경 기준표 — 온도·상대습도·조도·자외선·보관용기·전시·점검주기 즉시 조회</li>
+            <li>복원 후 사후 보존관리 매뉴얼(.doc) — 환경 기준표·30일 안정화·분기별 점검표·결재란</li>
             <li>대표 사례 카드의 복원 전후 핵심 변화 요약 — 재질·손상 → 조치 → 보존 환경</li>
             <li>기획전시 4편 — 이야기로 읽는 복원</li>
             <li>보존교육 영상 8편과 구간별 자막</li>
@@ -965,7 +1045,7 @@
     <div>
       <h4>저작권 · 버전</h4>
       <p>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</p>
-      <p class="ver">v2.1.0 · 최종 갱신 2026-12-06<br>GitHub Pages 정적 배포</p>
+      <p class="ver">v2.2.0 · 최종 갱신 2026-12-06<br>GitHub Pages 정적 배포</p>
     </div>
   </div>
 </footer>
@@ -1237,12 +1317,22 @@
         '<div class="case-acts">' +
         '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">사례 보기 ↗</a>' +
         '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다">📋 착수·검수 (.doc) ↓</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-caseman="' + esc(c.id) + '" title="이 사례의 재질을 기준으로 A4 사후 보존관리 매뉴얼(.doc)을 내려받습니다">📘 사후관리 (.doc) ↓</button>' +
         '</div>' +
         '</div></article>';
     });
     gal.innerHTML = html;
     Array.prototype.forEach.call(gal.querySelectorAll(".ba"), bindSlider);
     gal.addEventListener("click", function (e) {
+      var man = e.target.closest("[data-caseman]");
+      if (man) {
+        var cm = CASES.filter(function (x) { return x.id === man.dataset.caseman; })[0];
+        if (!cm) return;
+        var cprof = CASE_BRIEF[cm.t];
+        if (cprof) selectEnv(ENV_BY_PROF[cprof.p] || "hanji", false);
+        downloadCaseManual(cm, man);
+        return;
+      }
       var btn = e.target.closest("[data-case]");
       if (!btn) return;
       var picked = CASES.filter(function (x) { return x.id === btn.dataset.case; })[0];
@@ -2283,6 +2373,156 @@
     }
   ];
 
+  /* ---------- 재질별 복원 후 보존환경 기준 ----------
+     값은 ISO 11799:2024 Annex B(종이·일반 자료 14–22℃, 35–60%), ISO 18902·18911(사진·필름),
+     AICCM reCollections(직물·목재·금속) 등의 일반 권고 범위를 국내 기관 실무에 맞게 정리한 것이다.
+     기관의 보존규정과 전문가 판단이 우선한다. */
+  var ENV_STD = [
+    {
+      id: "hanji", icon: "📜", k: "한지 고문서", sub: "닥섬유 한지 · 장황", fmt: 0,
+      lede: "닥섬유는 산성에 강하지만 습도와 곤충에 취약합니다. 장황(축·액자)과 배접층이 있는 경우 형태를 유지한 채 평면으로 보관합니다.",
+      rows: [
+        ["온도", "20±2℃ · 하루 안에 2℃ 넘게 변하지 않게"],
+        ["상대습도", "50±5% · 급변 금지, 장마철 60% 넘지 않게"],
+        ["조도", "평상시 50lx 이하 · 전시 100lx 이하"],
+        ["자외선", "75μW/lm 이하 · 전시 중 조도·자외선 기록"],
+        ["보관용기", "무산성 상자에 평면 보관 · 축·액자는 보호 상자에 눕혀 보관"],
+        ["전시·열람", "연속 3개월 이내 · 장갑 착용, 손으로 만지지 않기"],
+        ["점검주기", "연 1회 상태 점검 · 곤충·곰팡이 흔적 확인"]
+      ],
+      cautions: [
+        "겉장·배접층을 먼저 조사하고, 층을 분리하기 전에는 물을 쓰지 않습니다.",
+        "전통 염색과 먹은 물에 민감하므로 세척·습도 관리 전에 여백에서 용해도 시험을 합니다."
+      ]
+    },
+    {
+      id: "modern", icon: "📰", k: "근대 양지·신문", sub: "1930–1990년대 인쇄물", fmt: 2,
+      lede: "이미 산성화가 진행된 종이가 많아 온·습도 변화와 산성 재료 접촉에 가장 민감합니다. 낮은 온도와 무산성 완충 상자가 우선입니다.",
+      rows: [
+        ["온도", "18–20℃ · 가능하면 낮게 유지"],
+        ["상대습도", "45–50% · 24시간 ±5% 이내"],
+        ["조도", "50lx 이하 · 복사·스캔 노출 최소화"],
+        ["자외선", "75μW/lm 이하 · 복제본 전시"],
+        ["보관용기", "무산성 완충 상자 · 신문·비닐·골판지 등 산성 재료와 분리"],
+        ["전시·열람", "복제본 전시 원칙 · 원본은 3개월 이내"],
+        ["점검주기", "연 1회 상태 점검 · 황변·취화 진행 확인"]
+      ],
+      cautions: [
+        "취화한 신문은 조사 전 취급만으로도 결실이 늘 수 있으므로 받침을 대고 옮깁니다.",
+        "탈산 후에도 종이 강도는 회복되지 않으므로 보관 환경과 취급 관리가 함께 필요합니다."
+      ]
+    },
+    {
+      id: "map", icon: "📐", k: "도면·대형 지류", sub: "설계도 · 청사진 · 포스터", fmt: 1,
+      lede: "접힘선과 롤 자국이 먼저 파손됩니다. 큰 평면으로 보관하고, 청사진·오자라이드의 감광층은 빛과 알칼리에 민감합니다.",
+      rows: [
+        ["온도", "18–20℃ · 안정 유지"],
+        ["상대습도", "45–55% · 급변 금지"],
+        ["조도", "50lx 이하 · 복사·촬영 시 노출 최소화"],
+        ["자외선", "75μW/lm 이하 · 청사진은 특히 빛 차단"],
+        ["보관용기", "대형 평면 서랍 · 지관은 직경 10cm 이상, 도면면이 안쪽으로"],
+        ["전시·열람", "장기 걸이 금지 · 3개월 이내, 받침판 사용"],
+        ["점검주기", "연 1회 펴서 상태 점검 · 접힘선·롤 자국 확인"]
+      ],
+      cautions: [
+        "청사진·오자라이드 도면은 알칼리와 물에 민감해 탈산·세척을 적용하지 않거나 국소 시험 후 시행합니다.",
+        "말린 도면을 펼 때는 습도 50% 안팎에서 천천히 펴고, 접힘선을 뒤집어 누르지 않습니다."
+      ]
+    },
+    {
+      id: "silk", icon: "🧵", k: "비단·직물", sub: "견직물 · 자수 · 복식", fmt: -1,
+      lede: "비단은 빛과 습도 변화에 매우 민감하고 자중으로 늘어납니다. 접힘선을 지지하고 낮은 조도에서 보관합니다.",
+      rows: [
+        ["온도", "18–22℃ · 급변 금지"],
+        ["상대습도", "45–55% · 계절 변화는 서서히"],
+        ["조도", "50lx 이하 · 보관 시 완전 소등"],
+        ["자외선", "30μW/lm 이하 권장 · 최대 75μW/lm"],
+        ["보관용기", "무산성 상자에 세척한 면포·무산성 지로 받쳐 평면 보관 · 장기 보관은 패드 감은 지관"],
+        ["전시·열람", "3개월 이내 · 접힘선을 바꿔가며 전시, 자수·염색은 조도 낮춤"],
+        ["점검주기", "6개월 1회 · 섬유 약화·염색 변화·충해 확인"]
+      ],
+      cautions: [
+        "직물을 걸어 보관하면 자중으로 늘어나므로 평면 보관을 원칙으로 합니다.",
+        "금속 장식·단추가 붙은 복식은 금속과 직물 사이에 무산성 완충지를 넣어 분리합니다."
+      ]
+    },
+    {
+      id: "wood", icon: "🪵", k: "목판·목재", sub: "책판 · 목가구 · 나무 유물", fmt: -1,
+      lede: "목재는 습도에 따라 수축·팽창하므로 급격한 건조가 가장 큰 적입니다. 적응한 환경을 갑자기 바꾸지 않습니다.",
+      rows: [
+        ["온도", "18–20℃ · 안정 유지"],
+        ["상대습도", "50–60% · 급격한 건조 회피 (이미 적응한 목재는 45–55%)"],
+        ["조도", "150lx 이하 · 보관 시 소등"],
+        ["자외선", "75μW/lm 이하"],
+        ["보관용기", "받침대·완충재로 뒤틀림 방지 · 밀폐보다 통풍과 완충을 함께"],
+        ["전시·열람", "3개월 이내 · 균열·이음부 벌어짐 확인"],
+        ["점검주기", "연 1회 상태·충해 점검 · 분기마다 충분·배설물 확인"]
+      ],
+      cautions: [
+        "습도가 급변하면 균열·뒤틀림·이음부 벌어짐이 생기므로 이동 전에 같은 환경에서 안정화합니다.",
+        "살아 있는 곤충·흰개미 흔적이 보이면 밀폐·훈증을 임의로 하지 말고 방제 전문가에게 맡깁니다."
+      ]
+    },
+    {
+      id: "metal", icon: "⚙️", k: "금속·금속 유물", sub: "철·동합금·은 · 장식", fmt: -1,
+      lede: "금속은 상대습도에 따라 부식 속도가 크게 달라집니다. 40% 이하의 건조 상태와 손자국·염분 차단이 핵심입니다.",
+      rows: [
+        ["온도", "18–22℃ · 안정 유지"],
+        ["상대습도", "40% 이하 (철·강 35% 이하) · 실리카겔로 건조 유지"],
+        ["조도", "300lx 이하 · 코팅·도장면은 더 낮게"],
+        ["자외선", "75μW/lm 이하"],
+        ["보관용기", "무산성 완충재와 PE 봉투 · PVC·고무·산성 종이 접촉 금지"],
+        ["전시·열람", "장갑 착용 · 손자국·염분 제거, 밀폐 진열장 습도 관리"],
+        ["점검주기", "6개월 1회 · 녹·백청·은거울화 확인"]
+      ],
+      cautions: [
+        "맨손으로 만지면 손자국 염분이 부식을 시작시키므로 장갑을 끼고 다룹니다.",
+        "실리카겔은 포화되기 전에 교체하고, 교체 일자를 용기 안에 적어 둡니다."
+      ]
+    },
+    {
+      id: "photo", icon: "🖼️", k: "사진·유리건판", sub: "인화지 · 유리건판 · 네거티브", fmt: 3,
+      lede: "사진은 유제면이 물과 마찰에 약하고, 색 사진은 어두울수록 오래 갑니다. 유제면 비접촉 보관이 원칙입니다.",
+      rows: [
+        ["온도", "15–18℃ · 가능하면 낮게 (컬러는 냉장 보관 검토)"],
+        ["상대습도", "30–40% · 급변 금지"],
+        ["조도", "50lx 이하 · 전시 3개월 이내"],
+        ["자외선", "75μW/lm 이하 · 자외선 차단"],
+        ["보관용기", "유제면 비접촉 · 무산성·PVC-free 봉투와 상자 · 유리건판은 세로 보관"],
+        ["전시·열람", "복제본 전시 권장 · 원본은 자외선 차단"],
+        ["점검주기", "연 1회 · 은거울화·변색·박리 확인"]
+      ],
+      cautions: [
+        "젤라틴 유제는 물에 팽윤·용해되므로 보존 전문가의 판단 없이 습식 세척을 하지 않습니다.",
+        "유리건판은 모서리부터 깨지기 쉬우므로 세로로 세워 지지대와 함께 보관합니다."
+      ]
+    },
+    {
+      id: "film", icon: "🎞️", k: "필름·영상", sub: "기록영화 · 필름 매체", fmt: -1,
+      lede: "필름은 온도에 가장 민감하고, 산화·아세트산 가스가 주변 필름까지 손상시킵니다. 저온·건조·암소가 기본입니다.",
+      rows: [
+        ["온도", "5℃ 이하 (장기 0–5℃) · 냉장고에서 꺼낼 때 결로 주의"],
+        ["상대습도", "30–40% · 급변 금지"],
+        ["조도", "암소 보관 · 전시는 디지털 복원본"],
+        ["자외선", "빛 차단 · 원본 투사 금지"],
+        ["보관용기", "밀봉 캔·필름 전용 용기 · 산화·아세트산 가스 배출 확인"],
+        ["전시·열람", "원본 투사 금지 · 복원본 상영"],
+        ["점검주기", "연 1회 권취 상태·곰팡이·산화 확인 · 가연성 필름은 별도 내화 보관"]
+      ],
+      cautions: [
+        "냉장 보관 필름은 꺼낸 뒤 밀봉을 풀지 않고 상온에 적응시켜 결로를 막습니다.",
+        "아세트산 냄새가 나는 필름은 다른 필름과 분리하고 환기·흡착재로 가스를 관리합니다."
+      ]
+    }
+  ];
+  var ENV_BY_FMT = { 0: "hanji", 1: "map", 2: "modern", 3: "photo" };
+  var ENV_BY_PROF = { paperOld: "hanji", paperModern: "modern", film: "film" };
+  function envById(id) {
+    for (var i = 0; i < ENV_STD.length; i++) if (ENV_STD[i].id === id) return ENV_STD[i];
+    return ENV_STD[0];
+  }
+  function envOfFmt() { return envById(ENV_BY_FMT[dxState.fmt] || "hanji"); }
+
   var DX_DMG = [
     {
       k: "산성화·황변", icon: "🍂", sign: "갈변 · 취화 · pH 저하",
@@ -2627,7 +2867,8 @@
         '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
         '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>📄 시방서·진단서 (.doc)</button>' +
         '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>📑 예산 내역서 (.doc)</button>' +
-        '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>📋 검수 체크리스트 (.doc)</button></div>' +
+        '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>📋 검수 체크리스트 (.doc)</button>' +
+        '<button class="btn btn-solid" type="button" id="dxManualBtn" disabled>📘 사후관리 매뉴얼 (.doc)</button></div>' +
         '<p class="pc-cap" id="dxLive" aria-live="polite">훼손 유형을 선택하면 진단 결과가 표시됩니다.</p>';
       return;
     }
@@ -2667,13 +2908,15 @@
       '<div class="dx-block"><h4>주의사항</h4><ul class="dx-list">' + cautions.slice(0, 5).map(function (s) {
         return '<li>' + esc(s) + '</li>';
       }).join('') + '</ul></div>' +
-      '<div class="dx-block"><h4>보존 환경</h4><p class="dx-env">' + env + ' · 전체 기준은 시방서에 수록됩니다.</p></div>' +
+      '<div class="dx-block" id="dxEnvBlock"><h4>보존 환경 · ' + esc(envOfFmt().k) + '</h4><p class="dx-env">' + env + ' · 전체 기준은 시방서에 수록됩니다.</p>' +
+      '<button class="btn btn-line btn-sm dx-envbtn" type="button" data-envsel="' + esc(envOfFmt().id) + '">🌡️ 보존환경 기준표 보기</button></div>' +
       bdBlockHtml(c) +
       '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
       '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button>' +
       '<button class="btn btn-solid" type="button" id="dxBudgetBtn">📑 예산 내역서 (.doc)</button>' +
-      '<button class="btn btn-solid" type="button" id="dxCheckBtn">📋 검수 체크리스트 (.doc)</button></div>' +
-      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 들고, 보존과학 10항목·재료·환경·촬영 검수와 결재란은 검수 체크리스트(.doc)로 이어집니다.</p>' +
+      '<button class="btn btn-solid" type="button" id="dxCheckBtn">📋 검수 체크리스트 (.doc)</button>' +
+      '<button class="btn btn-solid" type="button" id="dxManualBtn">📘 사후관리 매뉴얼 (.doc)</button></div>' +
+      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 들고, 보존과학 10항목·재료·환경·촬영 검수와 결재란은 검수 체크리스트(.doc)로 이어집니다. 복원 후 관리는 「사후관리 매뉴얼(.doc)」의 환경 기준표·30일 안정화·분기 점검표로 이어집니다.</p>' +
       '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
     bdFit();
   }
@@ -2735,6 +2978,10 @@
   if (dxName) dxName.addEventListener("input", function () { dxState.name = dxName.value; });
   if (dxResultEl) dxResultEl.addEventListener("click", function (e) {
     if (e.target.closest("#dxReset")) { dxReset(); return; }
+    var ev = e.target.closest("[data-envsel]");
+    if (ev) { selectEnv(ev.dataset.envsel, true); return; }
+    var man = e.target.closest("#dxManualBtn");
+    if (man && !man.disabled) { downloadManualDoc(dxManualCtx(), man); return; }
     var bd = e.target.closest("#dxBudgetBtn");
     if (bd && !bd.disabled) { downloadBudgetDoc(bd); return; }
     var ck = e.target.closest("#dxCheckBtn");
@@ -2763,6 +3010,62 @@
     }
   });
   dxRender();
+
+  /* ---------- 재질별 보존환경 기준 패널 ---------- */
+  var envState = { key: "hanji" };
+  function envCardHtml(e) {
+    return '<div class="envp-title"><h4>' + e.icon + ' ' + esc(e.k) + '</h4><span>' + esc(e.sub) + '</span></div>' +
+      '<p class="envp-lede">' + esc(e.lede) + '</p>' +
+      '<div class="envp-tw"><table class="envt"><tbody>' +
+      e.rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+      '<div class="envp-cau"><h5>이 재질에서 특히 조심할 것</h5><ul>' +
+      e.cautions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") +
+      '</ul></div>' +
+      '<p class="dx-note">※ 일반 권고 범위입니다. 기관의 보존규정과 유물 상태에 따른 전문가 판단이 우선하며, 측정값은 같은 지점·같은 측정기로 기록합니다.</p>';
+  }
+  function envChipsHtml() {
+    var wrap = $("envChips");
+    if (!wrap) return;
+    wrap.innerHTML = ENV_STD.map(function (e) {
+      return '<button type="button" class="envp-chip" role="radio" data-env="' + esc(e.id) + '" aria-checked="' + (envState.key === e.id ? "true" : "false") + '">' +
+        '<span class="ic" aria-hidden="true">' + e.icon + '</span><span>' + esc(e.k) + '</span></button>';
+    }).join("");
+  }
+  function renderEnvPanel() {
+    var card = $("envCard");
+    if (!card) return;
+    var e = envById(envState.key);
+    card.innerHTML = envCardHtml(e);
+    Array.prototype.forEach.call(document.querySelectorAll("#envChips [data-env]"), function (b) {
+      b.setAttribute("aria-checked", b.dataset.env === envState.key ? "true" : "false");
+    });
+  }
+  function selectEnv(key, scroll) {
+    envState.key = envById(key).id;
+    renderEnvPanel();
+    if (!scroll) return;
+    var panel = $("envPanel");
+    if (!panel) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var top = panel.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 84;
+    try { window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" }); }
+    catch (err) { window.scrollTo(0, top); }
+    var live = $("envCard");
+    if (live && live.focus) { live.setAttribute("tabindex", "-1"); live.focus({ preventScroll: true }); }
+  }
+  envChipsHtml();
+  renderEnvPanel();
+  if ($("envChips")) $("envChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-env]");
+    if (!b) return;
+    selectEnv(b.dataset.env, false);
+  });
+  if ($("envManualBtn")) $("envManualBtn").addEventListener("click", function () {
+    downloadManualDoc(envManualCtx(), $("envManualBtn"));
+  });
 
   /* ---------- 복원 처리 시방서·사전 진단서(.doc) ---------- */
   var SPEC_EXTRA_CSS = [
@@ -3394,6 +3697,290 @@
     var ctx = caseChecklistCtx(c);
     if (ctx) ctx.id = c.id;
     downloadChecklistDoc(ctx, btn);
+  }
+
+  /* ---------- 복원 기록물 사후 보존관리 매뉴얼(.doc) ---------- */
+  var PM_METHOD = {
+    "온도": "서고 벽면·중앙 2지점, 바닥에서 1m 높이에서 측정한다. 데이터로거로 24시간 기록하고 월 1회 내려받아 보관한다.",
+    "상대습도": "온도와 같은 지점에서 함께 측정한다. 급변은 24 시간 변화량으로 보고, 제습·가습 후에는 30분 이상 지나 재측정한다.",
+    "조도": "조도계를 유물 표면에 두고 전시 시작·중간·종료 시 측정한다. 전시 중에는 누적 노출(lux·h)을 기록한다.",
+    "자외선": "UV 측정기로 광원의 μW/lm을 측정하고, 필터 교체 일자를 함께 적는다.",
+    "보관용기": "무산성(pH 7.0–8.5)·완충·PVC-free 재료인지 확인하고, 유물보다 2–3cm 여유 있게 사고 뚜껑이 유물을 누르지 않게 한다.",
+    "전시·열람": "전시·열람 때마다 일자·목적·조회자·노출 시간을 전시·열람 대장에 적는다.",
+    "점검주기": "권고 주기에 맞춰 심화 점검을 하고, 그 사이에도 분기마다 환경 측정값과 외관을 확인한다."
+  };
+  var PM_QROWS = [
+    ["점검일 (YYYY-MM-DD)", ""],
+    ["온도 (℃) 최저–최고", ""],
+    ["상대습도 (%) 최저–최고", ""],
+    ["조도 (lux) · 자외선 (μW/lm)", ""],
+    ["외관 · 변색 · 황변 · 곰팡이", "☐ 이상 없음　☐ 변화 있음"],
+    ["충해 · 설치류 흔적", "☐ 없음　☐ 있음"],
+    ["보관용기 · 포장 상태", "☐ 양호　☐ 보완"],
+    ["전시 · 열람 누적", "회 · 시간"],
+    ["조치 필요 사항", ""]
+  ];
+  var PM_EMER = [
+    ["습기·물얼룩", "상대습도 60% 초과, 누수·결로", "즉시 격리하고 블로터로 물기를 빼 24시간 안에 건조한다. 곰팡이 발생 여부를 확인한다.", "담당자 → 보존 담당"],
+    ["곰팡이 반점", "습도 상승·환기 부족", "다른 기록물과 분리해 봉하고 습도 50% 이하로 낮춘다. 포자를 흩날리지 않게 HEPA 진공·연질 브러시로 제거한다.", "보존 담당 → 전문가"],
+    ["곤충·배설물", "충해·흰개미 유입", "즉시 밀봉 격리하고 방제 전문가에게 맡긴다. 임의 훈증·살충제 살포는 하지 않는다.", "보존 담당 → 방제"],
+    ["황변·변색 심화", "산성화·빛 노출", "전시를 중단하고 무산성 상자로 옮긴다. 처리 전 촬영과 pH·색차를 다시 측정한다.", "담당자 → 보존 담당"],
+    ["들뜸·박리·균열", "급격한 온·습도 변화", "이동과 열람을 멈추고 평면·완충 보관으로 되돌린다. 습도를 서서히 안정화한다.", "보존 담당 → 전문가"],
+    ["금속 녹·백청", "습도 상승·손자국 염분", "장갑으로 옮겨 건조제를 교체하고, 부식 부위를 건식으로 분리 보관한다.", "보존 담당"],
+    ["필름 산화 냄새", "아세트산 가스 배출", "다른 필름과 분리하고 환기·흡착재로 가스를 관리한다. 냉장 보관 여부를 재검토한다.", "보존 담당 → 전문가"]
+  ];
+  var PM_CSS = [
+    ".tag{font-size:7pt;letter-spacing:.14em;border:.75pt solid #8f2c22;color:#8f2c22;padding:1.5pt 5pt;}",
+    "table.t td.chkcell{text-align:center;font-size:12pt;line-height:1.2;}",
+    "table.t td.blank{height:26pt;}",
+    "table.t td.blank-lg{height:52pt;}",
+    "table.t.q td{text-align:center;font-size:7.6pt;line-height:1.55;}",
+    "table.t.q td.l{text-align:left;}",
+    "table.t.q th{text-align:center;}",
+    "table.t.appr th{background:#f1ebe0;}",
+    "table.t.appr td.signcell{height:40pt;}",
+    "table.t.cmp{font-size:7.4pt;}",
+    ".lead{font-size:9.2pt;line-height:1.75;margin:0 0 6pt;}",
+    ".box{margin:6pt 0 10pt;padding:7pt 9pt;background:#f7f2e7;border-left:2.25pt solid #a8372a;font-size:8.2pt;line-height:1.65;}",
+    "table.t thead{display:table-header-group;}",
+    "table.t tr{page-break-inside:avoid;}",
+    "table.t.keep{page-break-inside:avoid;}",
+    "table.t.q tr{page-break-inside:avoid;}",
+    "h2.sec{page-break-after:avoid;}"
+  ].join("\n");
+
+  function envManualCtx() {
+    var e = envById(envState.key);
+    var c = dxCompute();
+    var has = c.picked.length > 0;
+    return {
+      source: "panel", name: (dxState.name || "").trim() || "미기재", org: "",
+      qty: has ? dxNum(c.period.qty) + "점·매" : "—", shape: e.k, media: e.sub,
+      dmg: has ? c.picked.map(function (d) { return d.k; }).join(", ") : "미선택", env: e,
+      intro: "이 매뉴얼은 재질별 보존환경 기준표에서 선택한 ‘" + e.k + "’을 기준으로, 복원을 마친 기록물의 보관·전시·점검 기준을 정리한 것이다. 제2장의 환경 기준을 그대로 적용하고, 제3장의 30일 안정화와 제5장의 분기별 점검표를 실제 관리 기록으로 쓴다.",
+      basis: "재질별 보존환경 기준표(‘" + e.k + "’)를 기준으로 자동 작성되었으며, 화면의 진단 입력값은 참고로만 반영되었다."
+    };
+  }
+  function dxManualCtx() {
+    var c = dxCompute();
+    var e = envOfFmt();
+    var dmg = c.picked.length ? c.picked.map(function (d) { return d.k; }).join(", ") : "미선택";
+    return {
+      source: "dx", name: (dxState.name || "").trim() || "미기재", org: "",
+      qty: dxNum(c.period.qty) + "점·매", shape: c.fmt.k, media: c.fmt.sub, dmg: dmg, env: e,
+      intro: "이 매뉴얼은 훼손 사전 진단에서 입력한 기록물 형태·훼손 유형과 그 결과로 만든 시방서·예산·검수 문서를 바탕으로, 복원을 마친 뒤의 보관·전시·점검 기준을 정리한 것이다. 제2장의 환경 기준은 대상 재질(‘" + e.k + "’)에 맞춘 값이고, 제3장의 30일 안정화와 제5장의 분기별 점검표가 실제 관리 기록으로 이어진다.",
+      basis: "화면에서 입력한 값과 시방서(ARC-DX-)·예산 내역서(ARC-BD-)·검수 체크리스트(ARC-CK-)를 기준으로 자동 작성되었다."
+    };
+  }
+  function caseManualCtx(c) {
+    var b = CASE_BRIEF[c.t];
+    if (!b) return null;
+    var e = envById(ENV_BY_PROF[b.p] || "hanji");
+    return {
+      source: "case", name: c.t, org: c.o || "", qty: c.q || "—", shape: e.k, media: b.mat, dmg: b.dmg, env: e,
+      intro: "이 매뉴얼은 공개된 복원 사례 「" + c.t + "」의 재질과 지원 유형(" + (c.s || "미기재") + ")을 기준으로, 복원 후 보관·전시·점검 기준을 정리한 것이다. 공개 자료에 세부 처리 공정이 없으므로 제2장 환경 기준과 제3~5장 관리 기록을 중심으로 쓰고, 유물 상태에 따른 심화 점검은 현장에서 정한다.",
+      basis: "공개된 사례의 재질·지원 유형만을 기준으로 작성했고, 세부 손상·공정은 공개 문장에 없어 비워 두었다."
+    };
+  }
+  function buildManualDoc(ctx) {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-PM-" + code;
+    var refDx = "ARC-DX-" + code;
+    var refBd = "ARC-BD-" + code;
+    var refCk = "ARC-CK-" + code;
+    var e = ctx.env;
+    var refText = ctx.source === "dx"
+      ? "사전 진단서·시방서 " + refDx + " · 예산 내역서 " + refBd + " · 검수 체크리스트 " + refCk
+      : (ctx.source === "case"
+        ? "공개 사례 자료 · " + (ctx.org || "소장 기관") + " · 사례 ID " + (ctx.id || "—")
+        : "재질별 보존환경 기준표 · " + e.k);
+    var dpart = t.date.split("-");
+    var dateKr = dpart[0] + "년 " + Number(dpart[1]) + "월 " + Number(dpart[2]) + "일";
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록물 복원 후 사후 보존관리 매뉴얼 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + PM_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록물 복원 후<br>사후 보존관리 매뉴얼</p>');
+    g.push('<p class="doc-sub">문서번호 ' + docNo + " · 작성일 " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">복원 후 상시 관리</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>기록물명</th><td colspan="3">' + esc(ctx.name) + "</td></tr>");
+    g.push('<tr><th>소장·요청 기관</th><td>' + esc(ctx.org || "") + '</td><th>담당 부서</th><td></td></tr>');
+    g.push('<tr><th>대상 재질</th><td class="c"><b>' + esc(e.k) + '</b></td><th>수량</th><td class="c">' + esc(ctx.qty) + "</td></tr>");
+    g.push('<tr><th>형태·매체</th><td>' + esc(ctx.shape) + ' · ' + esc(ctx.media) + '</td><th>훼손 유형</th><td class="c">' + esc(ctx.dmg) + "</td></tr>");
+    g.push('<tr><th>복원 완료일</th><td></td><th>보관 장소</th><td></td></tr>');
+    g.push('<tr><th>참조 문서</th><td colspan="3">' + esc(refText) + "</td></tr>");
+    g.push("</table>");
+
+    /* 1 */
+    g.push('<h2 class="sec">1. 적용 범위와 사용 방법</h2>');
+    g.push('<p class="lead">' + esc(ctx.intro) + "</p>");
+    g.push('<div class="box"><b>사용 방법</b> · 복원 직후 30일은 제3장으로 안정화 상태를 확인하고, 그 뒤에는 제5장 분기별 점검표를 이어서 적는다. 측정값은 같은 지점·같은 측정기로 남기고, 기준을 벗어나면 제6장의 즉시 조치를 따른 뒤 담당자에게 보고한다. 이 매뉴얼은 대상 기록물 한 점(묶음)에 대응하는 관리 대장이며, 같은 재질의 다른 기록물에도 기준표를 그대로 적용할 수 있다.</div>');
+
+    /* 2 */
+    g.push('<h2 class="sec">2. 대상 재질 보존환경 기준표</h2>');
+    g.push('<p class="body">아래 값은 ‘' + esc(e.k) + '’의 복원 후 보관·전시에 적용하는 권고 기준이다. 값은 고정된 법정 기준이 아니라 일반 권고 범위이므로, 기관의 보존규정과 유물 상태에 따른 전문가 판단을 우선한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:40%"><col style="width:44%"></colgroup><thead>' +
+      '<tr><th>항목</th><th>권고 기준</th><th>측정·확인 방법</th></tr></thead><tbody>');
+    e.rows.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="muted">' + esc(PM_METHOD[r[0]] || "") + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+    g.push('<h3 class="sub">2.1 참고 — 재질별 기준 비교</h3>');
+    g.push('<table class="t cmp"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:18%"><col style="width:27%"><col style="width:18%"></colgroup><thead>' +
+      '<tr><th>재질</th><th>온도</th><th>상대습도</th><th>조도 · 자외선</th><th>점검주기</th></tr></thead><tbody>');
+    ENV_STD.forEach(function (x) {
+      var want = x.id === e.id ? ' style="background:#f7f2e7;"' : "";
+      g.push('<tr' + want + '><td><b>' + esc(x.k) + '</b></td><td>' + esc(x.rows[0][1]) + '</td><td>' + esc(x.rows[1][1]) + '</td><td>' + esc(x.rows[2][1]) + '<br><span class="muted">' + esc(x.rows[3][1]) + '</span></td><td>' + esc(x.rows[6][1]) + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+    g.push('<p class="muted">※ 굵은 테두리로 표시한 행이 이 기록물의 대상 재질이다. 사진·필름처럼 추가 냉장이 필요한 매체는 기관의 냉동·냉장 보관 규정을 함께 따른다.</p>');
+
+    /* 3 */
+    g.push('<h2 class="sec">3. 복원 직후 안정화 관리(30일)</h2>');
+    g.push('<p class="body">복원 처리 직후에는 종이·풀·재료가 주변 습도와 평형을 이루는 동안 치수와 색이 조금씩 변할 수 있다. 30일 동안은 전시·열람을 최소화하고, 아래 시점에 상태를 확인해 기준값과 비교한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:9%"><col style="width:33%"><col style="width:33%"><col style="width:25%"></colgroup><thead>' +
+      '<tr><th class="c">시점</th><th>확인 항목</th><th>판정 기준</th><th>기록·서명</th></tr></thead><tbody>');
+    [
+      ["D+1", "처리 후 전면·이면 촬영, 색·치수·무게 측정, 새 균열·들뜸·변색 확인", "처리 후 촬영과 차이 없음. 들뜸·주름·색 번짐이 새로 생기지 않음", ""],
+      ["D+7", "보관 용기 안 온·습도 첫 기록, 냄새·습기·곰팡이 확인", "기준 범위 안. 곰팡이 냄새·결로 없음", ""],
+      ["D+14", "전시·열람 없이 안정화 상태 재확인, 완충재·용기 접촉부 확인", "용기가 유물을 누르지 않고, 뒤틀림·접힘 변화 없음", ""],
+      ["D+30", "기준값과 비교해 첫 안정화 판정, 이후 점검 일정 확정", "30일간 측정값이 기준 범위 안이고 외관 변화가 허용 범위", ""]
+    ].forEach(function (r) {
+      g.push('<tr><td class="c"><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="blank">&nbsp;</td></tr>');
+    });
+    g.push('<tr><th colspan="4">30일 종합 소견 · 이후 점검 주기</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 4 */
+    g.push('<h2 class="sec">4. 보관·전시·이동 관리</h2>');
+    g.push('<table class="t"><colgroup><col style="width:14%"><col style="width:50%"><col style="width:36%"></colgroup><thead>' +
+      '<tr><th>구분</th><th>원칙</th><th>하지 말아야 할 것</th></tr></thead><tbody>');
+    [
+      ["보관", "무산성·완충 용기에 평면 또는 지지된 형태로 넣고, 선반에서 바닥·벽과 띄운다. 같은 재질끼리 묶고 이질 재질은 분리한다.", "비닐·골판지·신문지·일반 테이프로 직접 포장하지 않는다."],
+      ["전시", "복제본을 우선하고, 원본은 조도·자외선·전시 기간을 지켜 최소 노출한다. 진열장 안 온·습도를 따로 기록한다.", "직사광선·할로젠·난방기 근처에 두거나, 유리·액자에 밀착해 걸지 않는다."],
+      ["이동", "받침판·트레이로 들어 옮기고, 장갑을 낀다. 이동 전후 같은 환경에서 30분 이상 안정화한다.", "모서리·장식부를 잡거나, 여러 점을 겹쳐 들지 않는다."],
+      ["열람", "열람 대장에 일자·목적·조회자·시간을 적고, 평면에서 지지대와 함께 본다.", "볼펜·형광펜·접착 표시를 원본에 직접 하지 않는다."],
+      ["대출·이관", "이동 전 상태 점검·촬영을 하고, 완충 포장과 환경 기록을 함께 보낸다.", "환경 기록 없이 박스만 바꿔 보내지 않는다."]
+    ].forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="muted">' + esc(r[2]) + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+
+    /* 5 */
+    g.push('<h2 class="sec">5. 분기별 점검표</h2>');
+    g.push('<p class="body">분기마다 같은 항목을 같은 방식으로 확인해 한 표에 적는다. 권고 점검주기가 ‘연 1회’인 재질도 환경 측정값과 외관은 분기마다 남기고, 상태 심화 점검은 권고 주기에 맞춰 따로 한다.</p>');
+    g.push('<table class="t q"><colgroup><col style="width:26%"><col style="width:18.5%"><col style="width:18.5%"><col style="width:18.5%"><col style="width:18.5%"></colgroup><thead>' +
+      '<tr><th>점검 항목</th><th>1분기</th><th>2분기</th><th>3분기</th><th>4분기</th></tr></thead><tbody>');
+    PM_QROWS.forEach(function (r) {
+      g.push('<tr><td class="l"><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td></tr>');
+    });
+    g.push('<tr><td class="l"><b>확인자 (서명)</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
+    g.push('<tr><td class="l"><b>특이사항 · 조치</b></td><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+    g.push('<p class="muted">※ 측정값은 최저–최고로 적고, 기준을 벗어난 경우 제6장 조치와 보고를 함께 남긴다. 표가 부족하면 같은 서식으로 다음 장에 이어 적는다.</p>');
+
+    /* 6 */
+    g.push('<h2 class="sec">6. 이상 징후별 즉시 조치</h2>');
+    g.push('<p class="body">아래 징후가 보이면 원인을 추정해 혼자 처리하지 말고, 먼저 격리·기록한 뒤 담당자에게 알린다. 화학약품·훈증·습식 처리는 보존 전문가의 판단 없이 시행하지 않는다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:22%"><col style="width:42%"><col style="width:20%"></colgroup><thead>' +
+      '<tr><th>징후</th><th>추정 원인</th><th>즉시 조치</th><th>보고</th></tr></thead><tbody>');
+    PM_EMER.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="muted">' + esc(r[3]) + '</td></tr>');
+    });
+    g.push('<tr><th colspan="4">발생 일시 · 경위 · 조치 결과</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 7 */
+    g.push('<h2 class="sec">7. 연간 종합 점검과 인계</h2>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:28%"><col style="width:57%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">연번</th><th>연간 점검 항목</th><th>확인 내용</th><th class="c">확인</th></tr></thead><tbody>');
+    [
+      ["연간 환경 기록", "12개월 온·습도·조도 기록을 모아 기준 이탈 횟수와 원인을 정리한다."],
+      ["재질 상태 심화 점검", "대상 재질의 권고 점검주기에 맞춰 pH·색차·섬유·부식 상태를 다시 본다."],
+      ["용기·포장 교체", "무산성 상자·봉투·완충재의 변색·찌그러짐·오염을 확인하고 필요 시 교체한다."],
+      ["전시·열람 누적", "연간 전시 기간과 열람 횟수를 합산해 다음 해 노출 한도를 정한다."],
+      ["디지털 복제본", "복원 전후 촬영본과 대체 열람본의 파일·체크섬·보관 매체를 확인한다."],
+      ["다음 해 계획", "점검 일정·담당자·예산·교육을 정하고 다음 연도 분기표를 새로 연다."]
+    ].forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="chkcell">☐</td></tr>');
+    });
+    g.push('<tr><th colspan="4">연간 종합 소견 · 인계 사항 (담당 변경 시)</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 8 */
+    g.push('<h2 class="sec">8. 결재란</h2>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">결<br>재</th><th class="c">담당</th><th class="c">검토</th><th class="c">승인</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>소속·직위</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>성명</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>일자</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">※ 이 매뉴얼은 복원 완료 시 1회 작성하고, 담당자·보관 장소가 바뀌면 인계란에 이어 적는다. 서명은 자필 또는 전자서명으로 한다.</p>');
+    g.push('<p class="body" style="margin-top:8pt">시행일 : ______년 ____월 ____일　·　접수번호 : ________________　·　처리과 : ________________</p>');
+
+    /* 부록 */
+    g.push('<h2 class="sec">부록. 근거와 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>온·습도 기준은 ISO 11799:2024(정보·문서 — 기록관 보관 시설) 부속서 B의 일반 권고(종이·일반 자료 14–22℃, 상대습도 35–60%, 단기 변동 ±2℃·±5%)를 국내 기관 실무에 맞게 좁힌 값이다. 부속서는 권고이며 인증 요구사항이 아니다.</li>");
+    g.push("<li>사진·필름 기준은 ISO 18902(사진 재료 — 보관 용기·봉투)와 ISO 18911(사진 — 가공 필름의 보관)의 일반 권고를 참고했다. 색 사진·아세테이트 필름의 장기 보관은 기관의 냉장·냉동 규정을 따른다.</li>");
+    g.push("<li>직물(18–22℃·45–55%·50lux 이하), 목재(18–20℃·50–60%), 금속(상대습도 45% 이하, 철 35% 이하) 기준은 AICCM reCollections 등 보존 협회의 일반 지침을 참고했다.</li>");
+    g.push("<li>모든 수치는 일반 권고 범위이며, 유물의 재질·상태·전시 조건과 기관의 보존규정이 우선한다. 측정기·측정 지점·보정 일자를 함께 기록해야 비교가 가능하다.</li>");
+    g.push("<li>" + (ctx.source === "dx"
+      ? "화면에서 입력한 값과 시방서(" + refDx + ")·예산 내역서(" + refBd + ")·검수 체크리스트(" + refCk + ")를 기준으로 자동 작성되었다."
+      : esc(ctx.basis)) + "</li>");
+    g.push("<li>측정값·서명·사진 번호는 자동으로 채우지 않는다. 실제 상태를 확인한 담당자가 직접 적는다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다. 한글에서는 ‘파일 → 불러오기’로 연다.</li>");
+    g.push("</ul>");
+
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">위와 같이 관리한다.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(dateKr) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">관리 기관 : ______________________________  (직인)</p>');
+    var srcLabel = ctx.source === "dx" ? "진단 입력 기준" : (ctx.source === "case" ? "공개 사례 기준" : "재질 기준표 기준");
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + esc(e.k) + " · " + esc(srcLabel) + "</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+  function downloadManualDoc(ctx, btn) {
+    if (!ctx) return;
+    var html = buildManualDoc(ctx);
+    if (!html) return;
+    var t = nowParts();
+    var nm = String(ctx.name || "기록물").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "").slice(0, 24) || "기록물";
+    var fname = "복원-사후-보존관리-매뉴얼_" + nm + "_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = "📘 내려받음 ✓";
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
+  function downloadCaseManual(c, btn) {
+    var ctx = caseManualCtx(c);
+    if (ctx) ctx.id = c.id;
+    downloadManualDoc(ctx, btn);
   }
 
   function render() {
