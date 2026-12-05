@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc) 생성.">
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 다중 필터 · CSV · 공문서 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -286,6 +286,33 @@
   .row:hover .go{color:var(--red)}
   .empty{padding:26px 0;color:var(--muted);font-size:13.5px}
 
+  /* timeline: 시대·재질·기법 분포 요약 */
+  .dist{margin:0 0 20px;padding:16px 18px 14px;border:1px solid var(--hair);border-radius:14px;background:rgba(255,253,248,.78)}
+  .dist-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--hair)}
+  .dist-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .dist-head h3{font-family:var(--serif);font-size:clamp(16.5px,1.7vw,21px);margin:6px 0 0;line-height:1.38;letter-spacing:-.02em}
+  .dist-sub{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:6px;line-height:1.65;letter-spacing:.01em}
+  .dist-act{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+  .dist-axis{padding-top:13px}
+  .dist-axis + .dist-axis{border-top:1px dashed var(--hair);margin-top:13px}
+  .da-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .da-name{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .da-name span{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+  .da-total{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+  .da-bar{display:flex;gap:2px;height:22px;border-radius:6px;overflow:hidden;background:rgba(21,18,14,.07)}
+  .da-seg{display:flex;align-items:center;justify-content:center;min-width:3px;transition:filter .18s}
+  .da-seg:hover{filter:brightness(1.14)}
+  .da-seg b{font-family:var(--mono);font-size:10px;font-weight:700;color:#fff8f3;letter-spacing:.02em;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+  .da-leg{list-style:none;display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0 0;padding:0}
+  .da-leg li{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);line-height:1.5}
+  .da-leg .sw{width:9px;height:9px;border-radius:2px;flex:0 0 auto}
+  .da-leg b{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink)}
+  .da-leg .da-pct{font-family:var(--mono);font-size:10px;color:var(--dim)}
+  .dist-note{margin-top:13px;padding-top:10px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--dim);line-height:1.75}
+  .dist-note b{color:var(--muted);font-weight:700}
+  .dist-empty{padding:16px 0 4px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .dist-act .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+
   /* types */
   .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .type{border:1px solid var(--hair);border-radius:10px;padding:18px;background:#fffdf8;position:relative;overflow:hidden}
@@ -520,6 +547,14 @@
     .ba-hint{font-size:9px;padding:2px 6px;left:6px;top:6px}
     .ba .loupe{width:104px;height:104px}
     .tl-filters{padding:11px}
+    .dist{padding:14px 13px 13px}
+    .dist-head{gap:10px}
+    .dist-act{width:100%}
+    .dist-act .btn{flex:1 1 100%;justify-content:center}
+    .da-bar{height:20px}
+    .da-leg{gap:4px 11px}
+    .da-leg li{font-size:11px}
+    .da-name span{display:none}
     .tf-row{gap:8px}
     .tf-search{flex:1 1 100%}
     .tf-field{flex:1 1 0;min-width:0}
@@ -642,6 +677,21 @@
         </div>
         <span class="side" id="tlSide">상세 44건 · 연도별</span>
       </div>
+      <div class="dist reveal" id="distCard" aria-labelledby="distTitle">
+        <div class="dist-head">
+          <div>
+            <p class="dist-kicker">Distribution Summary</p>
+            <h3 id="distTitle">📊 44건 복원 사례 시대·재질·기법 분포</h3>
+            <p class="dist-sub" id="distSub">현재 조건 44건 · 연도·매체·유형 조건 없음 · 전체 44건 중</p>
+          </div>
+          <div class="dist-act">
+            <button class="btn btn-line btn-sm" id="sumBtn" type="button" title="현재 조건에 맞는 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다"><span id="sumLabel">📖 복원 사례 요약 보고서 (.doc)</span> <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div id="distBody"></div>
+        <p class="dist-note"><b>계산 기준</b> 시대는 제목·설명에 적힌 가장 이른 제작 연대(4자리 연도, 없으면 ‘15C’ 같은 세기 표기)로 나누고, 재질·매체는 국가기록원 공개 매체 구분(종이류·시청각)을 기준으로 하되 시청각은 공개 설명의 재질 표현(사진·필름·음반·미디어아트)으로 세분했습니다. 보존처리 기법은 공개된 지원 유형을 그대로 쓴 값입니다. 필터·검색을 바꾸면 분포와 요약 보고서가 즉시 다시 계산됩니다.</p>
+      </div>
+
       <div class="rail-scroll reveal">
         <div class="rail" id="rail" role="group" aria-label="연도별 복원 사례 수"></div>
       </div>
@@ -1678,6 +1728,353 @@
   }
   if (docBtn) docBtn.addEventListener("click", downloadDoc);
 
+  /* ---------- 시대·재질·기법 분포 요약 ---------- */
+  var ERA_DEFS = [
+    { k: "조선시대", to: 1897, note: "~1897", color: "#3f6555" },
+    { k: "개항·대한제국", to: 1910, note: "1897–1910", color: "#6f8f7d" },
+    { k: "일제강점기", to: 1945, note: "1910–1945", color: "#a8372a" },
+    { k: "대한민국 초기", to: 1970, note: "1945–1969", color: "#c25a44" },
+    { k: "산업화·민주화기", to: 1990, note: "1970–1989", color: "#9a7b34" },
+    { k: "현대", to: 9999, note: "1990~", color: "#c9a35a" }
+  ];
+  var ERA_UNK = { k: "연대 미상", note: "제목·설명에 연대 없음", color: "#8d8272" };
+  var MAT_PAPER = { k: "종이(지류)", note: "공개 구분 · 종이류", color: "#9a7b34" };
+  var MAT_DEFS = [
+    { k: "사진", re: /사진/, color: "#3f6555" },
+    { k: "필름·영상", re: /필름|영상|영화/, color: "#a8372a" },
+    { k: "음반·오디오", re: /LP|레코드|오디오|음반/, color: "#c25a44" },
+    { k: "미디어아트", re: /멀티미디어|미디어아트/, color: "#6f8f7d" }
+  ];
+  var MAT_ETC = { k: "시청각 기타", note: "재질 표현 미기재", color: "#8d8272" };
+  var TECH_COLORS = {
+    "복원": "#a8372a",
+    "복원·복제": "#c25a44",
+    "복제": "#9a7b34",
+    "응급복구": "#c9a35a",
+    "보존처리·디지털화": "#3f6555",
+    "보존처리·디지털화·오디오복원": "#6f8f7d",
+    "디지털화·디지털복원": "#566b80"
+  };
+  var TECH_ORDER = (function () {
+    var n = {};
+    CASES.forEach(function (c) { var k = c.s || "미기재"; n[k] = (n[k] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; });
+  })();
+  var TECH_DESC = {
+    "복원": "세척·보수·배접 등 물리적 보존처리로 원본을 안정화하고 본래 모습을 회복한다.",
+    "복원·복제": "원본을 복원한 뒤 전시·열람용 복제본을 함께 제작해 원본의 추가 손상을 막는다.",
+    "복제": "원본의 물리적 처리를 최소화하고 복제본 제작을 중심으로 활용 기반을 마련한다.",
+    "응급복구": "수침·재해 직후 동결·건조 등으로 추가 손실을 막는 긴급 안정화를 수행한다.",
+    "보존처리·디지털화": "물리적 보존처리와 고해상도 디지털화를 함께 수행해 원본 안정화와 열람 기반을 동시에 확보한다.",
+    "보존처리·디지털화·오디오복원": "보존처리·디지털화에 오디오 복원을 더해 음원의 재생 가능성을 회복한다.",
+    "디지털화·디지털복원": "아날로그 매체를 디지털로 옮기고 열화된 영상·음성을 디지털 복원으로 보정한다."
+  };
+  var TECH_TERMS = ["탈산", "세척", "보수", "배접", "복제", "디지털화", "고해상도 스캐닝", "분리 작업", "색보정", "아카이브 복원", "오디오 복원", "응급복구", "증거 보존", "안정화"];
+
+  function yearsIn(s) {
+    var m = String(s == null ? "" : s).match(/(1[0-9]{3}|20[0-2][0-9])/g);
+    if (!m) return [];
+    return m.map(Number).filter(function (v) { return v >= 1300 && v <= 2025; });
+  }
+  function centuryIn(s) {
+    var m = String(s == null ? "" : s).match(/([1-9][0-9])\s*C/i);
+    if (!m) return null;
+    var c = Number(m[1]);
+    return (c >= 10 && c <= 20) ? (c - 1) * 100 + 50 : null;
+  }
+  function caseYear(c) {
+    var ys = yearsIn(c.t);
+    if (!ys.length) ys = yearsIn(c.d);
+    if (!ys.length) return centuryIn(c.t + " " + (c.d || ""));
+    return Math.min.apply(null, ys);
+  }
+  function eraOf(c) {
+    var y = caseYear(c);
+    if (y == null) return { k: ERA_UNK.k, note: ERA_UNK.note, color: ERA_UNK.color, year: null };
+    for (var i = 0; i < ERA_DEFS.length; i++) {
+      if (y < ERA_DEFS[i].to) return { k: ERA_DEFS[i].k, note: ERA_DEFS[i].note, color: ERA_DEFS[i].color, year: y };
+    }
+    var last = ERA_DEFS[ERA_DEFS.length - 1];
+    return { k: last.k, note: last.note, color: last.color, year: y };
+  }
+  function matOf(c) {
+    if (c.c !== "시청각") return { k: MAT_PAPER.k, note: MAT_PAPER.note, color: MAT_PAPER.color };
+    var hay = [c.t, c.d, c.q].join(" ");
+    for (var i = 0; i < MAT_DEFS.length; i++) {
+      if (MAT_DEFS[i].re.test(hay)) return { k: MAT_DEFS[i].k, note: "공개 설명 재질 표현", color: MAT_DEFS[i].color };
+    }
+    return { k: MAT_ETC.k, note: MAT_ETC.note, color: MAT_ETC.color };
+  }
+  function techOf(c) { return c.s || "미기재"; }
+
+  function aggEra(list) {
+    var m = {};
+    list.forEach(function (c) { var e = eraOf(c); m[e.k] = (m[e.k] || 0) + 1; });
+    var out = ERA_DEFS.map(function (d) { return { k: d.k, note: d.note, color: d.color, n: m[d.k] || 0 }; });
+    out.push({ k: ERA_UNK.k, note: ERA_UNK.note, color: ERA_UNK.color, n: m[ERA_UNK.k] || 0 });
+    return out;
+  }
+  function aggMat(list) {
+    var m = {};
+    list.forEach(function (c) { var x = matOf(c); m[x.k] = (m[x.k] || 0) + 1; });
+    var out = [{ k: MAT_PAPER.k, note: MAT_PAPER.note, color: MAT_PAPER.color, n: m[MAT_PAPER.k] || 0 }];
+    MAT_DEFS.forEach(function (d) { out.push({ k: d.k, note: "", color: d.color, n: m[d.k] || 0 }); });
+    out.push({ k: MAT_ETC.k, note: MAT_ETC.note, color: MAT_ETC.color, n: m[MAT_ETC.k] || 0 });
+    return out;
+  }
+  function aggTech(list) {
+    var m = {};
+    list.forEach(function (c) { var k = techOf(c); m[k] = (m[k] || 0) + 1; });
+    var keys = TECH_ORDER.slice();
+    Object.keys(m).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    return keys.map(function (k) {
+      return { k: k, note: "", color: TECH_COLORS[k] || "#8d8272", n: m[k] || 0 };
+    });
+  }
+  function distSum(rows) { return rows.reduce(function (a, r) { return a + r.n; }, 0); }
+  function distAxisHtml(ax) {
+    var rows = ax.rows.filter(function (r) { return r.n > 0; });
+    var sum = distSum(ax.rows);
+    if (!rows.length || !sum) return "";
+    var aria = ax.name + " 분포 — " + rows.map(function (r) { return r.k + " " + r.n + "건 " + pct(r.n, sum); }).join(", ");
+    var bar = rows.map(function (r) {
+      var share = r.n / sum;
+      return '<span class="da-seg" style="flex:' + r.n + ' 1 0;background:' + r.color + '" title="' + esc(r.k + " · " + r.n + "건 · " + pct(r.n, sum)) + '">' +
+        (share >= 0.055 ? "<b>" + r.n + "</b>" : "") + "</span>";
+    }).join("");
+    var leg = rows.map(function (r) {
+      return '<li><span class="sw" style="background:' + r.color + '" aria-hidden="true"></span>' + esc(r.k) +
+        " <b>" + r.n + "</b> <span class=\"da-pct\">" + pct(r.n, sum) + "</span>" +
+        (ax.showNote && r.note ? ' <span class="da-pct">' + esc(r.note) + "</span>" : "") + "</li>";
+    }).join("");
+    return '<div class="dist-axis">' +
+      '<div class="da-head"><p class="da-name">' + esc(ax.name) + "<span>" + esc(ax.en) + "</span></p>" +
+      '<span class="da-total">' + sum + "건</span></div>" +
+      '<div class="da-bar" role="img" aria-label="' + esc(aria) + '">' + bar + "</div>" +
+      '<ul class="da-leg">' + leg + "</ul></div>";
+  }
+  function renderDist(list) {
+    var body = $("distBody"), sub = $("distSub"), sbtn = $("sumBtn"), slab = $("sumLabel");
+    if (!body) return;
+    if (!list.length) {
+      body.innerHTML = '<p class="dist-empty">조건에 맞는 사례가 없어 분포를 계산할 수 없습니다. 검색어를 줄이거나 <b>필터 초기화</b>를 눌러 보세요.</p>';
+      if (sub) sub.textContent = "조건에 맞는 사례 없음 · 전체 " + CASES.length + "건";
+      if (sbtn) { sbtn.disabled = true; sbtn.title = "조건에 맞는 사례가 없어 요약 보고서를 만들 수 없습니다"; }
+      if (slab) slab.textContent = "📖 복원 사례 요약 보고서 (.doc)";
+      return;
+    }
+    var axes = [
+      { name: "시대", en: "Period · 제작 연대 기준", rows: aggEra(list), showNote: true },
+      { name: "재질·매체", en: "Material & media", rows: aggMat(list) },
+      { name: "보존처리 기법", en: "Treatment · 지원 유형 기준", rows: aggTech(list) }
+    ];
+    body.innerHTML = axes.map(distAxisHtml).join("");
+    if (sub) {
+      var p = condChips();
+      sub.textContent = "현재 조건 " + list.length + "건 · " + (p.length ? p.join(" · ") : "연도·매체·유형 조건 없음") + " · 전체 " + CASES.length + "건 중";
+    }
+    if (sbtn) {
+      sbtn.disabled = false;
+      sbtn.title = "현재 조건 " + list.length + "건의 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다";
+    }
+    if (slab) slab.textContent = "📖 복원 사례 요약 보고서 (" + list.length + "건)";
+  }
+  function condChips() {
+    var p = [];
+    if (state.q) p.push("‘" + state.q + "’");
+    if (state.year) p.push(state.year + "년");
+    if (state.cat !== "all") p.push(state.cat);
+    if (state.type !== "all") p.push(state.type);
+    return p;
+  }
+
+  /* ---------- 복원 사례 요약 보고서(.doc) ---------- */
+  function techEvidence(list) {
+    var hits = {};
+    list.forEach(function (c) {
+      var k = techOf(c), hay = [c.t, c.d, c.q, c.o].join(" ");
+      if (!hits[k]) hits[k] = {};
+      TECH_TERMS.forEach(function (term) { if (hay.indexOf(term) > -1) hits[k][term] = 1; });
+    });
+    return hits;
+  }
+  function buildSummaryDoc(list) {
+    var t = nowParts();
+    var total = list.length;
+    var eras = aggEra(list), mats = aggMat(list), techs = aggTech(list);
+    var years = [];
+    var oldest = null, newest = null;
+    list.forEach(function (c) {
+      var y = caseYear(c);
+      if (y == null) return;
+      years.push(y);
+      if (!oldest || y < oldest.y) oldest = { y: y, c: c };
+      if (!newest || y > newest.y) newest = { y: y, c: c };
+    });
+    var yMin = years.length ? Math.min.apply(null, years) : null;
+    var yMax = years.length ? Math.max.apply(null, years) : null;
+    var supYears = list.map(function (c) { return c.y; }).filter(function (v) { return typeof v === "number"; });
+    var sMin = supYears.length ? Math.min.apply(null, supYears) : null;
+    var sMax = supYears.length ? Math.max.apply(null, supYears) : null;
+    var orgs = [];
+    list.forEach(function (c) { var v = c.o || "—"; if (orgs.indexOf(v) < 0) orgs.push(v); });
+    var techSorted = techs.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var evid = techEvidence(list);
+    var copyN = list.filter(function (c) { return String(c.s || "").indexOf("복제") > -1; }).length;
+    var digiN = list.filter(function (c) { return String(c.s || "").indexOf("디지털") > -1; }).length;
+    var eraTop = eras.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var matTop = mats.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var unk = eras.filter(function (r) { return r.k === ERA_UNK.k; }).map(function (r) { return r.n; })[0] || 0;
+
+    function distTable(rows, name, note) {
+      var sum = distSum(rows);
+      var body = rows.filter(function (r) { return r.n > 0; }).map(function (r) {
+        return "<tr><td>" + esc(r.k) + (note && r.note ? ' <span class="muted">' + esc(r.note) + "</span>" : "") +
+          '</td><td class="c">' + r.n + '</td><td class="c">' + pct(r.n, sum) + "</td></tr>";
+      }).join("");
+      return '<table class="t"><colgroup><col style="width:62%"><col style="width:16%"><col style="width:22%"></colgroup>' +
+        '<tr><th>' + esc(name) + '</th><th class="c">건수</th><th class="c">비율</th></tr>' + body + "</table>";
+    }
+
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>기록유산 복원 사례 요약 보고서 · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">기록유산 복원 사례 요약 보고서</p>');
+    g.push('<p class="doc-sub">국가기록원 복원 지원 사업 공개 자료 기준 · ' + esc(yMin || "-") + "–" + esc(yMax || "-") + " 제작 연대 · " + total + "건 요약</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>문서번호</th><td class="c">ARC-SM-' + t.stamp + "-" + (total < 10 ? "0" + total : total) + '</td><th>작성일시</th><td class="c">' + esc(t.date) + " " + esc(t.time) + " (KST)</td></tr>");
+    g.push('<tr><th>열람 조건</th><td colspan="3">' + esc(condText()) + " · 전체 " + CASES.length + "건 중 " + total + "건</td></tr>");
+    g.push('<tr><th>자료 출처</th><td colspan="3">국가기록원 공개 복원 지원 사업 정보 · https://changgi.github.io/archives-restore-kr/ · 사례 상세 https://projectrestore.vercel.app/cases/{id}</td></tr>');
+    g.push('<tr><th>작성</th><td colspan="3">기록유산 복원 아카이브 (브라우저에서 자동 생성 · 데이터 외부 전송 없음)</td></tr>');
+    g.push("</table>");
+
+    /* 1. 요약 */
+    g.push('<h2 class="sec">1. 요약</h2>');
+    g.push('<p class="body">본 보고서는 국가기록원이 공개한 복원 지원 사업 자료 가운데 열람 조건에 해당하는 ' + total +
+      '건을 대상으로, 제작 시대와 재질·매체, 보존처리 기법의 분포를 한눈에 보이도록 정리하고 각 기법의 처리 내용과 보존 의의를 덧붙인 것이다. 수치는 공개 문장에서 계산한 참고값이며, 원문과 공식 해설은 국가기록원 누리집과 각 사례 상세 페이지에서 확인한다.</p>');
+    g.push('<h3 class="sub">1.1 주요 지표</h3>');
+    g.push('<table class="t"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tr>' +
+      '<th>수록 사례</th><th>제작 연대(공개 문장 기준)</th><th>요청 기관</th><th>처리 기법</th></tr><tr>' +
+      '<td class="c"><b>' + total + "건</b><br><span class=\"muted\">지원 " + esc(sMin || "-") + "–" + esc(sMax || "-") + "</span></td>" +
+      '<td class="c">' + (yMin ? esc(yMin) + "–" + esc(yMax) + '<br><span class="muted">약 ' + (yMax - yMin) + "년</span>" : "—") + "</td>" +
+      '<td class="c">' + orgs.length + "곳</td>" +
+      '<td class="c">' + techSorted.length + "종<br><span class=\"muted\">복제 포함 " + copyN + "건 · 디지털 " + digiN + "건</span></td>" +
+      "</tr></table>");
+    g.push('<h3 class="sub">1.2 시대 분포</h3>');
+    g.push(distTable(eras, "시대(제작 연대)", true));
+    g.push('<h3 class="sub">1.3 재질·매체 분포</h3>');
+    g.push(distTable(mats, "재질·매체", false));
+    g.push('<h3 class="sub">1.4 보존처리 기법 분포</h3>');
+    g.push(distTable(techs, "보존처리 기법(지원 유형)", false));
+
+    /* 2. 사례 목록 */
+    g.push('<h2 class="sec">2. 사례 목록</h2>');
+    g.push('<p class="body">열람 조건에 해당하는 사례를 제작 연대 순으로 정리하였다. ‘제작 연대’는 제목·설명에 적힌 가장 이른 연대이고, ‘시대’는 그 연대를 기준으로 나눈 구분이다.</p>');
+    var sorted = list.slice().sort(function (a, b) {
+      var ya = caseYear(a), yb = caseYear(b);
+      if (ya == null && yb == null) return 0;
+      if (ya == null) return 1;
+      if (yb == null) return -1;
+      return ya - yb;
+    });
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:7%"><col style="width:11%"><col style="width:27%"><col style="width:16%"><col style="width:7%"><col style="width:13%"><col style="width:8%"><col style="width:7%"></colgroup>' +
+      '<tr><th class="c">연번</th><th class="c">제작</th><th>시대</th><th>기록물명 및 설명</th><th>요청 기관</th><th class="c">매체</th><th>지원 유형</th><th class="c">수량</th><th class="c">상세</th></tr>' +
+      sorted.map(function (c, i) {
+        var y = caseYear(c);
+        return "<tr><td class=\"c\">" + (i + 1) + "</td>" +
+          '<td class="c">' + esc(y == null ? "—" : y) + "</td>" +
+          "<td>" + esc(eraOf(c).k) + "</td>" +
+          "<td><b>" + esc(c.t) + '</b><br><span class="muted">' + esc(c.d || "") + "</span></td>" +
+          "<td>" + esc(c.o || "—") + "</td>" +
+          '<td class="c">' + esc(c.c || "—") + "</td>" +
+          "<td>" + esc(c.s || "—") + "</td>" +
+          '<td class="c">' + esc(c.q || "—") + "</td>" +
+          '<td class="c"><a href="' + caseUrl(c.id) + '">상세</a></td></tr>';
+      }).join("") + "</table>");
+
+    /* 3. 핵심 처리 기법 */
+    g.push('<h2 class="sec">3. 핵심 처리 기법</h2>');
+    g.push('<p class="body">기법은 국가기록원이 공개한 지원 유형을 그대로 썼다. 처리 내용은 그 유형이 뜻하는 바를 정리한 것이고, 근거 표현은 사례 설명문에 실제로 적힌 말만 옮겼다. 설명문에 공정이 드러나지 않은 사례는 근거를 비워 두고 추정해 채우지 않았다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:17%"><col style="width:8%"><col style="width:8%"><col style="width:32%"><col style="width:22%"><col style="width:13%"></colgroup>' +
+      '<tr><th>기법(지원 유형)</th><th class="c">건수</th><th class="c">비율</th><th>처리 내용</th><th>공개 문장의 근거 표현</th><th>대표 사례</th></tr>' +
+      techSorted.map(function (r) {
+        var terms = Object.keys(evid[r.k] || {});
+        var cases = list.filter(function (c) { return techOf(c) === r.k; });
+        var ex = cases.slice(0, 2).map(function (c) { return esc(c.t); }).join(" / ");
+        if (cases.length > 2) ex += " 외 " + (cases.length - 2) + "건";
+        return "<tr><td><b>" + esc(r.k) + '</b></td><td class="c">' + r.n + '</td><td class="c">' + pct(r.n, total) + "</td><td>" +
+          esc(TECH_DESC[r.k] || "국가기록원이 기록한 지원 유형이다.") + '</td><td class="muted">' +
+          esc(terms.length ? terms.join(" · ") : "—(공개 문장에 공정 미기재)") + "</td><td>" + ex + "</td></tr>";
+      }).join("") + "</table>");
+
+    /* 4. 보존 의의 */
+    g.push('<h2 class="sec">4. 보존 의의</h2>');
+    if (yMin && oldest && newest) {
+      g.push('<p class="body">이번 조건의 ' + total + '건은 ' + yMin + '년 「' + esc(oldest.c.t) + '」에서 ' + yMax + '년 「' + esc(newest.c.t) + '」까지 약 ' + (yMax - yMin) + '년의 제작 연대를 아우른다. ' +
+        (eraTop.length ? '시대별로는 ' + eraTop.slice(0, 2).map(function (r) { return r.k + ' ' + r.n + '건(' + pct(r.n, total) + ')'; }).join(", ") + '이 중심을 이룬다.' : '') +
+        (unk ? ' 연대를 공개 문장에서 확인할 수 없는 ' + unk + '건은 ‘연대 미상’으로 두었다.' : '') + '</p>');
+    } else {
+      g.push('<p class="body">이번 조건의 ' + total + '건 가운데 제작 연대를 공개 문장에서 확인할 수 있는 사례는 없다. 연대는 각 사례의 상세 페이지에서 확인한다.</p>');
+    }
+    g.push('<p class="body">재질·매체는 ' + matTop.map(function (r) { return r.k + ' ' + r.n + '건(' + pct(r.n, total) + ')'; }).join(", ") +
+      '의 순으로 나타난다. 종이 기록물이 대부분이지만 사진·필름·음반·미디어아트처럼 재생 장비와 포맷에 의존하는 매체도 포함되어 있어, 복원과 디지털 전환이 함께 필요한 영역이 남아 있음을 보여 준다.</p>');
+    g.push('<p class="body">처리 방식은 ' + (techSorted[0] ? '‘' + techSorted[0].k + '’ ' + techSorted[0].n + '건(' + pct(techSorted[0].n, total) + ')' : '—') + '이 가장 많고, 복제가 포함된 사례는 ' + copyN + '건(' + pct(copyN, total) + '), 디지털화·디지털복원이 포함된 사례는 ' + digiN + '건(' + pct(digiN, total) + ')이다. 복원이 원본의 물리적 안정화라면, 복제와 디지털화는 원본을 더 이상 쓰지 않고도 열람·전시·연구를 이어 가게 하는 조치다. 이 사업이 두 축을 함께 지원한다는 점이 이번 분포에서 확인된다.</p>');
+    g.push('<p class="body">기록유산은 한 번 훼손되면 되돌릴 수 없는 경우가 많다. 어떤 기록물이 어떤 상태에서 어떤 방식으로 되살아났는지가 남아야 다음 처리의 기준이 되고, 같은 문제를 다시 풀 수 있다. 이번 조건의 ' + total +
+      '건은 그 기록의 일부이며, 각 사례의 원문과 공식 해설은 국가기록원 누리집에서 확인할 수 있다.</p>');
+
+    /* 5. 작성 기준과 한계 */
+    g.push('<h2 class="sec">5. 작성 기준과 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>수록 대상은 상세 페이지가 공개된 44건 가운데 열람 조건에 해당하는 " + total + "건이다. 전체 사업 45건 중 1건은 상세 페이지가 공개되지 않아 제외했다.</li>");
+    g.push("<li>시대는 제목·설명에 적힌 가장 이른 제작 연대로 나눈 참고값이다. 연대 표기가 없는 사례는 ‘연대 미상’으로 두었고, 주변 사례로 추정해 채우지 않았다.</li>");
+    g.push("<li>재질·매체는 공개 매체 구분(종이류·시청각)을 기준으로 하고, 시청각은 공개 설명의 재질 표현으로만 세분했다. 종이류 안의 세부 형태(지도·사진첩·신문 등)는 나누지 않았다.</li>");
+    g.push("<li>보존처리 기법은 공개된 지원 유형을 그대로 쓴 값이며, 실제 처리 공정의 세부 순서와 범위는 유물 상태에 따라 달라진다.</li>");
+    g.push("<li>근거 표현은 사례 설명문에 실제로 적힌 말만 옮겼다. 공정이 적히지 않은 사례는 빈칸으로 두었다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다.</li>");
+    g.push("</ul>");
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + total + "건 기준</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadSummary() {
+    var list = currentList();
+    if (!list.length) return;
+    var t = nowParts();
+    var tag = [];
+    if (state.year) tag.push(String(state.year));
+    if (state.cat !== "all") tag.push(state.cat);
+    if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
+    var name = "기록유산-복원-사례-요약보고서" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + buildSummaryDoc(list)], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    var lab = $("sumLabel");
+    if (lab) {
+      lab.textContent = "📖 내려받음 " + list.length + "건 ✓";
+      window.setTimeout(function () { lab.textContent = "📖 복원 사례 요약 보고서 (" + currentList().length + "건)"; }, 1800);
+    }
+  }
+  var sumBtn = $("sumBtn");
+  if (sumBtn) sumBtn.addEventListener("click", downloadSummary);
+
   /* ---------- 훼손 사전 진단 · 복원 처리 시방서 ---------- */
   var DX_FORMATS = [
     {
@@ -2603,6 +3000,8 @@
       docBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 개요·훼손 유형별 통계·사례별 상세표를 갖춘 워드(.doc) 보고서로 내려받습니다" : "조건에 맞는 사례가 없어 보고서를 만들 수 없습니다";
     }
     if (docLabel) docLabel.textContent = "📄 공문서 보고서 (" + list.length + "건)";
+
+    renderDist(list);
 
     if (!list.length) {
       var msg = state.q
