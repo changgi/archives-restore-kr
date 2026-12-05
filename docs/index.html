@@ -521,6 +521,7 @@
   }
   @media (max-width:1020px){
     .nav{display:none}
+    .top-in{justify-content:space-between}
     .nav.open{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--hair);padding:10px 12px}
     .menu{display:inline-flex}
   }
@@ -593,6 +594,11 @@
     .tf-search input,.tf-field select,.dx-input{min-height:44px}
     #dxUrg button{min-height:44px}
     .foot a{min-height:44px}
+  }
+  @media (max-width:430px){
+    .top-in{gap:10px}
+    .top-act{gap:6px}
+    .top-act .btn-solid{display:none}
   }
   @media (max-width:420px){
     .bd-rate .bd-input{width:96px}
