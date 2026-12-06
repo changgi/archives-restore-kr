@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 공법 비교·발주 Q&amp;A · 착수·검수 · 사후 보존관리</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 6개 재질×6개 훼손 유형의 공법·점당 단가·소요 기간 비교표와 복원 공법 비교 및 발주 실무 Q&amp;A(.doc), 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc), 재질별 온·습도·조도·보관용기·점검주기 기준표와 복원 후 사후 보존관리 매뉴얼(.doc) 생성.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 사전 진단 · 공법 비교·발주 Q&amp;A · 발주 준비 패키지 (KO/EN)</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 KO/EN 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc), 훼손 유형별 복원 공정 비교, 6개 재질×6개 훼손 유형 36공법·점당 단가·소요 기간 비교표와 발주 Q&amp;A(.doc), 훼손 사전 진단·복원 처리 시방서(.doc), 공정별 인일·물량·참고 단가 기반 예산 내역서(.doc), 보존과학 10항목 착수·준공 검수 체크리스트(.doc), 재질별 보존환경 기준표와 사후 보존관리 매뉴얼(.doc), 다섯 문서를 한눈에 잇는 발주 준비 대시보드·통합 패키지 요약서(.doc)·A4 인쇄 미리보기.">
 <meta name="theme-color" content="#14110d">
-<meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 재질별 공법·단가·기간 비교표 · 발주 실무 Q&amp;A(.doc) · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트 · 재질별 보존환경 기준표 · 사후 보존관리 매뉴얼">
+<meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 사전 진단 · 발주 준비 (KO/EN)">
+<meta property="og:description" content="KO/EN 전환 · 복원 전후 슬라이더 · 2.6배 돋보기 · 2009–2025 타임라인 · 44건 사례 · 36공법 비교 · 훼손 사전 진단·시방서 · 예산 내역서 · 착수·준공 체크리스트 · 보존환경 기준표 · 사후관리 매뉴얼 · 발주 준비 대시보드·통합 패키지 요약서(.doc)·A4 인쇄 미리보기">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@
     position:sticky;top:0;z-index:60;background:rgba(247,243,234,.9);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--hair);
   }
-  .top-in{display:flex;align-items:center;gap:26px;height:68px}
+  .top-in{display:flex;align-items:center;gap:clamp(12px,1.7vw,24px);height:68px}
   .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.01em}
   .brand .seal{
     width:34px;height:34px;border-radius:8px;border:1.5px solid var(--red);color:var(--red);
@@ -76,7 +76,16 @@
   }
   .brand small{display:block;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
   .nav{display:flex;gap:2px;flex:1;min-width:0}
-  .nav a{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:6px;white-space:nowrap;transition:.18s}
+  .nav a{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 11px;border-radius:6px;white-space:nowrap;transition:.18s}
+  html[lang="en"] .nav a{font-size:13px;padding:8px 9px}
+  html[lang="en"] .brand{font-size:15px}
+  html[lang="en"] .cmpt thead th,html[lang="en"] .cmpm thead th,html[lang="en"] .pc thead th{white-space:normal}
+  html[lang="en"] .envp-steps li{grid-template-columns:58px minmax(0,1fr)}
+  html[lang="en"] .dx-proc{grid-template-columns:23px minmax(0,1fr) max-content}
+  html[lang="en"] .dx-proc .lv{font-size:8.5px;letter-spacing:0;padding:3px 5px}
+  html[lang="en"] .dx-period{grid-template-columns:minmax(0,1fr) minmax(0,46%)}
+  html[lang="en"] .dx-period b{font-size:clamp(19px,2vw,24px)}
+  html[lang="en"] .dx-period .urg{max-width:100%;white-space:normal}
   .nav a:hover{color:var(--ink);background:rgba(21,18,14,.05)}
   .top-act{display:flex;align-items:center;gap:8px;flex-shrink:0}
   .btn{
@@ -93,6 +102,92 @@
   .btn-line:hover{background:rgba(21,18,14,.05)}
   .btn-sm{padding:8px 13px;font-size:12.5px}
   .menu{display:none;background:none;border:1px solid var(--hair-2);border-radius:7px;padding:8px 10px;font-size:12px;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+
+
+  /* language switch (KO/EN) */
+  .lang-sw{display:inline-flex;border:1px solid var(--hair-2);border-radius:8px;overflow:hidden;flex-shrink:0;background:#fffdf8}
+  .lang-sw button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:0;border-right:1px solid var(--hair);background:none;font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--muted);cursor:pointer;transition:background .18s,color .18s}
+  .lang-sw button:last-child{border-right:0}
+  .lang-sw button[aria-pressed="true"]{background:var(--ink);color:#f6f0e4}
+  .lang-sw button:hover{color:var(--ink)}
+  .lang-sw button[aria-pressed="true"]:hover{color:#fff}
+
+  /* procurement package dashboard */
+  .pkg-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+  .pkg-basis{background:var(--ink);color:#ded5c6;border-radius:12px;padding:clamp(18px,2.4vw,26px);position:relative;overflow:hidden}
+  .pkg-basis::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 260px at 100% 0%,rgba(168,134,60,.18),transparent 70%)}
+  .pkg-basis h3{color:#f6f0e4;font-size:19px;display:flex;align-items:center;gap:9px}
+  .pkg-basis .pk-cap{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#c9a55f;font-weight:700}
+  .pkg-basis dl{margin:16px 0 0;display:grid;gap:0}
+  .pkg-basis dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid rgba(247,243,234,.12);font-size:12.5px;line-height:1.55}
+  .pkg-basis dt{color:#93876f}
+  .pkg-basis dd{margin:0;color:#eee6d6;min-width:0;overflow-wrap:anywhere}
+  .pkg-basis dd b{color:#f6f0e4}
+  .pkg-basis .pk-empty{margin-top:14px;font-size:12.5px;line-height:1.75;color:#b7ab96}
+  .pkg-basis .pk-empty .btn,.pkg-basis > .btn-line{margin-top:12px;border-color:rgba(247,243,234,.3);color:#eee6d6}
+  .pkg-basis > .btn-line:hover{background:rgba(247,243,234,.1);color:#fff}
+  .pkg-basis .pk-tot{margin-top:14px;padding:12px 14px;border:1px solid rgba(217,176,97,.32);border-radius:9px;background:rgba(217,176,97,.08)}
+  .pkg-basis .pk-tot span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9a55f}
+  .pkg-basis .pk-tot b{display:block;font-family:var(--serif);font-size:17px;color:#f6f0e4;margin-top:3px;line-height:1.35}
+  .pkg-docs{background:#fffdf8;border:1px solid var(--hair);border-radius:12px;padding:6px clamp(14px,2vw,20px)}
+  .pkg-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px 13px;align-items:start;padding:14px 0;border-bottom:1px solid var(--hair)}
+  .pkg-row:last-child{border-bottom:0}
+  .pkg-row .no{font-family:var(--mono);font-size:11px;color:var(--dim);padding-top:3px}
+  .pkg-row .pd{min-width:0}
+  .pkg-row .pd b{display:block;font-family:var(--serif);font-size:15.5px;color:var(--ink);line-height:1.4}
+  .pkg-row .pd p{margin:3px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+  .pkg-row .pd small{display:block;margin-top:5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim)}
+  .pkg-act{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .pkg-st{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:999px;border:1px solid var(--hair-2);color:var(--muted);white-space:nowrap}
+  .pkg-st.ok{background:rgba(63,101,85,.1);border-color:rgba(63,101,85,.3);color:#31564a}
+  .pkg-st.need{background:rgba(168,55,42,.08);border-color:rgba(168,55,42,.28);color:#8f2c22}
+  .pkg-st.always{background:rgba(168,134,60,.12);border-color:rgba(168,134,60,.32);color:#6d5117}
+  .pkg-row .pkg-go{min-height:44px;min-width:44px;padding:8px 12px;font-size:11.5px}
+  .pkg-row .link-sm{font-size:11.5px;color:var(--red);border-bottom:1px solid rgba(168,55,42,.35);padding-bottom:1px}
+  .pkg-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+  .pkg-foot p{font-size:12px;line-height:1.7;color:var(--muted);max-width:62ch}
+  .pkg-acts{display:flex;gap:8px;flex-wrap:wrap}
+  @media (max-width:1080px){.pkg-grid{grid-template-columns:minmax(0,1fr)}}
+
+  /* print preview overlay */
+  .pkg-overlay{position:fixed;inset:0;z-index:120;display:none;background:rgba(15,13,10,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0;overflow:auto}
+  .pkg-overlay.open{display:block}
+  body.pkg-lock{overflow:hidden}
+  .pkg-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(12px,3vw,26px);background:rgba(20,17,13,.94);color:#eee6d6;border-bottom:1px solid rgba(247,243,234,.14)}
+  .pkg-bar .pb-t{font-size:12px;letter-spacing:.08em;color:#c9bfad;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pkg-bar .pb-t b{color:#f6f0e4;font-family:var(--serif);font-size:14px}
+  .pkg-bar .pb-a{display:flex;gap:8px;flex-shrink:0}
+  .pkg-bar .btn{min-height:44px}
+  .pkg-sheet{width:min(794px,calc(100% - 24px));margin:clamp(14px,3vw,30px) auto 40px;display:grid;gap:18px}
+  .pkg-page{background:#fffdf8;color:#241f18;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.35);padding:clamp(20px,4.6vw,46px);font-size:12px;line-height:1.65}
+  .pkg-page h4{font-family:var(--serif);font-size:17px;margin:0 0 4px}
+  .pkg-page .pp-agency{font-size:9px;letter-spacing:.22em;color:#6f6555;text-transform:uppercase}
+  .pkg-page .pp-sub{font-size:11px;color:#5b5245;margin:2px 0 14px}
+  .pkg-page h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7a5c20;margin:16px 0 6px;font-family:var(--sans)}
+  .pkg-page table{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.5}
+  .pkg-page th,.pkg-page td{border:.5px solid #b9b0a0;padding:5px 6px;text-align:left;vertical-align:top}
+  .pkg-page th{background:#f2ece0;font-weight:700;font-size:10px}
+  .pkg-page td.c,.pkg-page th.c{text-align:center}
+  .pkg-page ol,.pkg-page ul{margin:4px 0 0 16px;padding:0}
+  .pkg-page li{margin:0 0 3px}
+  .pkg-page .pp-meta{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #cfc6b5}
+  .pkg-page .pp-meta div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid #e3dbcb;font-size:10.5px}
+  .pkg-page .pp-meta span{color:#6f6555}
+  .pkg-page .pp-sign{margin-top:18px;border:1px solid #999;min-height:64px;padding:8px;font-size:10px;color:#6f6555}
+  .pkg-page .pp-note{font-size:9px;line-height:1.6;color:#6f6555;margin-top:10px}
+  @media (max-width:760px){
+    .pkg-page{padding:18px 14px;font-size:11px}
+    .pkg-page .pp-meta{grid-template-columns:minmax(0,1fr)}
+    .pkg-bar{justify-content:flex-end}
+    .pkg-page table{font-size:9.6px}
+    .pkg-page th,.pkg-page td{padding:4px}
+    .pkg-bar .pb-t{display:none}
+    .pkg-row{grid-template-columns:26px minmax(0,1fr)}
+    .pkg-act{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap}
+  }
+  @media (max-width:430px){
+    .brand-tx{display:none}
+  }
 
   /* hero */
   .hero{background:var(--ink);color:#ded5c6;position:relative;overflow:hidden;padding:clamp(44px,5.5vw,76px) 0 clamp(40px,5vw,64px)}
@@ -612,7 +707,7 @@
     .source .grid{grid-template-columns:minmax(0,1fr)}
     .rows{grid-template-columns:minmax(0,1fr)}
   }
-  @media (max-width:1020px){
+  @media (max-width:1320px){
     .nav{display:none}
     .top-in{justify-content:space-between}
     .nav.open{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--hair);padding:10px 12px}
@@ -715,31 +810,48 @@
     .reveal{opacity:1 !important;transform:none !important}
     *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   }
-  @media print{.reveal{opacity:1 !important;transform:none !important}.top{position:static}}
+  @media print{
+    .reveal{opacity:1 !important;transform:none !important}
+    .top{position:static}
+    body.pkg-lock{overflow:visible}
+    body.pkg-lock > .skip,body.pkg-lock > header,body.pkg-lock > main,body.pkg-lock > footer{display:none !important}
+    body.pkg-lock .pkg-overlay{position:static;inset:auto;background:#fff;padding:0;overflow:visible;display:block}
+    body.pkg-lock .pkg-bar{display:none}
+    body.pkg-lock .pkg-sheet{width:100%;max-width:none;margin:0;gap:0}
+    body.pkg-lock .pkg-page{box-shadow:none;border-radius:0;padding:0 0 8mm;break-after:page;font-size:10.5pt;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body.pkg-lock .pkg-page th{background:#f2ece0 !important}
+    body.pkg-lock .pkg-page:last-child{break-after:auto}
+    @page{size:A4;margin:14mm}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="기록유산 복원 아카이브 홈">
+    <a class="brand" href="#top" aria-label="기록유산 복원 아카이브 홈" data-en-aria="Archives Restoration Korea — home">
       <span class="seal" aria-hidden="true">復</span>
-      <span>기록유산 복원 아카이브<small>Archives Restoration Korea</small></span>
+      <span class="brand-tx" data-en="Archives Restoration Korea<small>National Archives · 2009–2025</small>">기록유산 복원 아카이브<small>Archives Restoration Korea</small></span>
     </a>
-    <nav class="nav" id="nav" aria-label="주요 섹션">
-      <a href="#compare">복원 전후</a>
-      <a href="#timeline">타임라인</a>
-      <a href="#types">복원 유형</a>
-      <a href="#process">복원 공정</a>
-      <a href="#cmpPanel">공법 비교</a>
-      <a href="#diagnose">사전 진단</a>
-      <a href="#method">소개</a>
+    <nav class="nav" id="nav" aria-label="주요 섹션" data-en-aria="Main sections">
+      <a href="#compare" data-en="Before/after">복원 전후</a>
+      <a href="#timeline" data-en="Timeline">타임라인</a>
+      <a href="#types" data-en="Treatment">복원 유형</a>
+      <a href="#process" data-en="Process">복원 공정</a>
+      <a href="#cmpPanel" data-en="Methods">공법 비교</a>
+      <a href="#diagnose" data-en="Diagnosis">사전 진단</a>
+      <a href="#package" data-en="Package">발주 준비</a>
+      <a href="#method" data-en="About">소개</a>
     </nav>
     <div class="top-act">
-      <a class="btn btn-line btn-sm" href="https://github.com/changgi/archives-restore-kr">GitHub</a>
-      <a class="btn btn-solid btn-sm" href="https://projectrestore.vercel.app" target="_blank" rel="noopener">사례 탐색 ↗</a>
-      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">메뉴</button>
+      <div class="lang-sw" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어로 보기">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" title="View in English">EN</button>
+      </div>
+      <a class="btn btn-line btn-sm gh-link" href="https://github.com/changgi/archives-restore-kr">GitHub</a>
+      <a class="btn btn-solid btn-sm" href="https://projectrestore.vercel.app" target="_blank" rel="noopener" data-en="Explore cases ↗">사례 탐색 ↗</a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" data-en="Menu">메뉴</button>
     </div>
   </div>
 </header>
@@ -750,39 +862,39 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker onDark">국가기록원 복원 사업 · 2009–2025</p>
-        <h1 style="margin-top:14px">훼손된 기록이,<br><em>다시 읽히는</em> 순간</h1>
-        <p class="lede">
+        <p class="kicker onDark" data-en="National Archives restoration projects · 2009–2025">국가기록원 복원 사업 · 2009–2025</p>
+        <h1 style="margin-top:14px" data-en="Damaged records,<br><em>readable again</em>">훼손된 기록이,<br><em>다시 읽히는</em> 순간</h1>
+        <p class="lede" data-en="Torn, stained and crumbling paper and film recover their original form. Overlay before and after in the same place, and see for yourself how a record comes back to life.">
           찢기고 얼룩지고 바스라진 종이와 필름이 원래의 모습을 되찾습니다.
           복원 전과 후를 같은 자리에서 겹쳐 보며, 기록이 살아나는 과정을 직접 확인하세요.
         </p>
         <div class="cta">
-          <a class="btn btn-red" href="#compare">복원 전후 비교하기</a>
-          <a class="btn btn-line" href="#diagnose">훼손 사전 진단</a>
-          <a class="btn btn-line" href="https://projectrestore.vercel.app" target="_blank" rel="noopener">전체 45건 탐색 ↗</a>
+          <a class="btn btn-red" href="#compare" data-en="Compare before &amp; after">복원 전후 비교하기</a>
+          <a class="btn btn-line" href="#diagnose" data-en="Pre-treatment diagnosis">훼손 사전 진단</a>
+          <a class="btn btn-line" href="https://projectrestore.vercel.app" target="_blank" rel="noopener" data-en="Explore all 45 cases ↗">전체 45건 탐색 ↗</a>
         </div>
         <div class="hstats">
-          <div class="hstat"><b>45</b><span>복원 사례</span></div>
-          <div class="hstat"><b>33</b><span>요청 기관</span></div>
-          <div class="hstat"><b>14</b><span>개 연도</span></div>
-          <div class="hstat"><b>13</b><span>개 언어</span></div>
+          <div class="hstat"><b>45</b><span data-en="Restoration cases">복원 사례</span></div>
+          <div class="hstat"><b>33</b><span data-en="Requesting institutions">요청 기관</span></div>
+          <div class="hstat"><b>14</b><span data-en="Years">개 연도</span></div>
+          <div class="hstat"><b>13</b><span data-en="Languages">개 언어</span></div>
         </div>
       </div>
 
       <figure class="hero-fig">
-        <div class="ba" id="heroBa" style="--p:50%">
-          <div class="layer-after"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-2.jpg" alt="복원 후 — 대정팔년 보안법 사건 석천 검사(1919)" fetchpriority="high"></div>
-          <div class="layer-before"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-1.jpg" alt="복원 전 — 대정팔년 보안법 사건 석천 검사(1919)"></div>
+        <div class="ba" id="heroBa" style="--p:50%" data-en-aria="Before and after comparison slider: Daejeong 8th-year Security Law case, Prosecutor Seokcheon (1919)">
+          <div class="layer-after"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-2.jpg" alt="복원 후 — 대정팔년 보안법 사건 석천 검사(1919)" fetchpriority="high" data-en-alt="After — Daejeong 8th-year Security Law case: Prosecutor Seokcheon (1919)"></div>
+          <div class="layer-before"><img src="https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-1.jpg" alt="복원 전 — 대정팔년 보안법 사건 석천 검사(1919)" data-en-alt="Before — Daejeong 8th-year Security Law case: Prosecutor Seokcheon (1919)"></div>
           <span class="divider" aria-hidden="true"></span>
           <span class="knob" aria-hidden="true"><span>◀ ▶</span></span>
-          <span class="tag tag-b">복원 전</span>
-          <span class="tag tag-a">복원 후</span>
+          <span class="tag tag-b" data-en="Before">복원 전</span>
+          <span class="tag tag-a" data-en="After">복원 후</span>
           <span class="focusring" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="대정팔년 보안법 사건 석천 검사 복원 전후 비교 슬라이더">
+          <input type="range" min="0" max="100" value="50" step="0.5" aria-label="대정팔년 보안법 사건 석천 검사 복원 전후 비교 슬라이더" data-en-aria="Before and after comparison slider: Daejeong 8th-year Security Law case, Prosecutor Seokcheon (1919)">
         </div>
         <figcaption class="fig-cap">
-          <span><strong>대정팔년 보안법 사건 석천 검사(1919)</strong>함경도 3.1운동 참여자들에 대한 일본 검사의 수사 문서</span>
-          <span class="meta">민주인권기념관<br>2025 · 복원 · 1건 234매</span>
+          <span data-en="<strong>Daejeong 8th-year Security Law case: Prosecutor Seokcheon (1919)</strong>Investigation records by a Japanese prosecutor concerning participants in the March 1st Movement in Hamgyeong Province."><strong>대정팔년 보안법 사건 석천 검사(1919)</strong>함경도 3.1운동 참여자들에 대한 일본 검사의 수사 문서</span>
+          <span class="meta" data-en="Democracy and Human Rights Memorial Hall<br>2025 · Restoration · 1 item · 234 sheets">민주인권기념관<br>2025 · 복원 · 1건 234매</span>
         </figcaption>
       </figure>
     </div>
@@ -793,13 +905,13 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Before &amp; After</p>
-          <h2 style="margin-top:10px">겹쳐 보면 보이는 것</h2>
-          <p>가운데 손잡이를 좌우로 움직이면 복원 전과 후가 같은 위치에서 겹쳐집니다. 카드 오른쪽 위의 <b>「나란히 보기」</b>로 두 장을 좌우에 놓고 보고, <b>「🔍 돋보기」</b>를 켜면 2.6배 확대경이 손끝을 따라다니며 되살아난 글자와 결을 보여 줍니다.</p>
+          <h2 style="margin-top:10px" data-en="What an overlay reveals">겹쳐 보면 보이는 것</h2>
+          <p data-en="Drag the handle left and right to overlay before and after at the same position. Use <b>Side by side</b> at the top right of a card to place both images together, or turn on <b>🔍 Loupe</b> and a 2.6× magnifier follows your fingertip to show revived letters and texture.">가운데 손잡이를 좌우로 움직이면 복원 전과 후가 같은 위치에서 겹쳐집니다. 카드 오른쪽 위의 <b>「나란히 보기」</b>로 두 장을 좌우에 놓고 보고, <b>「🔍 돋보기」</b>를 켜면 2.6배 확대경이 손끝을 따라다니며 되살아난 글자와 결을 보여 줍니다.</p>
         </div>
-        <span class="side">6건 · 돋보기 · 나란히 보기</span>
+        <span class="side" data-en="6 cases · Loupe · Side by side">6건 · 돋보기 · 나란히 보기</span>
       </div>
       <div class="gal" id="gal"></div>
-      <p class="note-strip"><b>안내</b> 이미지는 국가기록원이 공개한 복원 사업 기록물입니다. 각 카드의 ‘사례 보기’를 누르면 원문과 상세 정보를 볼 수 있습니다.</p>
+      <p class="note-strip" data-en="<b>Note</b> Images are restoration-project records published by the National Archives of Korea. Press ‘View case’ on a card for the original and full details."><b>안내</b> 이미지는 국가기록원이 공개한 복원 사업 기록물입니다. 각 카드의 ‘사례 보기’를 누르면 원문과 상세 정보를 볼 수 있습니다.</p>
     </div>
   </section>
 
@@ -808,8 +920,8 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">2009 — 2025</p>
-          <h2 style="margin-top:10px">시간의 흐름으로 보기</h2>
-          <p>막대 높이는 지금 고른 조건에 해당하는 그해 사례 수입니다. 연도를 누르면 해당 연도의 사례가 아래에 펼쳐지고, 검색어·매체·지원 유형을 함께 좁힐 수 있습니다.</p>
+          <h2 style="margin-top:10px" data-en="See it as a flow of time">시간의 흐름으로 보기</h2>
+          <p data-en="Bar height is the number of cases in the selected condition for that year. Click a year to unfold its cases below, and narrow by search term, medium and support type.">막대 높이는 지금 고른 조건에 해당하는 그해 사례 수입니다. 연도를 누르면 해당 연도의 사례가 아래에 펼쳐지고, 검색어·매체·지원 유형을 함께 좁힐 수 있습니다.</p>
         </div>
         <span class="side" id="tlSide">상세 44건 · 연도별</span>
       </div>
@@ -817,7 +929,7 @@
         <div class="dist-head">
           <div>
             <p class="dist-kicker">Distribution Summary</p>
-            <h3 id="distTitle">📊 44건 복원 사례 시대·재질·기법 분포 요약</h3>
+            <h3 id="distTitle" data-en="📊 44 restoration cases by period, material and treatment">📊 44건 복원 사례 시대·재질·기법 분포 요약</h3>
             <p class="dist-sub" id="distSub">전체 44건 · 필터·검색 조건 없음</p>
           </div>
           <div class="dist-act">
@@ -825,7 +937,7 @@
           </div>
         </div>
         <div id="distBody"></div>
-        <p class="dist-note"><b>계산 기준</b> 시대는 제목·설명에 적힌 가장 이른 제작 연대(4자리 연도, 없으면 ‘15C’ 같은 세기 표기)로 나누고, 재질·매체는 국가기록원 공개 매체 구분(종이류·시청각)을 기준으로 하되 시청각은 공개 설명의 재질 표현(사진·필름·음반·미디어아트)으로 세분했습니다. 보존처리 기법은 공개된 지원 유형을 그대로 쓴 값입니다. 필터·검색을 바꾸면 분포와 요약 보고서가 즉시 다시 계산됩니다.</p>
+        <p class="dist-note" data-en="<b>How it is counted</b> Period uses the earliest production date in the title or description (a four-digit year, or a century such as ‘15C’ where no year is given). Material follows the National Archives' published medium (paper, audiovisual), with audiovisual items subdivided by the material named in the public description (photographs, film, recordings, media art). Treatment uses the published support type unchanged. Changing filters or search recalculates the distribution and summary report immediately."><b>계산 기준</b> 시대는 제목·설명에 적힌 가장 이른 제작 연대(4자리 연도, 없으면 ‘15C’ 같은 세기 표기)로 나누고, 재질·매체는 국가기록원 공개 매체 구분(종이류·시청각)을 기준으로 하되 시청각은 공개 설명의 재질 표현(사진·필름·음반·미디어아트)으로 세분했습니다. 보존처리 기법은 공개된 지원 유형을 그대로 쓴 값입니다. 필터·검색을 바꾸면 분포와 요약 보고서가 즉시 다시 계산됩니다.</p>
       </div>
 
       <div class="rail-scroll reveal">
@@ -836,16 +948,16 @@
         <div class="tf-row">
           <div class="tf-search">
             <span class="tf-ico" aria-hidden="true"></span>
-            <input type="search" id="q" placeholder="제목·기관 검색 — 예: 독립, 지도" aria-label="제목과 기관으로 검색" autocomplete="off" spellcheck="false">
-            <button type="button" class="tf-clear" id="qClear" aria-label="검색어 지우기" hidden>✕</button>
+            <input type="search" id="q" placeholder="제목·기관 검색 — 예: 독립, 지도" data-en-ph="Search title or institution — e.g. independence, map" aria-label="제목과 기관으로 검색" data-en-aria="Search by title and institution" autocomplete="off" spellcheck="false">
+            <button type="button" class="tf-clear" id="qClear" aria-label="검색어 지우기" data-en-aria="Clear search" hidden>✕</button>
           </div>
-          <label class="tf-field"><span>연도</span><select id="yearSel" aria-label="연도 필터"></select></label>
-          <label class="tf-field"><span>지원 유형</span><select id="typeSel" aria-label="지원 유형 필터"></select></label>
+          <label class="tf-field"><span data-en="Year">연도</span><select id="yearSel" aria-label="연도 필터" data-en-aria="Filter by year"></select></label>
+          <label class="tf-field"><span data-en="Support type">지원 유형</span><select id="typeSel" aria-label="지원 유형 필터" data-en-aria="Filter by support type"></select></label>
         </div>
         <div class="tf-row">
-          <div class="filters" id="mediaChips" role="group" aria-label="매체 필터"></div>
+          <div class="filters" id="mediaChips" role="group" aria-label="매체 필터" data-en-aria="Filter by medium"></div>
           <div class="tf-act">
-            <button class="btn btn-line btn-sm" id="resetBtn" type="button">필터 초기화</button>
+            <button class="btn btn-line btn-sm" id="resetBtn" type="button" data-en="Reset filters">필터 초기화</button>
             <button class="btn btn-line btn-sm" id="docBtn" type="button" title="현재 조건에 맞는 사례를 개요·훼손 유형별 통계·사례별 상세표로 묶은 워드(.doc) 보고서로 내려받습니다"><span id="docLabel">📄 공문서 보고서 (.doc)</span> <span aria-hidden="true">↓</span></button>
             <button class="btn btn-solid btn-sm" id="csvBtn" type="button" title="현재 필터·검색에 맞는 사례 목록을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다"><span id="csvLabel">CSV 내려받기</span> <span aria-hidden="true">↓</span></button>
           </div>
@@ -860,7 +972,7 @@
         <span id="listCount" aria-live="polite">44건</span>
       </div>
       <div class="rows reveal" id="rows"></div>
-      <p class="note-strip" style="margin-top:20px"><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다. CSV와 보고서(.doc)는 한글이 깨지지 않도록 UTF-8(BOM)으로 저장되며, 모든 변환은 브라우저 안에서 이루어져 데이터가 외부로 전송되지 않습니다. 워드에서 형식 확인 창이 뜨면 ‘예’를 누르면 열립니다.</p>
+      <p class="note-strip" style="margin-top:20px" data-en="<b>Note</b> The timeline lists the 44 cases whose detail pages are public; all 45 can be seen in the live archive. CSV and .doc reports are saved as UTF-8 (BOM) so Korean text is not corrupted, and all conversion happens in your browser — no data leaves it. If Word shows a format confirmation, choose ‘Yes’."><b>안내</b> 타임라인 목록은 상세 페이지가 공개된 44건을 기준으로 합니다. 전체 사례 45건은 라이브 아카이브에서 볼 수 있습니다. CSV와 보고서(.doc)는 한글이 깨지지 않도록 UTF-8(BOM)으로 저장되며, 모든 변환은 브라우저 안에서 이루어져 데이터가 외부로 전송되지 않습니다. 워드에서 형식 확인 창이 뜨면 ‘예’를 누르면 열립니다.</p>
     </div>
   </section>
 
@@ -869,10 +981,10 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Treatment Types</p>
-          <h2 style="margin-top:10px">어떤 방식으로 되살렸나</h2>
-          <p>같은 ‘복원’이라도 원본의 상태와 활용 목적에 따라 방식이 다릅니다. 국가기록원이 기록한 지원 유형별 분포입니다.</p>
+          <h2 style="margin-top:10px" data-en="How were they brought back?">어떤 방식으로 되살렸나</h2>
+          <p data-en="Even within ‘restoration’, the method depends on the condition of the original and its intended use. This is the distribution of support types recorded by the National Archives.">같은 ‘복원’이라도 원본의 상태와 활용 목적에 따라 방식이 다릅니다. 국가기록원이 기록한 지원 유형별 분포입니다.</p>
         </div>
-        <span class="side">7개 유형</span>
+        <span class="side" data-en="7 types">7개 유형</span>
       </div>
       <div class="types" id="typeGrid"></div>
     </div>
@@ -883,24 +995,24 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Damage × Treatment</p>
-          <h2 style="margin-top:10px">🔬 훼손 유형별 복원 공정 비교</h2>
-          <p>같은 종이라도 손상의 원인이 다르면 첫 조치와 공정 순서가 달라집니다. 유형을 고르면 전통 수복 공정과 AI 판독·디지털 복원의 접점이 여섯 단계로 이어지고, 아래 표에서 네 유형을 같은 기준으로 나란히 비교할 수 있습니다.</p>
+          <h2 style="margin-top:10px" data-en="🔬 Treatment steps by damage type">🔬 훼손 유형별 복원 공정 비교</h2>
+          <p data-en="Even for paper, a different cause of damage means a different first response and order of steps. Choose a type to follow six stages linking traditional conservation with AI reading and digital restoration, and compare four types side by side below.">같은 종이라도 손상의 원인이 다르면 첫 조치와 공정 순서가 달라집니다. 유형을 고르면 전통 수복 공정과 AI 판독·디지털 복원의 접점이 여섯 단계로 이어지고, 아래 표에서 네 유형을 같은 기준으로 나란히 비교할 수 있습니다.</p>
         </div>
-        <span class="side">4개 유형 · 6단계</span>
+        <span class="side" data-en="4 types · 6 stages">4개 유형 · 6단계</span>
       </div>
       <div class="proc-tabs reveal" id="procTabs" role="tablist" aria-label="훼손 유형 선택"></div>
       <div id="procPanels"></div>
       <div class="pc-wrap reveal">
         <div class="pc-head">
-          <h3>네 유형 한눈에 비교</h3>
-          <p>선택한 유형의 열이 강조됩니다</p>
+          <h3 data-en="Four types at a glance">네 유형 한눈에 비교</h3>
+          <p data-en="The selected type's column is highlighted">선택한 유형의 열이 강조됩니다</p>
         </div>
         <div class="pc-scroll">
           <table class="pc" id="pcTable"></table>
         </div>
-        <p class="pc-hint">표를 좌우로 밀면 네 유형을 모두 볼 수 있습니다.</p>
+        <p class="pc-hint" data-en="Swipe the table sideways to see all four types.">표를 좌우로 밀면 네 유형을 모두 볼 수 있습니다.</p>
       </div>
-      <p class="note-strip"><b>근거</b> 공정 서술은 국내 종이 기록물 보존처리의 일반 절차를 정리한 것이고, AI 연계는 적용할 수 있는 접점을 정리한 것으로 실제 적용 여부는 기관이 판단할 몫입니다. 유형별 ‘원문 근거 사례’ 수는 국가기록원이 공개한 사례 설명문에 해당 손상이 명시된 건수이며, 설명문에 없는 유형을 추정해 채우지 않았습니다.</p>
+      <p class="note-strip" data-en="<b>Basis</b> The process descriptions summarise general conservation practice for paper records in Korea, and the AI links are possible points of application that each institution must judge. The number of ‘source cases’ is the number of published case descriptions that explicitly mention that damage; types not stated were not inferred."><b>근거</b> 공정 서술은 국내 종이 기록물 보존처리의 일반 절차를 정리한 것이고, AI 연계는 적용할 수 있는 접점을 정리한 것으로 실제 적용 여부는 기관이 판단할 몫입니다. 유형별 ‘원문 근거 사례’ 수는 국가기록원이 공개한 사례 설명문에 해당 손상이 명시된 건수이며, 설명문에 없는 유형을 추정해 채우지 않았습니다.</p>
     </div>
   </section>
 
@@ -909,49 +1021,49 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Pre-Treatment Diagnosis</p>
-          <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
-          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 재질과 훼손 유형에 따른 공법·단가·기간을 한눈에 비교하려면 아래 「훼손 유형별 복원 공법 비교표」에서 재질을 고르고, 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」로 재질별 비교표·수량 환산·견적 비교표·결재란을 한 부에 받습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다. 복원 후에는 재질별 보존환경 기준표에서 온도·상대습도·조도·보관용기·점검주기를 확인하고, 「복원 기록물 사후 보존관리 매뉴얼(.doc)」로 환경 기준표·복원 직후 30일 안정화·분기별 점검표·결재란을 내려받습니다.</p>
+          <h2 style="margin-top:10px" data-en="🩺 Pre-treatment diagnosis · specification · budget">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
+          <p data-en="A records manager chooses the format, damage types, urgency and quantity, and the recommended treatment combination, estimated duration and cautions are calculated immediately. A budget is then estimated from per-process man-days, material quantities and reference unit-price ranges, ready to download as a 「Pre-treatment diagnosis &amp; treatment specification (.doc)」 and a 「Procurement budget breakdown (.doc)」.<br><br>To compare methods, unit costs and lead times across materials and damage types, choose a material in the treatment-method comparison below and download the 「Method comparison &amp; procurement Q&amp;A (.doc)」 — the selected material's table, a summary of all six materials, 14 procurement questions, a quotation comparison table and an approval block on one A4 set.<br><br>Start and completion then follow with the 「Start &amp; completion inspection checklist (.doc)」: ten conservation checks, per-process start and finish confirmation, materials, environment and photography, completion judgement and an approval block on one A4 set.<br><br>After treatment, check temperature, humidity, light, container and inspection intervals in the preservation-environment standards by material, and download the 「Post-treatment preservation manual (.doc)」 with the standards table, 30-day stabilisation, quarterly inspection sheets and an approval block.">기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 재질과 훼손 유형에 따른 공법·단가·기간을 한눈에 비교하려면 아래 「훼손 유형별 복원 공법 비교표」에서 재질을 고르고, 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」로 재질별 비교표·수량 환산·견적 비교표·결재란을 한 부에 받습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다. 복원 후에는 재질별 보존환경 기준표에서 온도·상대습도·조도·보관용기·점검주기를 확인하고, 「복원 기록물 사후 보존관리 매뉴얼(.doc)」로 환경 기준표·복원 직후 30일 안정화·분기별 점검표·결재란을 내려받습니다.</p>
         </div>
-        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정 · 6개 재질 공법 비교 · 8개 재질 환경 기준</span>
+        <span class="side" data-en="6 damage types · 4 formats · 5 processes · 6 materials · 8 environments">6개 훼손 유형 · 4개 형태 · 5개 공정 · 6개 재질 공법 비교 · 8개 재질 환경 기준</span>
       </div>
 
       <div class="dx-grid">
         <div class="dx-form reveal">
           <div class="dx-field">
-            <div class="dx-label"><b>기록물명</b><span>선택 입력</span></div>
-            <input class="dx-input" id="dxName" type="text" maxlength="120" placeholder="예: 1919년 3.1독립선언서" autocomplete="off" aria-label="기록물명">
+            <div class="dx-label"><b data-en="Record title">기록물명</b><span data-en="Optional">선택 입력</span></div>
+            <input class="dx-input" id="dxName" type="text" maxlength="120" placeholder="예: 1919년 3.1독립선언서" data-en-ph="e.g. March 1st Declaration of Independence, 1919" autocomplete="off" aria-label="기록물명" data-en-aria="Record title">
           </div>
 
           <div class="dx-field">
-            <div class="dx-label"><b>기록물 형태</b><span>1개 선택</span></div>
+            <div class="dx-label"><b data-en="Format">기록물 형태</b><span data-en="Choose one">1개 선택</span></div>
             <div class="dx-chips" id="dxFmts" role="radiogroup" aria-label="기록물 형태"></div>
           </div>
 
           <div class="dx-field">
-            <div class="dx-label"><b>훼손 유형</b><span>복수 선택</span></div>
+            <div class="dx-label"><b data-en="Damage type">훼손 유형</b><span data-en="Multiple">복수 선택</span></div>
             <div class="dx-chips" id="dxDmgs" role="group" aria-label="훼손 유형"></div>
           </div>
 
           <div class="dx-field">
-            <div class="dx-label"><b>긴급도와 수량</b><span>처리 일정 산출</span></div>
+            <div class="dx-label"><b data-en="Urgency &amp; quantity">긴급도와 수량</b><span data-en="Sets the schedule">처리 일정 산출</span></div>
             <div class="dx-row">
               <div class="dx-mini">
-                <div class="dx-seg" id="dxUrg" role="group" aria-label="긴급도">
-                  <button type="button" data-urg="긴급" aria-pressed="false">긴급</button>
-                  <button type="button" data-urg="보통" aria-pressed="true">보통</button>
-                  <button type="button" data-urg="여유" aria-pressed="false">여유</button>
+                <div class="dx-seg" id="dxUrg" role="group" aria-label="긴급도" data-en-aria="Urgency">
+                  <button type="button" data-urg="긴급" aria-pressed="false" data-en="Urgent">긴급</button>
+                  <button type="button" data-urg="보통" aria-pressed="true" data-en="Normal">보통</button>
+                  <button type="button" data-urg="여유" aria-pressed="false" data-en="Relaxed">여유</button>
                 </div>
               </div>
               <div class="dx-mini" style="flex:0 1 170px">
                 <div class="dx-unit">
                   <input class="dx-input" id="dxQty" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" aria-label="수량">
-                  <span class="u">점 · 매</span>
+                  <span class="u" data-en="items / sheets">점 · 매</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <p class="dx-note">형태와 훼손 유형을 바꾸면 결과가 즉시 다시 계산됩니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 쓰입니다.</p>
+          <p class="dx-note" data-en="Changing the format or damage types recalculates the result immediately. What you enter is never sent to a server; it stays in this browser.">형태와 훼손 유형을 바꾸면 결과가 즉시 다시 계산됩니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 쓰입니다.</p>
         </div>
 
         <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
@@ -962,13 +1074,13 @@
         <div class="envp-head">
           <div>
             <p class="kicker">Treatment × Cost × Lead Time</p>
-            <h3 style="margin-top:8px">🏛️ 훼손 유형별 복원 공법 비교표</h3>
-            <p>재질을 고르면 충해·곰팡이·산성화·찢어짐·변색·결손 여섯 유형의 권장 공법과 점당 예상 단가, 소요 기간, 발주 때 확인할 점을 같은 기준으로 나란히 봅니다. 아래 「복원 공법 비교 및 발주 실무 Q&A(.doc)」에는 선택한 재질의 비교표, 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표와 결재란이 A4 한 부로 담깁니다.</p>
+            <h3 style="margin-top:8px" data-en="🏛️ Treatment method comparison by damage type">🏛️ 훼손 유형별 복원 공법 비교표</h3>
+            <p data-en="Choose a material to compare recommended methods, estimated unit cost, lead time and procurement checks side by side across six damage types — insects, mould, acidification, tears, discoloration and loss. The 「Method comparison &amp; procurement Q&amp;A (.doc)」 below holds the selected material's table, a summary of all six materials, 14 procurement questions, a quotation comparison table and an approval block on one A4 set.">재질을 고르면 충해·곰팡이·산성화·찢어짐·변색·결손 여섯 유형의 권장 공법과 점당 예상 단가, 소요 기간, 발주 때 확인할 점을 같은 기준으로 나란히 봅니다. 아래 「복원 공법 비교 및 발주 실무 Q&A(.doc)」에는 선택한 재질의 비교표, 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표와 결재란이 A4 한 부로 담깁니다.</p>
           </div>
-          <span class="side">6개 재질 · 6개 훼손 유형 · 36개 공법</span>
+          <span class="side" data-en="6 materials · 6 damage types · 36 methods">6개 재질 · 6개 훼손 유형 · 36개 공법</span>
         </div>
 
-        <div class="envp-chips" id="cmpChips" role="radiogroup" aria-label="공법을 비교할 재질 선택"></div>
+        <div class="envp-chips" id="cmpChips" role="radiogroup" aria-label="공법을 비교할 재질 선택" data-en-aria="Choose a material to compare methods"></div>
 
         <div class="cmp-main">
           <div class="cmp-card">
@@ -977,60 +1089,87 @@
             <div class="cmp-tw">
               <table class="cmpt" id="cmpTable"></table>
             </div>
-            <p class="cmp-hint">표를 좌우로 밀면 공정과 발주 확인 사항까지 볼 수 있습니다.</p>
+            <p class="cmp-hint" data-en="Swipe the table sideways to see the steps and procurement checks.">표를 좌우로 밀면 공정과 발주 확인 사항까지 볼 수 있습니다.</p>
           </div>
           <aside class="envp-side">
             <p class="k">Before You Order</p>
-            <h4>이 재질, 발주 전 3가지</h4>
+            <h4 data-en="Three checks before ordering">이 재질, 발주 전 3가지</h4>
             <ul class="envp-steps" id="cmpFirst"></ul>
             <p id="cmpNote"></p>
             <div class="envp-act">
-              <button class="btn btn-solid btn-sm" type="button" id="cmpDocBtn" title="선택한 재질의 공법 비교표와 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표, 결재란을 담은 A4 워드(.doc)를 이 브라우저에서 만듭니다. 외부 전송은 없습니다.">🏛️ 공법 비교·발주 Q&amp;A (.doc)</button>
+              <button class="btn btn-solid btn-sm" type="button" id="cmpDocBtn" title="선택한 재질의 공법 비교표와 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표, 결재란을 담은 A4 워드(.doc)를 이 브라우저에서 만듭니다. 외부 전송은 없습니다." data-en="🏛️ Methods &amp; procurement Q&amp;A (.doc)">🏛️ 공법 비교·발주 Q&amp;A (.doc)</button>
             </div>
           </aside>
         </div>
 
         <details class="cmp-all" id="cmpAll">
-          <summary>6개 재질 전체 공법 매트릭스 펼치기 — 같은 훼손, 재질별 공법과 단가</summary>
+          <summary data-en="Expand all six materials — same damage, method and cost by material">6개 재질 전체 공법 매트릭스 펼치기 — 같은 훼손, 재질별 공법과 단가</summary>
           <div class="cmp-tw">
             <table class="cmpm" id="cmpMatrix"></table>
           </div>
-          <p class="cmp-hint" style="display:block">표를 좌우로 밀면 6개 재질을 모두 볼 수 있습니다. 현재 선택한 재질의 열이 강조됩니다.</p>
+          <p class="cmp-hint" style="display:block" data-en="Swipe the table sideways to see all six materials. The selected material's column is highlighted.">표를 좌우로 밀면 6개 재질을 모두 볼 수 있습니다. 현재 선택한 재질의 열이 강조됩니다.</p>
         </details>
 
-        <p class="note-strip" style="margin-top:14px"><b>근거와 한계</b> 단가는 공정별 인일(1인 1일 6시간)과 재료·약품의 시장 참고 단가를 곱해 낸 점당(매·점 1개) 추정 범위로, 상태 조사·건조·최소 착수 공수와 부가세는 별도입니다. 공식 예정가격(원가계산·품셈)이 아니며, 실제 금액은 유물 상태 조사와 2곳 이상 견적으로 확정해야 합니다. 금속의 ‘충해’처럼 재질에 따라 같은 이름의 훼손도 실제 양상이 다르므로, 표의 공법은 해당 재질에서 그 손상이 나타날 때의 일반 처리를 정리한 것입니다.</p>
+        <p class="note-strip" style="margin-top:14px" data-en="<b>Basis and limits</b> Unit costs are an estimated range per item (one sheet or piece) from per-process man-days (one person, six hours a day) multiplied by market reference prices for materials and chemicals; condition survey, drying, minimum mobilisation and VAT are separate. They are not an official estimated price (cost calculation or quantity survey), and an actual amount must be fixed by examining the object and obtaining at least two quotations. Because the same damage name looks different by material — ‘insect damage’ on metal, for example — the methods in the table summarise the usual treatment when that damage occurs in that material."><b>근거와 한계</b> 단가는 공정별 인일(1인 1일 6시간)과 재료·약품의 시장 참고 단가를 곱해 낸 점당(매·점 1개) 추정 범위로, 상태 조사·건조·최소 착수 공수와 부가세는 별도입니다. 공식 예정가격(원가계산·품셈)이 아니며, 실제 금액은 유물 상태 조사와 2곳 이상 견적으로 확정해야 합니다. 금속의 ‘충해’처럼 재질에 따라 같은 이름의 훼손도 실제 양상이 다르므로, 표의 공법은 해당 재질에서 그 손상이 발생할 때의 일반 처리를 정리한 것입니다.</p>
       </div>
 
       <div class="envp reveal" id="envPanel">
         <div class="envp-head">
           <div>
             <p class="kicker">Post-Treatment Environment</p>
-            <h3 style="margin-top:8px">🌡️ 재질별 보존환경 기준표</h3>
-            <p>복원을 마친 기록물을 어디에, 몇 도에, 얼마의 빛으로 두고 얼마나 자주 볼 것인지 재질별로 바로 조회합니다. 진단 결과의 형태와 대표 사례의 재질이 이 표에 연결되며, 같은 기준이 「복원 기록물 사후 보존관리 매뉴얼(.doc)」의 환경 기준표가 됩니다.</p>
+            <h3 style="margin-top:8px" data-en="🌡️ Preservation environment standards by material">🌡️ 재질별 보존환경 기준표</h3>
+            <p data-en="Look up where a treated record should be kept, at what temperature, under how much light and how often inspected — by material. The format chosen in the diagnosis and the material of a representative case link to this table, and the same standards become the environment table in the 「Post-treatment preservation manual (.doc)」.">복원을 마친 기록물을 어디에, 몇 도에, 얼마의 빛으로 두고 얼마나 자주 볼 것인지 재질별로 바로 조회합니다. 진단 결과의 형태와 대표 사례의 재질이 이 표에 연결되며, 같은 기준이 「복원 기록물 사후 보존관리 매뉴얼(.doc)」의 환경 기준표가 됩니다.</p>
           </div>
-          <span class="side">8개 재질 · 온습도·조도·용기·점검주기</span>
+          <span class="side" data-en="8 materials · temperature, humidity, light, container, inspection">8개 재질 · 온습도·조도·용기·점검주기</span>
         </div>
-        <div class="envp-chips" id="envChips" role="radiogroup" aria-label="보존환경을 조회할 재질 선택"></div>
+        <div class="envp-chips" id="envChips" role="radiogroup" aria-label="보존환경을 조회할 재질 선택" data-en-aria="Choose a material to view its environment standards"></div>
         <div class="envp-main">
           <div class="envp-card" id="envCard" aria-live="polite"></div>
           <aside class="envp-side">
             <p class="k">First 30 Days</p>
-            <h4>복원 직후 안정화 30일</h4>
+            <h4 data-en="First 30 days after treatment">복원 직후 안정화 30일</h4>
             <ul class="envp-steps">
-              <li><b>D+1</b><span>처리 후 상태·색·치수 촬영, 새 균열·들뜸·변색 확인</span></li>
-              <li><b>D+7</b><span>보관 용기 안 온·습도 첫 기록, 곰팡이 냄새·습기 확인</span></li>
-              <li><b>D+14</b><span>전시·열람 없이 안정화 상태만 재확인, 필요 시 완충재 보완</span></li>
-              <li><b>D+30</b><span>기준값과 비교해 첫 안정화 판정, 이후 분기 점검으로 전환</span></li>
+              <li data-en="<b>D+1</b><span>Photograph condition, colour and dimensions; check for new cracks, lifting or discolouration</span>"><b>D+1</b><span>처리 후 상태·색·치수 촬영, 새 균열·들뜸·변색 확인</span></li>
+              <li data-en="<b>D+7</b><span>First temperature and humidity reading inside the container; check for mould smell and damp</span>"><b>D+7</b><span>보관 용기 안 온·습도 첫 기록, 곰팡이 냄새·습기 확인</span></li>
+              <li data-en="<b>D+14</b><span>Recheck stabilisation only, without display or access; add cushioning if needed</span>"><b>D+14</b><span>전시·열람 없이 안정화 상태만 재확인, 필요 시 완충재 보완</span></li>
+              <li data-en="<b>D+30</b><span>First stabilisation judgement against baseline, then move to quarterly inspection</span>"><b>D+30</b><span>기준값과 비교해 첫 안정화 판정, 이후 분기 점검으로 전환</span></li>
             </ul>
-            <p>분기마다 온·습도 측정값과 외관·충해·용기 상태를 적고, 권고 점검주기에 맞춰 심화 점검을 더합니다. 측정값·서명은 매뉴얼에 직접 적습니다.</p>
+            <p data-en="Each quarter, record temperature and humidity readings and appearance, insect and container condition, and add deeper checks at the recommended interval. Readings and signatures are written directly in the manual.">분기마다 온·습도 측정값과 외관·충해·용기 상태를 적고, 권고 점검주기에 맞춰 심화 점검을 더합니다. 측정값·서명은 매뉴얼에 직접 적습니다.</p>
             <div class="envp-act">
-              <button class="btn btn-solid btn-sm" type="button" id="envManualBtn">📘 사후관리 매뉴얼 (.doc)</button>
+              <button class="btn btn-solid btn-sm" type="button" id="envManualBtn" data-en="📘 Preservation manual (.doc)">📘 사후관리 매뉴얼 (.doc)</button>
             </div>
           </aside>
         </div>
       </div>
 
-      <p class="note-strip"><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다. 예산은 공정별 인일과 재료·장비의 참고 단가 구간을 곱해 낸 추정 범위로, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니며 부가세는 별도입니다. 발주 전에는 2인 이상 견적과 현장 조사로 확정해야 합니다.</p>
+      <p class="note-strip" data-en="<b>Basis and limits</b> This diagnosis is a pre-review aid based on general conservation practice for paper and photographic records in Korea. The actual scope and order must be fixed by a conservator's on-site examination and sample testing; the estimated duration on screen is a rough figure based on one person working six hours a day. The budget is an estimated range from per-process man-days and reference unit-price ranges, not an official cost calculation (estimated-price standards) or quantity survey; VAT is separate. Before ordering, confirm with at least two quotations and an on-site survey."><b>근거와 한계</b> 이 진단은 국내 종이·사진 기록물 보존처리의 일반 절차를 기준으로 만든 사전 검토 보조입니다. 실제 처리 범위와 순서는 보존처리 전문가의 현장 상태 조사와 시료 시험으로 확정해야 하며, 화면의 예상 기간은 1인 1일 6시간 기준의 개략값입니다. 예산은 공정별 인일과 재료·장비의 참고 단가 구간을 곱해 낸 추정 범위로, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니며 부가세는 별도입니다. 발주 전에는 2인 이상 견적과 현장 조사로 확정해야 합니다.</p>
+    </div>
+  </section>
+
+
+  <section class="part pkg" id="package">
+    <div class="wrap">
+      <div class="part-head reveal">
+        <div>
+          <p class="kicker">Procurement Package</p>
+          <h2 style="margin-top:10px" data-en="🧾 Procurement dashboard — five documents in one place">🧾 발주 준비 대시보드 — 다섯 문서를 한 번에</h2>
+          <p data-en="Based on the record entered in the diagnosis and the material you selected, see the readiness and order of the five procurement documents on one screen. Every document is generated in this browser, and the package summary (.doc) or the A4 print preview binds them into one set.">사전 진단에서 입력한 기록물과 선택한 재질을 기준으로, 발주에 필요한 다섯 문서의 준비 상태와 순서를 한 화면에서 확인합니다. 각 문서는 이 브라우저에서 바로 만들어지고, 통합 패키지 요약서(.doc)와 A4 인쇄 미리보기로 한 부에 묶어 볼 수 있습니다.</p>
+        </div>
+        <span class="side" data-en="5 documents + summary · print preview">5개 문서 + 통합 요약서 · 인쇄 미리보기</span>
+      </div>
+
+      <div class="pkg-grid">
+        <aside class="pkg-basis reveal" id="pkgBasis" aria-live="polite"></aside>
+        <div class="pkg-docs reveal" id="pkgDocs"></div>
+      </div>
+
+      <div class="pkg-foot reveal">
+        <p data-en="Generated .doc files are written in Korean, as they are issued for domestic procurement and approval. All five draw on the same inputs, so their figures agree.">생성되는 .doc는 국내 기관 발주·결재용이라 한국어로 작성됩니다. 다섯 문서의 수치는 같은 입력에서 나오므로 서로 어긋나지 않습니다.</p>
+        <div class="pkg-acts">
+          <button class="btn btn-line" id="pkgPreviewBtn" type="button" data-en="🖨️ Print preview">🖨️ 인쇄 미리보기</button>
+          <button class="btn btn-solid" id="pkgDocBtn" type="button" data-en="🧾 Package summary (.doc, KO) ↓">🧾 통합 패키지 요약서 (.doc) ↓</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1039,45 +1178,45 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">About the Archive</p>
-          <h2 style="margin-top:10px">공개된 표를, 탐색하는 경험으로</h2>
-          <p>국가기록원이 공개한 복원 사업 표를 사례·이미지·연도 단위로 다시 엮은 비영리 아카이브입니다. 원문은 언제나 국가기록원에 있습니다.</p>
+          <h2 style="margin-top:10px" data-en="A public table, turned into an experience">공개된 표를, 탐색하는 경험으로</h2>
+          <p data-en="A non-profit archive that reworks the restoration-project table published by the National Archives of Korea into cases, images and years. The source is, and remains, the National Archives.">국가기록원이 공개한 복원 사업 표를 사례·이미지·연도 단위로 다시 엮은 비영리 아카이브입니다. 원문은 언제나 국가기록원에 있습니다.</p>
         </div>
-        <span class="side">Next.js 16 · Supabase · Vercel</span>
+        <span class="side" data-en="Next.js 16 · Supabase · Vercel">Next.js 16 · Supabase · Vercel</span>
       </div>
       <div class="method">
         <div class="reveal">
-          <h4 class="kicker" style="margin-bottom:14px">만든 방식</h4>
+          <h4 class="kicker" style="margin-bottom:14px" data-en="How it is built">만든 방식</h4>
           <dl class="stack" style="margin:0">
             <div><dt>Framework</dt><dd>Next.js 16 App Router · React 19 · TypeScript</dd></div>
-            <div><dt>Data</dt><dd>Supabase PostgreSQL — 사례·기관·이미지·전시·영상 스키마</dd></div>
-            <div><dt>UI</dt><dd>Tailwind CSS 4 · Framer Motion · 직접 만든 비교 슬라이더</dd></div>
-            <div><dt>Media</dt><dd>next/image 최적화 · 자체 호스팅 교육 영상 8편 · 다국어 더빙</dd></div>
-            <div><dt>Delivery</dt><dd>GitHub Actions 빌드 → Vercel prebuilt 배포</dd></div>
-            <div><dt>Access</dt><dd>키보드·스크린리더 대응, 13개 언어 UI, PWA 설치</dd></div>
+            <div><dt>Data</dt><dd data-en="Supabase PostgreSQL — schema for cases, institutions, images, exhibitions and video">Supabase PostgreSQL — 사례·기관·이미지·전시·영상 스키마</dd></div>
+            <div><dt>UI</dt><dd data-en="Tailwind CSS 4 · Framer Motion · a hand-built comparison slider">Tailwind CSS 4 · Framer Motion · 직접 만든 비교 슬라이더</dd></div>
+            <div><dt>Media</dt><dd data-en="next/image optimisation · 8 self-hosted education videos · multilingual dubbing">next/image 최적화 · 자체 호스팅 교육 영상 8편 · 다국어 더빙</dd></div>
+            <div><dt>Delivery</dt><dd data-en="GitHub Actions build → Vercel prebuilt deployment">GitHub Actions 빌드 → Vercel prebuilt 배포</dd></div>
+            <div><dt>Access</dt><dd data-en="Keyboard and screen-reader support, 13-language UI, PWA install">키보드·스크린리더 대응, 13개 언어 UI, PWA 설치</dd></div>
           </dl>
         </div>
         <div class="reveal">
-          <h4 class="kicker" style="margin-bottom:14px">아카이브가 하는 일</h4>
+          <h4 class="kicker" style="margin-bottom:14px" data-en="What the archive does">아카이브가 하는 일</h4>
           <ul class="feat">
-            <li>복원 전후를 겹쳐 보는 드래그 비교 슬라이더와 2.6배 돋보기</li>
-            <li>45건 사례의 검색·연도·기관·유형 필터</li>
-            <li>필터 결과를 엑셀용 CSV로 내려받기</li>
-            <li>필터 결과를 개요·통계·상세표를 갖춘 공문서 보고서(.doc)로 내려받기</li>
-            <li>충해·수해·산화·배접 탈락의 복원 공정과 AI 판독 연계 비교</li>
-            <li>형태·훼손·긴급도·수량 기반 권장 복원 공정과 예상 기간 산출</li>
-            <li>공정별 예상 인일·소요 물량·참고 단가 구간으로 복원 예산 산출</li>
-            <li>진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
-            <li>발주용 예산 산출 내역서(.doc) — 공정별 산출표·합계·근거·확인란</li>
-            <li>복원 착수·준공 검수 체크리스트(.doc) — 보존과학 10항목·재료·환경·촬영 검수·결재란</li>
-            <li>재질별 보존환경 기준표 — 온도·상대습도·조도·자외선·보관용기·전시·점검주기 즉시 조회</li>
-            <li>복원 후 사후 보존관리 매뉴얼(.doc) — 환경 기준표·30일 안정화·분기별 점검표·결재란</li>
-            <li>대표 사례 카드의 복원 전후 핵심 변화 요약 — 재질·손상 → 조치 → 보존 환경</li>
-            <li>기획전시 4편 — 이야기로 읽는 복원</li>
-            <li>보존교육 영상 8편과 구간별 자막</li>
-            <li>연도별 사례를 한눈에 보는 타임라인</li>
-            <li>갤러리 뷰와 전체 화면 라이트박스</li>
-            <li>기관·유형 기준 관련 사례 추천</li>
-            <li>13개 언어 UI와 자동 번역 안내</li>
+            <li data-en="A drag comparison slider overlaying before and after, with a 2.6× loupe">복원 전후를 겹쳐 보는 드래그 비교 슬라이더와 2.6배 돋보기</li>
+            <li data-en="Search and year, institution and type filters across 45 cases">45건 사례의 검색·연도·기관·유형 필터</li>
+            <li data-en="Download filtered results as Excel-ready CSV">필터 결과를 엑셀용 CSV로 내려받기</li>
+            <li data-en="Download filtered results as an official report (.doc) with overview, statistics and a detail table">필터 결과를 개요·통계·상세표를 갖춘 공문서 보고서(.doc)로 내려받기</li>
+            <li data-en="Treatment processes for insects, water, acidification and backing loss, compared with AI reading">충해·수해·산화·배접 탈락의 복원 공정과 AI 판독 연계 비교</li>
+            <li data-en="Recommended processes and duration from format, damage, urgency and quantity">형태·훼손·긴급도·수량 기반 권장 복원 공정과 예상 기간 산출</li>
+            <li data-en="Budget estimate from per-process man-days, quantities and reference unit-price ranges">공정별 예상 인일·소요 물량·참고 단가 구간으로 복원 예산 산출</li>
+            <li data-en="Download the diagnosis as a treatment specification and pre-diagnosis (.doc)">진단 결과를 복원 처리 시방서·사전 진단서(.doc)로 내려받기</li>
+            <li data-en="Procurement budget breakdown (.doc) — per-process table, totals, basis and sign-off">발주용 예산 산출 내역서(.doc) — 공정별 산출표·합계·근거·확인란</li>
+            <li data-en="Start and completion inspection checklist (.doc) — 10 conservation checks, materials, environment, photography and approval">복원 착수·준공 검수 체크리스트(.doc) — 보존과학 10항목·재료·환경·촬영 검수·결재란</li>
+            <li data-en="Preservation-environment standards by material — temperature, humidity, light, UV, container, display and inspection at a glance">재질별 보존환경 기준표 — 온도·상대습도·조도·자외선·보관용기·전시·점검주기 즉시 조회</li>
+            <li data-en="Post-treatment preservation manual (.doc) — environment table, 30-day stabilisation, quarterly inspection, approval">복원 후 사후 보존관리 매뉴얼(.doc) — 환경 기준표·30일 안정화·분기별 점검표·결재란</li>
+            <li data-en="Key before-and-after change summary on featured case cards — material and damage → action → storage environment">대표 사례 카드의 복원 전후 핵심 변화 요약 — 재질·손상 → 조치 → 보존 환경</li>
+            <li data-en="Four curated exhibitions — restoration told as a story">기획전시 4편 — 이야기로 읽는 복원</li>
+            <li data-en="Eight conservation education videos with section subtitles">보존교육 영상 8편과 구간별 자막</li>
+            <li data-en="A timeline of cases by year">연도별 사례를 한눈에 보는 타임라인</li>
+            <li data-en="Gallery view and full-screen lightbox">갤러리 뷰와 전체 화면 라이트박스</li>
+            <li data-en="Related-case suggestions by institution and type">기관·유형 기준 관련 사례 추천</li>
+            <li data-en="13-language UI with an automatic-translation notice">13개 언어 UI와 자동 번역 안내</li>
           </ul>
         </div>
       </div>
@@ -1089,26 +1228,26 @@
       <div class="grid">
         <div>
           <p class="kicker onDark">Source &amp; Principle</p>
-          <h2 style="margin-top:10px;font-size:clamp(22px,2.4vw,30px)">기록은 국가기록원에,<br>탐색은 이 아카이브에서</h2>
-          <p style="margin-top:14px">이 아카이브는 국가기록원이 공개한 복원 지원 사업 정보와 이미지를 바탕으로 만든 비영리 프로젝트입니다. 원본과 공식 해설은 국가기록원 누리집에서 확인하실 수 있습니다.</p>
-          <p style="margin-top:12px"><a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원 누리집 ↗</a></p>
+          <h2 style="margin-top:10px;font-size:clamp(22px,2.4vw,30px)" data-en="The records belong to the National Archives;<br>the exploration happens here">기록은 국가기록원에,<br>탐색은 이 아카이브에서</h2>
+          <p style="margin-top:14px" data-en="This archive is a non-profit project built from restoration-project information and images published by the National Archives of Korea. Originals and official commentary are available on the National Archives website.">이 아카이브는 국가기록원이 공개한 복원 지원 사업 정보와 이미지를 바탕으로 만든 비영리 프로젝트입니다. 원본과 공식 해설은 국가기록원 누리집에서 확인하실 수 있습니다.</p>
+          <p style="margin-top:12px"><a href="https://www.archives.go.kr" target="_blank" rel="noopener" data-en="National Archives of Korea ↗">국가기록원 누리집 ↗</a></p>
         </div>
         <div>
-          <h4>바로가기</h4>
+          <h4 data-en="Quick links">바로가기</h4>
           <ul>
-            <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 아카이브 (Vercel)</a></li>
-            <li><a href="https://projectrestore.vercel.app/timeline" target="_blank" rel="noopener">타임라인</a></li>
-            <li><a href="https://projectrestore.vercel.app/stories" target="_blank" rel="noopener">기획전시</a></li>
-            <li><a href="https://projectrestore.vercel.app/learn" target="_blank" rel="noopener">보존교육</a></li>
-            <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">GitHub 저장소</a></li>
+            <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener" data-en="Live archive (Vercel)">라이브 아카이브 (Vercel)</a></li>
+            <li><a href="https://projectrestore.vercel.app/timeline" target="_blank" rel="noopener" data-en="Timeline">타임라인</a></li>
+            <li><a href="https://projectrestore.vercel.app/stories" target="_blank" rel="noopener" data-en="Curated exhibitions">기획전시</a></li>
+            <li><a href="https://projectrestore.vercel.app/learn" target="_blank" rel="noopener" data-en="Conservation education">보존교육</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener" data-en="GitHub repository">GitHub 저장소</a></li>
           </ul>
         </div>
         <div>
-          <h4>문서</h4>
+          <h4 data-en="Documents">문서</h4>
           <ul>
-            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/TECHNICAL.md">기술서</a></li>
-            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/PLAN.md">계획서</a></li>
-            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/BUILD.md">구축 가이드</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/TECHNICAL.md" data-en="Technical notes">기술서</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/PLAN.md" data-en="Plan">계획서</a></li>
+            <li><a href="https://github.com/changgi/archives-restore-kr/blob/master/docs/BUILD.md" data-en="Build guide">구축 가이드</a></li>
             <li><a href="https://changgi.github.io/archives-restore-kr/">GitHub Pages</a></li>
           </ul>
         </div>
@@ -1120,26 +1259,39 @@
 <footer>
   <div class="wrap foot">
     <div>
-      <h4>원문 · 관련 링크</h4>
+      <h4 data-en="Sources &amp; links">원문 · 관련 링크</h4>
       <ul>
-        <li><a href="https://www.archives.go.kr" target="_blank" rel="noopener">국가기록원 원문 검색</a></li>
-        <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener">라이브 아카이브</a></li>
-        <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener">소스 코드 (GitHub)</a></li>
+        <li><a href="https://www.archives.go.kr" target="_blank" rel="noopener" data-en="Search the National Archives">국가기록원 원문 검색</a></li>
+        <li><a href="https://projectrestore.vercel.app" target="_blank" rel="noopener" data-en="Live archive">라이브 아카이브</a></li>
+        <li><a href="https://github.com/changgi/archives-restore-kr" target="_blank" rel="noopener" data-en="Source code (GitHub)">소스 코드 (GitHub)</a></li>
       </ul>
     </div>
     <div>
-      <h4>출처 · 이용 조건</h4>
-      <p><b>원본 이미지·서지 출처</b> — 국가기록원이 공개한 복원 지원 사업 기록물(archives.go.kr)과 각 소장 기관의 공개 자료입니다.</p>
-      <p>화면의 복원 전후 이미지와 설명은 공개 자료를 정리한 것이며, 원 기록물의 권리는 소장 기관에 있습니다. 복원 공정 서술과 예산 단가는 국내 보존처리 일반 절차와 공개 단가 구간을 참고한 추정치입니다.</p>
+      <h4 data-en="Source &amp; terms">출처 · 이용 조건</h4>
+      <p data-en="<b>Original images and bibliographic source</b> — restoration-project records published by the National Archives of Korea (archives.go.kr) and public material from the holding institutions."><b>원본 이미지·서지 출처</b> — 국가기록원이 공개한 복원 지원 사업 기록물(archives.go.kr)과 각 소장 기관의 공개 자료입니다.</p>
+      <p data-en="The before-and-after images and descriptions summarise public material, and rights in the original records belong to the holding institutions. Treatment descriptions and budget unit costs are estimates based on general conservation practice in Korea and published price ranges.">화면의 복원 전후 이미지와 설명은 공개 자료를 정리한 것이며, 원 기록물의 권리는 소장 기관에 있습니다. 복원 공정 서술과 예산 단가는 국내 보존처리 일반 절차와 공개 단가 구간을 참고한 추정치입니다.</p>
     </div>
     <div>
-      <h4>저작권 · 버전</h4>
-      <p>© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</p>
-      <p class="ver">v2.2.0 · 최종 갱신 2026-12-06<br>GitHub Pages 정적 배포</p>
+      <h4 data-en="Copyright &amp; version">저작권 · 버전</h4>
+      <p data-en="© 2026 Archives Restoration Korea · a non-profit project using public data">© 2026 기록유산 복원 아카이브 · 공공데이터를 활용한 비영리 프로젝트</p>
+      <p class="ver" data-en="v2.3.0 · last updated 2026-12-06<br>Static GitHub Pages deployment">v2.3.0 · 최종 갱신 2026-12-06<br>GitHub Pages 정적 배포</p>
     </div>
   </div>
 </footer>
 
+
+<div class="pkg-overlay" id="pkgOverlay" role="dialog" aria-modal="true" aria-labelledby="pkgOverlayTitle">
+  <div class="pkg-bar">
+    <span class="pb-t"><b id="pkgOverlayTitle" data-en="A4 print preview — procurement package">A4 인쇄 미리보기 — 발주 패키지</b> <span id="pkgOverlayNo"></span></span>
+    <div class="pb-a">
+      <button class="btn btn-line btn-sm" id="pkgPrintBtn" type="button" data-en="🖨️ Print">🖨️ 인쇄</button>
+      <button class="btn btn-solid btn-sm" id="pkgCloseBtn" type="button" data-en="Close">닫기</button>
+    </div>
+  </div>
+  <div class="pkg-sheet" id="pkgSheet"></div>
+</div>
+
+<script src="./i18n-en.js"></script>
 <script id="caseData" type="application/json">[{"t":"「보성교우회보 창간호」(1921), 「신흥청년 창간호」(1924)","y":2025,"o":"가천박물관","s":"복원","c":"종이류","q":"2건 33매","d":"일제강점기 교육기관과 학생 활동을 보여주는 동문회 회보","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/5-1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/5-1-2.jpg","id":"6d26fe1b-ba03-43fb-a7d5-bedc0778fc3a"},{"t":"김수근 건축가 설계도 작품집(1965)","y":2025,"o":"서울특별시교육청","s":"복원","c":"종이류","q":"1건 21매","d":"건축 설계가의 원본 설계도로 설계 방법론을 보여주는 작품집","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/4-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/4-2.jpg","id":"9f088492-aaff-4a51-b01d-6800656f0dac"},{"t":"대정팔년 보안법 사건 석천 검사(1919)","y":2025,"o":"민주인권기념관","s":"복원","c":"종이류","q":"1건 234매","d":"함경도 3.1운동 참여자들에 대한 일본 검사의 수사 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/1-2.jpg","id":"5e971e48-2ee0-4cd4-b75f-c8f7adc0e533"},{"t":"박진 동지중추부사 임명 교지(1593) 등","y":2025,"o":"파주시 중앙도서관","s":"복원","c":"종이류","q":"9건 14매","d":"조선시대 박진 장군에게 발급된 공식 임명 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/2-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/2-2.jpg","id":"fcf7a5bd-dd99-40e6-8fa9-1ab6d3aab62f"},{"t":"여운형 친필 문서 및 편지 등(1980~1940년대)","y":2025,"o":"몽양기념관","s":"복원","c":"종이류","q":"31건 90매","d":"독립운동가의 개인 서신 및 문서, 독립운동 시기의 기록","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/3-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/3-2.jpg","id":"f2adbe01-35a9-4e4d-a34c-d79efff8818f"},{"t":"한국아동만화자율위원회 심의 장부(1967~1968)","y":2025,"o":"한국웹툰산업협회 한국만화박물관","s":"복원","c":"종이류","q":"1건 101매","d":"군사정권 시기 출판물 사전심의 승인을 기록한 검열 문서","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/6-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/6-2.jpg","id":"28146fac-1fdd-45fc-b396-9aef63ae9bf0"},{"t":"함평고구마 사건 경과 보고(1977) 등","y":2025,"o":"민주화운동기념사업회","s":"복원","c":"종이류","q":"3건 28매","d":"1977년 농민운동 문서로 농업 사기와 활동가 대응을 상세히 기록","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/7-1-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/7-1-2.jpg","id":"23642010-f612-486a-99eb-6c6673493ae3"},{"t":"나운규 감독 사진첩(1930년대)","y":2024,"o":"영화진흥위원회","s":"복원","c":"종이류","q":"1건 44매","d":"감독이 직접 편집한 영화 제작 사진이 담긴 스크랩북","b":"https://www.archives.go.kr/next/images/site2/archives_restore/36-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/36-02.jpg","id":"7179763d-dc88-4aac-88ff-f63e6eaf0a19"},{"t":"로제타 셔우드 홀의 두루마리 기행편지(1890)","y":2024,"o":"양화진외국인선교사기념관","s":"복원","c":"종이류","q":"2건","d":"의료 선교사의 1890년 조선 여행을 기록한 서신으로, 초기 의료 선교 활동을 상세히 기술한 기록물","b":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/8-1.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/2026/8-2.jpg","id":"348fdbca-6161-4a4d-8903-d87828be870d"},{"t":"안종화 한국영화 40년 약사(1940년대)","y":2024,"o":"영화진흥위원회","s":"복원","c":"종이류","q":"1건 135매","d":"1922~1948년 한국 영화산업 연대기를 기록한 유일본 친필 원고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/37-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/37-02.jpg","id":"692be8c0-0abf-4977-818d-b1a2dc3d8529"},{"t":"연행음청 곤(1737~1805)","y":2024,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 22매","d":"출판본에 없는 여행기 부분을 포함한 친필 초고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/38-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/38-02.jpg","id":"8df66a1d-c838-49e6-aa5d-416685a41f87"},{"t":"열차운행계획표(1953)","y":2024,"o":"철도박물관","s":"복원","c":"종이류","q":"1건 21매","d":"한국전쟁 후 전국 열차 운행을 보여주는 철도 시간표","b":"https://www.archives.go.kr/next/images/contents/train/main_train_before.jpg","a":"https://www.archives.go.kr/next/images/contents/train/main_train_after.jpg","id":"234ffca0-7d45-4107-84c9-2afa01b23c94"},{"t":"열하피서록(1737~1805)","y":2024,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 30매","d":"사상가의 지적 여정과 수정 과정을 기록한 친필 원고","b":"https://www.archives.go.kr/next/images/site2/archives_restore/39-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/39-02.jpg","id":"5aba3daa-2b43-44d2-956b-a98d981fd066"},{"t":"운수지(1675)","y":2024,"o":"임실군청","s":"복원","c":"종이류","q":"1건 98매","d":"17세기 사찬 지지(地誌)로 희귀한 한글 시가와 지역사를 포함","b":"https://www.archives.go.kr/next/images/site2/archives_restore/35-01.jpg","a":"https://www.archives.go.kr/next/images/site2/archives_restore/35-02.jpg","id":"c85399d5-d108-434b-8036-d0b8a68ba488"},{"t":"미사일록(1896~1897)","y":2023,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"1건 33매","d":"외교관의 1896~1897년 미국 대사관 활동을 기록한 일기","b":"https://www.archives.go.kr/next/images/contents/35-01.jpg","a":"https://www.archives.go.kr/next/images/contents/35-02.jpg","id":"74b0eea6-c896-4978-ad6d-54a1946382c5"},{"t":"일동장유가(1877년 필사/1897년 7월 2일 성책)","y":2023,"o":"단국대학교 석주선기념박물관","s":"복원","c":"종이류","q":"2건 93매","d":"외교관의 1763~1764년 일본 사행을 기록한 한글 서사시","b":"https://www.archives.go.kr/next/images/contents/36-01.jpg","a":"https://www.archives.go.kr/next/images/contents/36-02.jpg","id":"5ac3fb08-cbd6-49ac-be93-6ab12808b062"},{"t":"김수연 홍패(1434) 및 김호인 교지(1450)","y":2022,"o":"김해김씨 개인소장","s":"복원","c":"종이류","q":"2건 2점","d":"15세기 무관에 대한 공식 임명 문서","b":"https://www.archives.go.kr/next/images/contents/33-01.jpg","a":"https://www.archives.go.kr/next/images/contents/33-02.jpg","id":"90282986-4a4b-4f1c-b2f0-daf4d58582dd"},{"t":"김승태만세운동가(1919~1920)","y":2022,"o":"김해시청","s":"복원","c":"종이류","q":"1건","d":"아들의 독립운동과 가족 박해에 대한 어머니의 직접 기록","b":"https://www.archives.go.kr/next/images/contents/25-01.jpg","a":"https://www.archives.go.kr/next/images/contents/25-02.jpg","id":"13f44984-b7d5-406d-92a0-101fe13b3e6c"},{"t":"백조 창간호(1922)","y":2022,"o":"녹악 홍사용문학관","s":"복원·복제","c":"종이류","q":"1건 144매","d":"독립 이후 문학운동을 대표하는 최초의 순수문학 잡지","b":"https://www.archives.go.kr/next/images/contents/34-01.jpg","a":"https://www.archives.go.kr/next/images/contents/34-02.jpg","id":"0f79ff1b-2a36-4d38-bcdd-5d250050303b"},{"t":"이한열 열사 관련 기록물(1980년대)","y":2021,"o":"이한열기념관","s":"복원·복제","c":"종이류","q":"21건 108매","d":"학생 운동가의 민주화운동 참여를 기록한 개인 기록물","b":"https://www.archives.go.kr/next/images/contents/28-01.jpg","a":"https://www.archives.go.kr/next/images/contents/28-02.jpg","id":"643d8a9f-82d0-48f8-964a-056053387234"},{"t":"이한열 열사 관련 기록물(시청각)","y":2021,"o":"이한열기념관","s":"디지털화·디지털복원","c":"시청각","q":"사진 16점, 오디오 1점","d":"학생 민주화 운동가의 삶을 기록한 사진 및 오디오 기록물","b":"https://www.archives.go.kr/next/images/contents/29-01.jpg","a":"https://www.archives.go.kr/next/images/contents/29-02.jpg","id":"7d34f28c-5c02-4909-a07b-ca1704024dfb"},{"t":"말의 소리(1914)","y":2020,"o":"한글학회","s":"복원·복제","c":"종이류","q":"1건","d":"민족주의 언어학을 촉진한 최초의 근대 한국어 음운학 연구","b":"https://www.archives.go.kr/next/images/contents/24-01.jpg","a":"https://www.archives.go.kr/next/images/contents/24-02.jpg","id":"daf04708-b620-428e-8583-5685d498baa1"},{"t":"\"새마을 새인천\" LP판(인천광역시)","y":2018,"o":"인천광역시","s":"보존처리·디지털화·오디오복원","c":"시청각","q":"1건","d":"오디오 복원과 함께 디지털화된 시 찬가 비닐 레코드","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F22-02.jpg","id":"0b92e599-5fb3-44ee-a86a-27056eecf614"},{"t":"1930년대 생산 유리부착 사진인화지(부산광역시)","y":2018,"o":"부산광역시","s":"보존처리·디지털화","c":"시청각","q":"5건","d":"전문적인 분리 작업과 고해상도 스캐닝이 필요한 유리 부착 사진","b":"https://www.archives.go.kr/next/images/contents/19-01.jpg","a":"https://www.archives.go.kr/next/images/contents/19-02.jpg","id":"aadd3942-921b-4dc1-b456-3cd1dd729086"},{"t":"국민보, 대한독립선언서 등 4건","y":2018,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"4건","d":"탈산처리를 통해 안정화된 역사적으로 중요한 독립 시기 출판물","b":"https://www.archives.go.kr/next/images/contents/02-01.jpg","a":"https://www.archives.go.kr/next/images/contents/02-02.jpg","id":"cda4ddb7-a6a4-42fe-8a5e-968e7fd22336"},{"t":"극비문서(영업선 기타 철거전용계획)(1944년)","y":2018,"o":"철도박물관","s":"복원·복제","c":"종이류","q":"1건","d":"일제 전시 철도 시설 변경 계획","b":"https://www.archives.go.kr/next/images/contents/04-01.jpg","a":"https://www.archives.go.kr/next/images/contents/04-02.jpg","id":"0641abfa-6646-4e12-93f6-0f8b43b7679c"},{"t":"서울시립미술관 소장 작품","y":2018,"o":"서울시립미술관","s":"보존처리·디지털화","c":"시청각","q":"3건","d":"전문적인 보존 처리와 디지털 기록이 필요한 현대 멀티미디어 예술작품","b":"https://www.archives.go.kr/next/images/contents/20-01.jpg","a":"https://www.archives.go.kr/next/images/contents/20-02.jpg","id":"6f783ce1-3209-4f8d-a17e-87a0b22f8619"},{"t":"원우전 作 무대스케치(1920~60년대) 등 2건","y":2018,"o":"한국예술위원회","s":"복제","c":"종이류","q":"2건","d":"선구적 무대 디자이너의 컬러 제작 스케치로 연극사를 기록","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F14-02.jpg","id":"1b294789-d4e4-43e9-9d13-75d1eb8e7823"},{"t":"황성신문(1908년)","y":2018,"o":"충청북도","s":"복원·복제","c":"종이류","q":"1건","d":"반외세 감정과 근대화를 기록한 식민지 이전 민족주의 신문","b":"https://www.archives.go.kr/next/images/contents/03-01.jpg","a":"https://www.archives.go.kr/next/images/contents/03-02.jpg","id":"096d7449-3c68-4b72-828e-9a59876c4890"},{"t":"서울교통공사 1호선 지질·토목 현장공사 사진기록(1970년대)","y":2017,"o":"서울교통공사","s":"복원·복제","c":"시청각","q":"1건 92매","d":"색보정 및 아카이브 복원을 거쳐 디지털화된 지하철 건설 기록","b":"https://www.archives.go.kr/next/images/contents/23-01.jpg","a":"https://www.archives.go.kr/next/images/contents/23-02.jpg","id":"929daf8b-8c7e-4506-878b-ecc69e153b6f"},{"t":"세월호 수습기록물 응급복구","y":2017,"o":"세월호 선체조사위원회·국립과학수사연구원","s":"응급복구","c":"종이류","q":"113건","d":"법의학 분석과 증거 보존을 위해 복원된 수침 기록물","b":"https://www.archives.go.kr/next/images/contents/01-01.jpg","a":"https://www.archives.go.kr/next/images/contents/01-02.jpg","id":"2fceee9a-b662-49ee-95de-a4299682bb95"},{"t":"손기정 민족의 제전 기록영화(1936년)","y":2017,"o":"손기정기념관","s":"복원·복제","c":"시청각","q":"1건","d":"열화된 필름으로부터 복원된 한국 마라토너가 출연한 올림픽 다큐멘터리 영화","b":"https://www.archives.go.kr/next/images/contents/22-01.jpg","a":"https://www.archives.go.kr/next/images/contents/22-02.jpg","id":"5e890086-87d0-490c-9111-cfe8be5b4a8e"},{"t":"안중근 단지 혈서 엽서(1909년)","y":2015,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"1건","d":"독립 의사가 피로 쓴 친필 메시지","b":"https://www.archives.go.kr/next/images/contents/05-01.jpg","a":"https://www.archives.go.kr/next/images/contents/05-02.jpg","id":"cff93875-a6a6-494a-a5b8-55c92b35d0d9"},{"t":"조선말 큰사전 편찬원고 여·ㅎ편(1929~42년)","y":2015,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"2건","d":"일본어 동화정책에 저항한 친필 사전 편찬 원고","b":"https://www.archives.go.kr/next/images/contents/06-01.jpg","a":"https://www.archives.go.kr/next/images/contents/06-02.jpg","id":"979cb077-0a95-4716-88e4-4b3eff41a415"},{"t":"최초 여류비행사 및 부비항원 임명장 등(1926~29년)","y":2015,"o":"숭의여자고등학교","s":"복원·복제","c":"종이류","q":"5건","d":"한국 최초 여성 비행사 권기옥의 항공 자격증 기록","b":"https://www.archives.go.kr/next/images/contents/07-01.jpg","a":"https://www.archives.go.kr/next/images/contents/07-02.jpg","id":"9dc37b42-b375-47d0-89ee-51924c2fdd20"},{"t":"신제여지전도(1844년), 해좌전도(19C중엽)","y":2013,"o":"독도박물관","s":"복원·복제","c":"종이류","q":"2건","d":"독도와 영해를 정확히 묘사한 한일 역사 지도","b":"https://www.archives.go.kr/next/images/contents/08-01.jpg","a":"https://www.archives.go.kr/next/images/contents/08-02.jpg","id":"631fa4c1-75a4-4084-afa7-deafa28bf3f0"},{"t":"지도구역일람도(1936년), 대한전도(1899년) 등","y":2012,"o":"독립기념관","s":"복원","c":"종이류","q":"5건","d":"영토 주장을 뒷받침하는 독도가 정확히 표기된 일본 군사 지도","b":"https://www.archives.go.kr/next/images/contents/09-01.jpg","a":"https://www.archives.go.kr/next/images/contents/09-02.jpg","id":"b253222a-26a3-4b3c-a353-82308a57ff68"},{"t":"3.1독립선언서(1919년)","y":2011,"o":"민주인권기념관","s":"복원·복제","c":"종이류","q":"1건","d":"3.1 시위 때 배포된 원본 독립선언서","b":"https://www.archives.go.kr/next/images/contents/11-01.jpg","a":"https://www.archives.go.kr/next/images/contents/11-02.jpg","id":"9696e8c4-4a26-43cd-95ff-4ebbe1ff38d5"},{"t":"4.19의거 관련 신문(1960년) 등","y":2011,"o":"고려대학교 박물관","s":"복원·복제","c":"종이류","q":"2건","d":"1960년 권위주의에 대항한 학생 봉기를 다룬 당시 신문 보도","b":"https://www.archives.go.kr/next/images/contents/12-01.jpg","a":"https://www.archives.go.kr/next/images/contents/12-02.jpg","id":"700e8d73-cae6-4d0c-a57c-cd71f113de97"},{"t":"안정나씨 묘 출토 한글편지(15C말)","y":2011,"o":"대전역사박물관","s":"복원","c":"종이류","q":"3건","d":"1490년 이전으로 추정되는 가장 오래된 한글 편지, 묘에서 출토","b":"https://www.archives.go.kr/next/images/contents/10-01.jpg","a":"https://www.archives.go.kr/next/images/contents/10-02.jpg","id":"6bc98991-69ac-491e-a736-c9c61b204259"},{"t":"3.1독립선언서(1919년), 도산 안창호 일기(1920년) 등","y":2010,"o":"독립기념관","s":"복원·복제","c":"종이류","q":"16건","d":"다양한 독립선언서 판본과 저명한 독립운동가의 일기","b":"https://www.archives.go.kr/next/images/contents/13-01.jpg","a":"https://www.archives.go.kr/next/images/contents/13-02.jpg","id":"ea44a89f-a1e3-48db-87ca-ad6384ba780f"},{"t":"영조정순후가례도감의궤(1759년)","y":2010,"o":"서울대학교 규장각한국학연구원","s":"복제","c":"종이류","q":"1건","d":"UNESCO 등재 왕실 혼례 의식 문서로 궁중 의전을 기록","b":null,"a":"https%3A%2F%2Fwww.archives.go.kr%2Fnext%2Fimages%2Fcontents%2F14-02.jpg","id":"2dc68c8c-ede3-4be7-b74d-629892897551"},{"t":"동아일보 창간호(1920년) 및 일장기 말소지면(1936년)","y":2009,"o":"동아일보사","s":"복원","c":"종이류","q":"1건","d":"한국 신문사가 올림픽 사진에서 일장기를 은밀히 제거한 저항의 기록","b":"https://www.archives.go.kr/next/images/contents/14-01.jpg","a":"https://www.archives.go.kr/next/images/contents/14-02.jpg","id":"e25b229c-e095-4f1b-bfaf-db765e6fe990"},{"t":"신정만국전도(新訂萬國全圖)(1810년)","y":2009,"o":"서울대학교 도서관","s":"복원","c":"종이류","q":"1건","d":"동해를 한국해(Korean Sea)로 표기한 1810년 일본 공식 지도","b":"https://www.archives.go.kr/next/images/contents/15-01.jpg","a":"https://www.archives.go.kr/next/images/contents/15-02.jpg","id":"f7cf7409-fdc1-4a66-82da-2e3aec74bb3d"}]</script>
 <script>
 (function () {
@@ -1147,6 +1299,26 @@
   var $ = function (id) { return document.getElementById(id); };
   var CASES = [];
   try { CASES = JSON.parse($("caseData").textContent); } catch (e) { CASES = []; }
+
+  /* ---------- KO / EN ---------- */
+  var EN = window.ARK_EN || null;
+  var LANG = "ko";
+  try {
+    var qLang = new URLSearchParams(location.search).get("lang");
+    if (qLang === "en" && EN) LANG = "en";
+    else if (qLang === "ko") LANG = "ko";
+    else if (localStorage.getItem("ark-lang") === "en" && EN) LANG = "en";
+  } catch (e) {}
+  var TITLE_KO = document.title;
+  function L(ko, en) { return (LANG === "en" && en != null) ? en : ko; }
+  function cEn(c) { return (EN && EN.cases) ? EN.cases[c.id] : null; }
+  function cF(c, k) { if (LANG !== "en") return c[k]; var e = cEn(c); return (e && e[k]) ? e[k] : c[k]; }
+  function svcN(v) { return (LANG === "en" && EN && EN.svc[v]) ? EN.svc[v] : (v || L("미기재", "Not stated")); }
+  function catN(v) { return (LANG === "en" && EN && EN.cat[v]) ? EN.cat[v] : (v || ""); }
+  function dmgEn(k) { return (EN && EN.cmpDmg && EN.cmpDmg[k]) ? EN.cmpDmg[k] : null; }
+  function envShortEn(prof) {
+    return { paperOld: "20±2℃ · 50±5% RH · ≤50lx · acid-free box", paperModern: "18–20℃ · 45–50% RH · ≤50lx · acid-free box", film: "≤5℃ · 30–40% RH · sealed, dark storage" }[prof] || "";
+  }
 
   /* ---------- menu ---------- */
   var menuBtn = $("menuBtn"), nav = $("nav");
@@ -1204,9 +1376,9 @@
     var bar = document.createElement("div");
     bar.className = "ba-bar";
     bar.innerHTML =
-      '<button type="button" class="ba-btn" data-mode="overlay" aria-pressed="true" title="복원 전후를 한 자리에 겹쳐서 봅니다">겹쳐 보기</button>' +
-      '<button type="button" class="ba-btn" data-mode="split" aria-pressed="false" title="복원 전과 후를 좌우에 나란히 놓고 봅니다">나란히 보기</button>' +
-      (canLoupe ? '<button type="button" class="ba-btn" data-loupe="on" aria-pressed="false" title="이미지 위를 움직이면 2.6배 확대경이 그 자리를 따라갑니다">🔍 돋보기</button>' : "");
+      '<button type="button" class="ba-btn" data-mode="overlay" aria-pressed="true" title="' + L("복원 전후를 한 자리에 겹쳐서 봅니다", "Overlay before and after in one place") + '">' + L("겹쳐 보기", "Overlay") + '</button>' +
+      '<button type="button" class="ba-btn" data-mode="split" aria-pressed="false" title="' + L("복원 전과 후를 좌우에 나란히 놓고 봅니다", "Place before and after side by side") + '">' + L("나란히 보기", "Side by side") + '</button>' +
+      (canLoupe ? '<button type="button" class="ba-btn" data-loupe="on" aria-pressed="false" title="' + L("이미지 위를 움직이면 2.6배 확대경이 그 자리를 따라갑니다", "Move over the image and a 2.6× loupe follows that spot") + '">' + L("🔍 돋보기", "🔍 Loupe") + '</button>' : "");
     root.appendChild(bar);
 
     /* 돋보기 렌즈 */
@@ -1218,7 +1390,7 @@
       root.appendChild(loupe);
       hint = document.createElement("span");
       hint.className = "ba-hint";
-      hint.textContent = "2.6× 확대";
+      hint.textContent = L("2.6× 확대", "2.6× zoom");
       hint.setAttribute("aria-hidden", "true");
       root.appendChild(hint);
     }
@@ -1366,12 +1538,15 @@
     var b = CASE_BRIEF[c.t];
     if (!b) return "";
     var pr = CASE_PROF[b.p];
+    var eb = (LANG === "en" && EN && EN.caseBrief) ? EN.caseBrief[c.t] : null;
+    var mat = eb ? eb.mat : b.mat, dmg = eb ? eb.dmg : b.dmg, act = eb ? eb.act : b.act;
+    var envS = LANG === "en" ? envShortEn(b.p) : pr.envShort;
     return '<div class="case-delta">' +
-      '<p class="cd-cap">복원 전 → 후 핵심 변화<span>재질·손상 → 조치 → 보존 환경</span></p>' +
+      '<p class="cd-cap">' + L("복원 전 → 후 핵심 변화", "Key change, before → after") + '<span>' + L("재질·손상 → 조치 → 보존 환경", "Material &amp; damage → action → storage") + '</span></p>' +
       '<dl class="cd-rows">' +
-        '<div><dt>재질·손상</dt><dd><b>' + esc(b.mat) + '</b><span class="cd-note">' + esc(b.dmg) + '</span></dd></div>' +
-        '<div><dt>조치</dt><dd>' + esc(b.act) + '</dd></div>' +
-        '<div><dt>보존 환경</dt><dd>' + esc(pr.envShort) + '</dd></div>' +
+        '<div><dt>' + L("재질·손상", "Material &amp; damage") + '</dt><dd><b>' + esc(mat) + '</b><span class="cd-note">' + esc(dmg) + '</span></dd></div>' +
+        '<div><dt>' + L("조치", "Action") + '</dt><dd>' + esc(act) + '</dd></div>' +
+        '<div><dt>' + L("보존 환경", "Storage") + '</dt><dd>' + esc(envS) + '</dd></div>' +
       '</dl></div>';
   }
 
@@ -1385,35 +1560,47 @@
     "열차운행계획표(1953)"
   ];
   var gal = $("gal");
-  if (gal) {
+  function renderGallery() {
+    if (!gal) return;
     var html = "";
     FEATURED.forEach(function (title, i) {
       var c = CASES.filter(function (x) { return x.t === title; })[0];
       if (!c) return;
       var label = title.replace(/\s*등$/, "");
+      var disp = LANG === "en" ? cF(c, "t") : label;
       html += '<article class="case reveal">' +
         '<div class="ba card-ratio" style="--p:' + (i % 2 ? 45 : 55) + '%">' +
-        (c.a ? '<div class="layer-after"><img src="' + esc(c.a) + '" alt="복원 후 — ' + esc(label) + '" loading="lazy" decoding="async"></div>' : "") +
-        (c.b ? '<div class="layer-before"><img src="' + esc(c.b) + '" alt="복원 전 — ' + esc(label) + '" loading="lazy" decoding="async"></div>' : "") +
+        (c.a ? '<div class="layer-after"><img src="' + esc(c.a) + '" alt="' + esc(L("복원 후 — ", "After — ") + disp) + '" loading="lazy" decoding="async"></div>' : "") +
+        (c.b ? '<div class="layer-before"><img src="' + esc(c.b) + '" alt="' + esc(L("복원 전 — ", "Before — ") + disp) + '" loading="lazy" decoding="async"></div>' : "") +
         '<span class="divider" aria-hidden="true"></span><span class="knob" aria-hidden="true"><span>◀ ▶</span></span>' +
-        '<span class="tag tag-b">복원 전</span><span class="tag tag-a">복원 후</span><span class="focusring" aria-hidden="true"></span>' +
-        '<input type="range" min="0" max="100" value="' + (i % 2 ? 45 : 55) + '" step="0.5" aria-label="' + esc(label) + ' 복원 전후 비교 슬라이더">' +
+        '<span class="tag tag-b">' + L("복원 전", "Before") + '</span><span class="tag tag-a">' + L("복원 후", "After") + '</span><span class="focusring" aria-hidden="true"></span>' +
+        '<input type="range" min="0" max="100" value="' + (i % 2 ? 45 : 55) + '" step="0.5" aria-label="' + esc(disp) + ' ' + L("복원 전후 비교 슬라이더", "before and after comparison slider") + '">' +
         '</div>' +
         '<div class="case-body">' +
-        '<div class="case-meta"><span class="yr">' + esc(c.y) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.o) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(c.s) + '</span></div>' +
-        '<h3>' + esc(label) + '</h3>' +
-        '<p>' + esc(c.d || "") + '</p>' +
+        '<div class="case-meta"><span class="yr">' + esc(c.y) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(cF(c, "o")) + '</span><span class="dot" aria-hidden="true"></span><span>' + esc(svcN(c.s)) + '</span></div>' +
+        '<h3>' + esc(disp) + '</h3>' +
+        '<p>' + esc(cF(c, "d") || "") + '</p>' +
         caseDeltaHtml(c) +
         '<div class="case-acts">' +
-        '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">사례 보기 ↗</a>' +
-        '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다">📋 착수·검수 (.doc) ↓</button>' +
-        '<button class="btn btn-line btn-sm" type="button" data-caseman="' + esc(c.id) + '" title="이 사례의 재질을 기준으로 A4 사후 보존관리 매뉴얼(.doc)을 내려받습니다">📘 사후관리 (.doc) ↓</button>' +
+        '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' + L("사례 보기 ↗", "View case ↗") + '</a>' +
+        '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="' + L("이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다", "Download an A4 start & completion checklist (.doc) based on this case's material and support type (Korean document)") + '">' + L("📋 착수·검수 (.doc) ↓", "📋 Checklist (.doc, KO) ↓") + '</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-caseman="' + esc(c.id) + '" title="' + L("이 사례의 재질을 기준으로 A4 사후 보존관리 매뉴얼(.doc)을 내려받습니다", "Download an A4 preservation manual (.doc) based on this case's material (Korean document)") + '">' + L("📘 사후관리 (.doc) ↓", "📘 Manual (.doc, KO) ↓") + '</button>' +
         '</div>' +
         '</div></article>';
     });
     gal.innerHTML = html;
     Array.prototype.forEach.call(gal.querySelectorAll(".ba"), bindSlider);
-    gal.addEventListener("click", function (e) {
+    if ("IntersectionObserver" in window) {
+      var io2 = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io2.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { io2.observe(el); });
+    } else {
+      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
+    }
+  }
+  if (gal) {
+    gal.onclick = function (e) {
       var man = e.target.closest("[data-caseman]");
       if (man) {
         var cm = CASES.filter(function (x) { return x.id === man.dataset.caseman; })[0];
@@ -1427,15 +1614,8 @@
       if (!btn) return;
       var picked = CASES.filter(function (x) { return x.id === btn.dataset.case; })[0];
       if (picked) downloadCaseChecklist(picked, btn);
-    });
-    if ("IntersectionObserver" in window) {
-      var io2 = new IntersectionObserver(function (es) {
-        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io2.unobserve(en.target); } });
-      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
-      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { io2.observe(el); });
-    } else {
-      Array.prototype.forEach.call(gal.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
-    }
+    };
+    renderGallery();
   }
 
   /* ---------- timeline: 검색 & 다중 필터 & CSV ---------- */
@@ -1470,7 +1650,7 @@
       var n = counts[y] || 0;
       var h = n ? Math.max(10, Math.round((n / maxCount) * 120)) : 3;
       return '<button class="yr-btn' + (n ? "" : " zero") + '" data-year="' + y + '" aria-pressed="' +
-        (state.year === y ? "true" : "false") + '" aria-label="' + y + "년 " + n + '건">' +
+        (state.year === y ? "true" : "false") + '" aria-label="' + L(y + "년 " + n + "건", y + ": " + n + " cases") + '">' +
         '<span class="col" style="height:' + h + 'px"></span>' +
         '<span class="n">' + (n || "") + '</span>' +
         '<span class="y">' + y + '</span></button>';
@@ -1492,17 +1672,20 @@
   var mediaWrap = $("mediaChips"), resetBtn = $("resetBtn"), csvBtn = $("csvBtn"), csvLabel = $("csvLabel");
   var docBtn = $("docBtn"), docLabel = $("docLabel");
 
-  var catDefs = [
-    ["all", "전체"],
-    ["종이류", "종이류"],
-    ["시청각", "시청각"]
-  ];
-  if (mediaWrap) {
+  function renderMediaChips() {
+    if (!mediaWrap) return;
+    var catDefs = [
+      ["all", L("전체", "All")],
+      ["종이류", catN("종이류")],
+      ["시청각", catN("시청각")]
+    ];
     mediaWrap.innerHTML = catDefs.map(function (kv) {
       var n = kv[0] === "all" ? CASES.length : CASES.filter(function (c) { return c.c === kv[0]; }).length;
       return '<button class="fchip" type="button" data-cat="' + kv[0] + '" aria-pressed="' +
         (state.cat === kv[0] ? "true" : "false") + '">' + kv[1] + ' <span class="cnt">' + n + '</span></button>';
     }).join("");
+  }
+  if (mediaWrap) {
     mediaWrap.addEventListener("click", function (e) {
       var b = e.target.closest(".fchip");
       if (!b) return;
@@ -1511,20 +1694,24 @@
       render();
     });
   }
-  if (yearSel) {
-    yearSel.innerHTML = '<option value="">전체 연도</option>' + YEARS.slice().reverse().map(function (y) {
-      var n = CASES.filter(function (c) { return c.y === y; }).length;
-      return '<option value="' + y + '">' + y + "년 (" + n + ')</option>';
-    }).join("");
+  renderMediaChips();
+  function fillSelects() {
+    if (yearSel) {
+      yearSel.innerHTML = '<option value="">' + L("전체 연도", "All years") + '</option>' + YEARS.slice().reverse().map(function (y) {
+        var n = CASES.filter(function (c) { return c.y === y; }).length;
+        return '<option value="' + y + '">' + L(y + "년 (" + n + ")", y + " (" + n + ")") + '</option>';
+      }).join("");
+    }
+    var typeCount = {};
+    CASES.forEach(function (c) { if (c.s) typeCount[c.s] = (typeCount[c.s] || 0) + 1; });
+    var typeKeys = Object.keys(typeCount).sort(function (a, b) { return typeCount[b] - typeCount[a]; });
+    if (typeSel) {
+      typeSel.innerHTML = '<option value="">' + L("전체 유형", "All support types") + '</option>' + typeKeys.map(function (t) {
+        return '<option value="' + esc(t) + '">' + esc(svcN(t)) + " (" + typeCount[t] + ')</option>';
+      }).join("");
+    }
   }
-  var typeCount = {};
-  CASES.forEach(function (c) { if (c.s) typeCount[c.s] = (typeCount[c.s] || 0) + 1; });
-  var typeKeys = Object.keys(typeCount).sort(function (a, b) { return typeCount[b] - typeCount[a]; });
-  if (typeSel) {
-    typeSel.innerHTML = '<option value="">전체 유형</option>' + typeKeys.map(function (t) {
-      return '<option value="' + esc(t) + '">' + esc(t) + " (" + typeCount[t] + ')</option>';
-    }).join("");
-  }
+  fillSelects();
 
   function syncControls() {
     if (yearSel) yearSel.value = state.year ? String(state.year) : "";
@@ -1745,63 +1932,67 @@
     var n = (i + 1 < 10 ? "0" : "") + (i + 1);
     return '<li class="step"><span class="sn" aria-hidden="true">' + n + "</span>" +
       '<div class="st"><b>' + esc(st[0]) + "</b><p>" + esc(st[1]) + "</p></div>" +
-      '<div class="sa"><b>AI 연계</b><p>' + esc(st[2]) + "</p></div></li>";
+      '<div class="sa"><b>' + L("AI 연계", "Digital / AI link") + "</b><p>" + esc(st[2]) + "</p></div></li>";
   }
   function panelHtml(d, i) {
     var rel = relatedTo(d);
+    var e = (LANG === "en" && EN.dmg) ? EN.dmg[d.k] : null;
     var casesHtml = rel.length
       ? "<ul>" + rel.map(function (c) {
-          return '<li><a href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' + esc(c.y) + " · " + esc(c.t) + " ↗</a></li>";
+          return '<li><a href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' + esc(c.y) + " · " + esc(cF(c, "t")) + " ↗</a></li>";
         }).join("") + "</ul>"
-      : '<p class="none">수록된 44건 가운데 설명문에 ‘' + esc(d.k) + "’가 명시된 사례는 아직 없습니다. 유형을 추정해 채우지 않았습니다.</p>";
+      : '<p class="none">' + L("수록된 44건 가운데 설명문에 ‘" + esc(d.k) + "’가 명시된 사례는 아직 없습니다. 유형을 추정해 채우지 않았습니다.", "None of the 44 cases states ‘" + esc((LANG === "en" && EN.dmg) ? EN.dmg[d.k].name : d.k) + "’ in its published description. The type was not inferred to fill the gap.") + "</p>";
     return '<div class="proc-panel" role="tabpanel" id="dmgPanel' + i + '" aria-labelledby="dmgTab' + i + '" tabindex="0"' + (i === dmgActive ? "" : " hidden") + ">" +
       '<div class="pp-side">' +
-        '<p class="pp-kicker">' + esc(d.en) + "</p>" +
-        '<h3 class="pp-title">' + esc(d.title) + "</h3>" +
-        '<p class="pp-lede">' + esc(d.lede) + "</p>" +
-        '<ul class="pp-signs">' + d.signs.map(function (sg) {
+        '<p class="pp-kicker">' + esc(LANG === "en" && e ? e.name : d.en) + "</p>" +
+        '<h3 class="pp-title">' + esc(e ? e.title : d.title) + "</h3>" +
+        '<p class="pp-lede">' + esc(e ? e.lede : d.lede) + "</p>" +
+        '<ul class="pp-signs">' + (e ? e.signs : d.signs).map(function (sg) {
           return "<li><b>" + esc(sg[0]) + "</b> " + esc(sg[1]) + "</li>";
         }).join("") + "</ul>" +
         '<div class="pp-meta">' +
-          "<div><span>첫 24시간</span><b>" + esc(d.first) + "</b></div>" +
-          "<div><span>회복 난이도</span><b>" + esc(d.level) + "</b></div>" +
-          "<div><span>원문 근거 사례</span><b>" + rel.length + "건</b></div>" +
+          "<div><span>" + L("첫 24시간", "First 24 hours") + "</span><b>" + esc(e ? e.first : d.first) + "</b></div>" +
+          "<div><span>" + L("회복 난이도", "Recovery difficulty") + "</span><b>" + esc(e ? e.level : d.level) + "</b></div>" +
+          "<div><span>" + L("원문 근거 사례", "Source cases") + "</span><b>" + L(rel.length + "건", rel.length + " cases") + "</b></div>" +
         "</div>" +
-        '<div class="pp-cases"><h4>관련 사례</h4>' + casesHtml + "</div>" +
+        '<div class="pp-cases"><h4>' + L("관련 사례", "Related cases") + '</h4>' + casesHtml + "</div>" +
       "</div>" +
       '<div class="pp-flow">' +
-        '<div class="pp-flow-head"><span>전통 수복 공정</span><span>AI 판독 · 디지털 복원 연계</span></div>' +
-        '<ol class="steps">' + d.steps.map(stepHtml).join("") + "</ol>" +
-        '<p class="pp-synth"><b>연계 흐름</b>촬영 → 판독 → 가설 → 전문가 검증 → 복원 → 재검증. 디지털 결과는 원문을 덮지 않고 근거와 신뢰도를 함께 남깁니다.</p>' +
+        '<div class="pp-flow-head"><span>' + L("전통 수복 공정", "Traditional conservation") + '</span><span>' + L("AI 판독 · 디지털 복원 연계", "AI reading · digital restoration") + '</span></div>' +
+        '<ol class="steps">' + (e ? e.steps : d.steps).map(stepHtml).join("") + "</ol>" +
+        '<p class="pp-synth"><b>' + L("연계 흐름", "Flow") + '</b>' + L("촬영 → 판독 → 가설 → 전문가 검증 → 복원 → 재검증. 디지털 결과는 원문을 덮지 않고 근거와 신뢰도를 함께 남깁니다.", "Capture → reading → hypothesis → expert review → treatment → re-verification. Digital results never cover the original; they keep the evidence and confidence alongside.") + "</p>" +
       "</div></div>";
   }
   function tabsHtml() {
     return DMG.map(function (d, i) {
       var n = relatedTo(d).length;
+      var e = (LANG === "en" && EN.dmg) ? EN.dmg[d.k] : null;
       return '<button class="proc-tab" type="button" role="tab" id="dmgTab' + i + '" aria-controls="dmgPanel' + i +
         '" aria-selected="' + (i === dmgActive ? "true" : "false") + '" tabindex="' + (i === dmgActive ? "0" : "-1") +
-        '" data-i="' + i + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(d.k) +
-        '<span class="pn">' + n + "건</span></button>";
+        '" data-i="' + i + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(e ? e.name : d.k) +
+        '<span class="pn">' + L(n + "건", n + " cases") + "</span></button>";
     }).join("");
   }
   var PC_ROWS = [
-    ["대표 증상", "symptoms"],
-    ["첫 24시간 조치", "first"],
-    ["핵심 물리 공정", "phys"],
-    ["판독·기록 기술", "tech"],
-    ["AI·디지털 연계", "ai"],
-    ["회복 난이도", "level"]
+    ["대표 증상", "symptoms", "Typical signs"],
+    ["첫 24시간 조치", "first", "First 24 hours"],
+    ["핵심 물리 공정", "phys", "Core physical treatment"],
+    ["판독·기록 기술", "tech", "Reading & recording"],
+    ["AI·디지털 연계", "ai", "AI / digital link"],
+    ["회복 난이도", "level", "Recovery difficulty"]
   ];
   function tableHtml() {
     if (!pcTable) return;
-    var head = '<caption class="pc-cap">훼손 유형별 복원 공정 비교표</caption><thead><tr><th scope="col">비교 항목</th>' +
+    var head = '<caption class="pc-cap">' + L("훼손 유형별 복원 공정 비교표", "Treatment steps by damage type") + '</caption><thead><tr><th scope="col">' + L("비교 항목", "Item") + '</th>' +
       DMG.map(function (d, i) {
-        return '<th scope="col" class="' + (i === dmgActive ? "sel" : "") + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(d.k) +
-          '<span class="pn">' + relatedTo(d).length + "건</span></th>";
+        var e = (LANG === "en" && EN.dmg) ? EN.dmg[d.k] : null;
+        return '<th scope="col" class="' + (i === dmgActive ? "sel" : "") + '"><span class="pi" aria-hidden="true">' + d.icon + "</span>" + esc(e ? e.name : d.k) +
+          '<span class="pn">' + L(relatedTo(d).length + "건", relatedTo(d).length + " cases") + "</span></th>";
       }).join("") + "</tr></thead><tbody>";
     var body = PC_ROWS.map(function (r) {
-      return '<tr><th scope="row">' + esc(r[0]) + "</th>" + DMG.map(function (d, i) {
-        return '<td class="' + (i === dmgActive ? "sel" : "") + '">' + esc(d[r[1]]) + "</td>";
+      return '<tr><th scope="row">' + esc(L(r[0], r[2])) + "</th>" + DMG.map(function (d, i) {
+        var e = (LANG === "en" && EN.dmg) ? EN.dmg[d.k] : null;
+        return '<td class="' + (i === dmgActive ? "sel" : "") + '">' + esc(e ? e[r[1]] : d[r[1]]) + "</td>";
       }).join("") + "</tr>";
     }).join("");
     pcTable.innerHTML = head + body + "</tbody>";
@@ -1818,15 +2009,19 @@
     });
     tableHtml();
   }
-  if (procTabs && procPanels && pcTable) {
+  function renderProc() {
+    if (!procTabs || !procPanels || !pcTable) return;
     procTabs.innerHTML = tabsHtml();
     procPanels.innerHTML = DMG.map(panelHtml).join("");
     tableHtml();
-    procTabs.addEventListener("click", function (e) {
+  }
+  if (procTabs && procPanels && pcTable) {
+    renderProc();
+    procTabs.onclick = function (e) {
       var b = e.target.closest(".proc-tab");
       if (b) selectDmg(Number(b.dataset.i));
-    });
-    procTabs.addEventListener("keydown", function (e) {
+    };
+    procTabs.onkeydown = function (e) {
       var k = e.key, n = DMG.length;
       if (k !== "ArrowRight" && k !== "ArrowLeft" && k !== "Home" && k !== "End") return;
       e.preventDefault();
@@ -1834,7 +2029,7 @@
       selectDmg(i);
       var tb = $("dmgTab" + i);
       if (tb) tb.focus();
-    });
+    };
   }
 
   /* ---------- 공문서 보고서(.doc) 내려받기 ---------- */
@@ -2141,24 +2336,37 @@
     });
   }
   function distSum(rows) { return rows.reduce(function (a, r) { return a + r.n; }, 0); }
+  function distName(k) {
+    if (LANG !== "en") return k;
+    return {
+      "조선시대": "Joseon", "개항·대한제국": "Port opening & Korean Empire", "일제강점기": "Japanese colonial period",
+      "대한민국 초기": "Early Republic", "산업화·민주화기": "Industrialisation & democratisation", "현대": "Contemporary",
+      "연대 미상": "Undated", "종이(지류)": "Paper", "사진": "Photographs", "필름·영상": "Film & video",
+      "음반·오디오": "Records & audio", "미디어아트": "Media art", "시청각 기타": "Other audiovisual"
+    }[k] || svcN(k);
+  }
+  function distNote(n) {
+    if (LANG !== "en") return n;
+    return n === "제목·설명에 연대 없음" ? "No date in title or description" : n === "재질 표현 미기재" ? "Material not stated" : n;
+  }
   function distAxisHtml(ax) {
     var rows = ax.rows.filter(function (r) { return r.n > 0; });
     var sum = distSum(ax.rows);
     if (!rows.length || !sum) return "";
-    var aria = ax.name + " 분포 — " + rows.map(function (r) { return r.k + " " + r.n + "건 " + pct(r.n, sum); }).join(", ");
+    var aria = ax.name + L(" 분포 — ", " distribution — ") + rows.map(function (r) { return distName(r.k) + " " + L(r.n + "건 ", r.n + " cases ") + pct(r.n, sum); }).join(", ");
     var bar = rows.map(function (r) {
       var share = r.n / sum;
-      return '<span class="da-seg" style="flex:' + r.n + ' 1 0;background:' + r.color + '" title="' + esc(r.k + " · " + r.n + "건 · " + pct(r.n, sum)) + '">' +
+      return '<span class="da-seg" style="flex:' + r.n + ' 1 0;background:' + r.color + '" title="' + esc(distName(r.k) + " · " + L(r.n + "건", r.n + " cases") + " · " + pct(r.n, sum)) + '">' +
         (share >= 0.055 ? "<b>" + r.n + "</b>" : "") + "</span>";
     }).join("");
     var leg = rows.map(function (r) {
-      return '<li><span class="sw" style="background:' + r.color + '" aria-hidden="true"></span>' + esc(r.k) +
+      return '<li><span class="sw" style="background:' + r.color + '" aria-hidden="true"></span>' + esc(distName(r.k)) +
         " <b>" + r.n + "</b> <span class=\"da-pct\">" + pct(r.n, sum) + "</span>" +
-        (ax.showNote && r.note ? ' <span class="da-pct">' + esc(r.note) + "</span>" : "") + "</li>";
+        (ax.showNote && r.note ? ' <span class="da-pct">' + esc(distNote(r.note)) + "</span>" : "") + "</li>";
     }).join("");
     return '<div class="dist-axis">' +
       '<div class="da-head"><p class="da-name">' + esc(ax.name) + "<span>" + esc(ax.en) + "</span></p>" +
-      '<span class="da-total">' + sum + "건</span></div>" +
+      '<span class="da-total">' + L(sum + "건", sum + " cases") + "</span></div>" +
       '<div class="da-bar" role="img" aria-label="' + esc(aria) + '">' + bar + "</div>" +
       '<ul class="da-leg">' + leg + "</ul></div>";
   }
@@ -2166,34 +2374,34 @@
     var body = $("distBody"), sub = $("distSub"), sbtn = $("sumBtn"), slab = $("sumLabel");
     if (!body) return;
     if (!list.length) {
-      body.innerHTML = '<p class="dist-empty">조건에 맞는 사례가 없어 분포를 계산할 수 없습니다. 검색어를 줄이거나 <b>필터 초기화</b>를 눌러 보세요.</p>';
-      if (sub) sub.textContent = "조건에 맞는 사례 없음 · 전체 " + CASES.length + "건";
-      if (sbtn) { sbtn.disabled = true; sbtn.title = "조건에 맞는 사례가 없어 요약 보고서를 만들 수 없습니다"; }
-      if (slab) slab.textContent = "📖 복원 사례 요약 보고서 (.doc)";
+      body.innerHTML = L('<p class="dist-empty">조건에 맞는 사례가 없어 분포를 계산할 수 없습니다. 검색어를 줄이거나 <b>필터 초기화</b>를 눌러 보세요.</p>', '<p class="dist-empty">No cases match, so the distribution cannot be calculated. Shorten the search or press <b>Reset filters</b>.</p>');
+      if (sub) sub.textContent = L("조건에 맞는 사례 없음 · 전체 " + CASES.length + "건", "No matching cases · " + CASES.length + " total");
+      if (sbtn) { sbtn.disabled = true; sbtn.title = L("조건에 맞는 사례가 없어 요약 보고서를 만들 수 없습니다", "No cases match, so no summary report can be made"); }
+      if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (.doc)", "📖 Case summary report (.doc, KO)");
       return;
     }
     var axes = [
-      { name: "시대", en: "Period · 제작 연대 기준", rows: aggEra(list), showNote: true },
-      { name: "재질·매체", en: "Material & media", rows: aggMat(list) },
-      { name: "보존처리 기법", en: "Treatment · 지원 유형 기준", rows: aggTech(list) }
+      { name: L("시대", "Period"), en: L("Period · 제작 연대 기준", "By earliest production date"), rows: aggEra(list), showNote: true },
+      { name: L("재질·매체", "Material & media"), en: L("Material & media", "Paper and audiovisual media"), rows: aggMat(list) },
+      { name: L("보존처리 기법", "Treatment"), en: L("Treatment · 지원 유형 기준", "By published support type"), rows: aggTech(list) }
     ];
     body.innerHTML = axes.map(distAxisHtml).join("");
     if (sub) {
       var p = condChips();
-      sub.textContent = p.length ? "현재 조건 " + list.length + "건 · " + p.join(" · ") + " · 전체 " + CASES.length + "건 중" : "전체 " + CASES.length + "건 · 필터·검색 조건 없음";
+      sub.textContent = p.length ? L("현재 조건 " + list.length + "건 · " + p.join(" · ") + " · 전체 " + CASES.length + "건 중", "Selected " + list.length + " · " + p.join(" · ") + " · of " + CASES.length + " total") : L("전체 " + CASES.length + "건 · 필터·검색 조건 없음", "All " + CASES.length + " cases · no filter or search");
     }
     if (sbtn) {
       sbtn.disabled = false;
-      sbtn.title = "현재 조건 " + list.length + "건의 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다";
+      sbtn.title = L("현재 조건 " + list.length + "건의 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다", "Download an A4 official-style Word (.doc) summary of the " + list.length + " filtered cases with period, material and treatment distributions (Korean document)");
     }
-    if (slab) slab.textContent = "📖 복원 사례 요약 보고서 (" + list.length + "건)";
+    if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (" + list.length + "건)", "📖 Case summary report (.doc, KO) (" + list.length + ")");
   }
   function condChips() {
     var p = [];
     if (state.q) p.push("‘" + state.q + "’");
-    if (state.year) p.push(state.year + "년");
-    if (state.cat !== "all") p.push(state.cat);
-    if (state.type !== "all") p.push(state.type);
+    if (state.year) p.push(L(state.year + "년", String(state.year)));
+    if (state.cat !== "all") p.push(catN(state.cat));
+    if (state.type !== "all") p.push(svcN(state.type));
     return p;
   }
 
@@ -2772,20 +2980,22 @@
     var fmt = DX_FORMATS[dxState.fmt] || DX_FORMATS[0];
     var picked = dxPicked();
     var rows = DX_PROCS.map(function (p) {
-      var base = 0, risk = "", notes = [];
+      var base = 0, risk = "", notes = [], notesEn = [], riskEn = "";
       picked.forEach(function (d) {
         var w = d.w[p.k] || 0;
         if (w > base) base = w;
         if (w < 0 && d.risk && d.risk[p.k]) risk = d.risk[p.k];
         if (d.notes && d.notes[p.k]) notes.push(d.notes[p.k]);
+        if (w < 0 && d.risk && d.risk[p.k] && EN && EN.dxDmg && EN.dxDmg[d.k] && EN.dxDmg[d.k].risk) riskEn = EN.dxDmg[d.k].risk[p.k] || "";
+        if (d.notes && d.notes[p.k] && EN && EN.dxDmg && EN.dxDmg[d.k] && EN.dxDmg[d.k].notes) notesEn.push(EN.dxDmg[d.k].notes[p.k] || d.notes[p.k]);
       });
-      if (!picked.length) base = 0;
+      if (!picked.length) { base = 0; notesEn = []; }
       if (fmt.fnote && fmt.fnote[p.k]) notes = [fmt.fnote[p.k]];
       var strong = picked.filter(function (d) { return (d.w[p.k] || 0) >= 2; }).length;
       var score = base + (fmt.mod[p.k] || 0);
       if (base > 0 && strong >= 2 && (fmt.mod[p.k] || 0) >= 0) score += 1;
       score = Math.max(-3, Math.min(4, score));
-      return { p: p, score: score, lv: dxLevel(score), risk: risk, notes: notes };
+      return { p: p, score: score, lv: dxLevel(score), risk: risk, notes: notes, notesEn: notesEn, riskEn: riskEn };
     });
     var included = rows.filter(function (r) { return r.score > 0; });
     var excluded = rows.filter(function (r) { return r.score <= 0; });
@@ -2816,7 +3026,16 @@
     if (!v || isNaN(v)) v = 100;
     return Math.max(50, Math.min(200, Math.round(v)));
   }
-  function dxRange(lo, hi) { return dxNum(Math.round(lo / 1000) * 1000) + "–" + dxNum(Math.round(hi / 1000) * 1000) + "원"; }
+  function dxRange(lo, hi) {
+    var a = dxNum(Math.round(lo / 1000) * 1000), b = dxNum(Math.round(hi / 1000) * 1000);
+    return LANG === "en" ? "₩" + a + "–" + b : a + "–" + b + "원";
+  }
+  function unitN(u, q) {
+    if (LANG !== "en") return u;
+    var m = { "매": ["sheet", "sheets"], "면": ["image", "images"], "점": ["item", "items"] }[u];
+    return m ? m[Number(q) > 1 ? 1 : 0] : u;
+  }
+  function dxWon(n) { return LANG === "en" ? "₩" + dxNum(Math.round(n)) : dxNum(Math.round(n)) + "원"; }
   function dxBudget(c) {
     var per = c.period;
     var qty = per.qty;
@@ -2861,53 +3080,55 @@
     };
   }
   function bdMoneyShort(n) {
+    if (LANG === "en") return "₩" + dxNum(Math.round(n / 1000) * 1000);
     if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, "") + "억";
     return dxNum(Math.round(n / 10000)) + "만";
   }
   function bdHeadline(b) {
+    if (LANG === "en") return "Total " + dxNum(b.totalMd.toFixed(1)) + " man-days · approx. " + bdMoneyShort(b.totLo) + "–" + dxNum(Math.round(b.totHi / 1000) * 1000);
     return "총 " + dxNum(b.totalMd.toFixed(1)) + "인일 · 약 " + bdMoneyShort(b.totLo) + "–" + bdMoneyShort(b.totHi) + "원";
   }
   function bdLaborHtml(b) {
-    var h = '<table class="bd" id="bdTable"><thead><tr><th>단계 · 공정</th><th class="num">인일</th><th class="num">인건비 (원)</th></tr></thead><tbody>';
-    h += '<tr><th>상태 조사·기록<small>손상 지도 · 처리 전 촬영 · 시료 시험</small></th><td class="num">' + b.survey.toFixed(1) + '</td><td class="num">' + dxNum(b.survey * b.rate) + '</td></tr>';
+    var h = '<table class="bd" id="bdTable"><thead><tr><th>' + L("단계 · 공정", "Step · process") + '</th><th class="num">' + L("인일", "Man-days") + '</th><th class="num">' + L("인건비 (원)", "Labour (KRW)") + '</th></tr></thead><tbody>';
+    h += '<tr><th>' + L("상태 조사·기록", "Condition survey & documentation") + '<small>' + L("손상 지도 · 처리 전 촬영 · 시료 시험", "Damage map · pre-treatment capture · sample tests") + '</small></th><td class="num">' + b.survey.toFixed(1) + '</td><td class="num">' + dxNum(b.survey * b.rate) + '</td></tr>';
     b.rows.forEach(function (r) {
-      h += '<tr><th>' + esc(r.k) + '<small>본처리 배분 ' + Math.round(r.share * 100) + '%</small></th><td class="num">' + r.md.toFixed(1) + '</td><td class="num">' + dxNum(r.labor) + '</td></tr>';
+      h += '<tr><th>' + esc(LANG === "en" && EN.dxProc[r.k] ? (EN.dxProc[r.k].en || r.k) : r.k) + '<small>' + L("본처리 배분 " + Math.round(r.share * 100) + "%", Math.round(r.share * 100) + "% of treatment") + '</small></th><td class="num">' + r.md.toFixed(1) + '</td><td class="num">' + dxNum(r.labor) + '</td></tr>';
     });
-    h += '<tr><th>건조·검수<small>압착 건조 · 처리 후 촬영 · 품질 검수</small></th><td class="num">' + b.dry.toFixed(1) + '</td><td class="num">' + dxNum(b.dry * b.rate) + '</td></tr>';
-    h += '<tr class="sum"><th>합계</th><td class="num">' + dxNum(b.totalMd.toFixed(1)) + '</td><td class="num">' + dxNum(b.labor) + '</td></tr>';
+    h += '<tr><th>' + L("건조·검수", "Drying & inspection") + '<small>' + L("압착 건조 · 처리 후 촬영 · 품질 검수", "Pressed drying · post-treatment capture · quality check") + '</small></th><td class="num">' + b.dry.toFixed(1) + '</td><td class="num">' + dxNum(b.dry * b.rate) + '</td></tr>';
+    h += '<tr class="sum"><th>' + L("합계", "Total") + '</th><td class="num">' + dxNum(b.totalMd.toFixed(1)) + '</td><td class="num">' + dxNum(b.labor) + '</td></tr>';
     return h + '</tbody></table>';
   }
   function bdMatHtml(b) {
-    var h = '<table class="bd" id="bdMat"><thead><tr><th>품목</th><th class="num">물량</th><th class="num">단가 (원)</th><th class="num">금액 (원, 참고)</th></tr></thead><tbody>';
+    var h = '<table class="bd" id="bdMat"><thead><tr><th>' + L("품목", "Item") + '</th><th class="num">' + L("물량", "Quantity") + '</th><th class="num">' + L("단가 (원)", "Unit price (KRW)") + '</th><th class="num">' + L("금액 (원, 참고)", "Amount (KRW, ref.)") + '</th></tr></thead><tbody>';
     b.rows.forEach(function (r) {
-      h += '<tr><th>' + esc(r.k) + '<small>' + esc(r.item) + '</small></th><td class="num">' + dxNum(r.qty) + esc(r.unit) + '</td><td class="num">' + dxNum(r.uLo) + '–' + dxNum(r.uHi) + '</td><td class="num">' + dxNum(r.matLo) + '–' + dxNum(r.matHi) + '</td></tr>';
+      h += '<tr><th>' + esc(LANG === "en" && EN.dxProc[r.k] ? (EN.dxProc[r.k].en || r.k) : r.k) + '<small>' + esc(LANG === "en" && EN.dxMat && EN.dxMat[r.k] ? EN.dxMat[r.k] : r.item) + '</small></th><td class="num">' + dxNum(r.qty) + (LANG === "en" ? " " : "") + esc(unitN(r.unit, r.qty)) + '</td><td class="num">' + dxNum(r.uLo) + '–' + dxNum(r.uHi) + '</td><td class="num">' + dxNum(r.matLo) + '–' + dxNum(r.matHi) + '</td></tr>';
     });
-    h += '<tr><th>보존 용기·포장<small>' + esc(b.store.item) + '</small></th><td class="num">' + dxNum(b.store.qty) + esc(b.store.unit) + '</td><td class="num">' + dxNum(b.store.lo) + '–' + dxNum(b.store.hi) + '</td><td class="num">' + dxNum(b.store.amtLo) + '–' + dxNum(b.store.amtHi) + '</td></tr>';
-    h += '<tr class="sum"><th>합계</th><td class="num"></td><td class="num"></td><td class="num">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>';
+    h += '<tr><th>' + L("보존 용기·포장", "Storage container & packing") + '<small>' + esc(LANG === "en" && EN.dxStoreItem ? EN.dxStoreItem : b.store.item) + '</small></th><td class="num">' + dxNum(b.store.qty) + (LANG === "en" ? " " : "") + esc(unitN(b.store.unit, b.store.qty)) + '</td><td class="num">' + dxNum(b.store.lo) + '–' + dxNum(b.store.hi) + '</td><td class="num">' + dxNum(b.store.amtLo) + '–' + dxNum(b.store.amtHi) + '</td></tr>';
+    h += '<tr class="sum"><th>' + L("합계", "Total") + '</th><td class="num"></td><td class="num"></td><td class="num">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>';
     return h + '</tbody></table>';
   }
   function bdSumHtml(b) {
     return '<div class="bd-sum">' +
-      '<div class="row"><span>인건비 · ' + dxNum(b.totalMd.toFixed(1)) + '인일 × ' + dxNum(b.rate) + '원</span><b>' + dxNum(b.labor) + '원</b></div>' +
-      '<div class="row"><span>재료·장비·포장비</span><b>' + dxRange(b.matAllLo, b.matAllHi) + '</b></div>' +
-      '<div class="row"><span>부대비 · 직접비의 8–12% (포장·운송·보험·일반관리)</span><b>' + dxRange(b.ohLo, b.ohHi) + '</b></div>' +
-      '<div class="row tot"><span>합계 (부가세 별도)</span><b>' + dxRange(b.totLo, b.totHi) + '</b></div>' +
-      '<div class="row vat"><span>2025년 조사인력 기준단가 167,758–281,642원/일을 참고 범위로 표시 · 공식 원가계산 아님</span></div>' +
+      '<div class="row"><span>' + L("인건비 · " + dxNum(b.totalMd.toFixed(1)) + "인일 × " + dxNum(b.rate) + "원", "Labour · " + dxNum(b.totalMd.toFixed(1)) + " man-days × ₩" + dxNum(b.rate)) + '</span><b>' + dxWon(b.labor) + '</b></div>' +
+      '<div class="row"><span>' + L("재료·장비·포장비", "Materials, equipment & packing") + '</span><b>' + dxRange(b.matAllLo, b.matAllHi) + '</b></div>' +
+      '<div class="row"><span>' + L("부대비 · 직접비의 8–12% (포장·운송·보험·일반관리)", "Overheads · 8–12% of direct cost (packing, transport, insurance, administration)") + '</span><b>' + dxRange(b.ohLo, b.ohHi) + '</b></div>' +
+      '<div class="row tot"><span>' + L("합계 (부가세 별도)", "Total (VAT excluded)") + '</span><b>' + dxRange(b.totLo, b.totHi) + '</b></div>' +
+      '<div class="row vat"><span>' + L("2025년 조사인력 기준단가 167,758–281,642원/일을 참고 범위로 표시 · 공식 원가계산 아님", "Shown against the 2025 surveyor reference rate of ₩167,758–281,642 per day · not an official cost calculation") + '</span></div>' +
       '</div>';
   }
   function bdBlockHtml(c) {
     var b = dxBudget(c);
     return '<div class="dx-budget" id="dxBudget">' +
-      '<div class="bd-head"><h4>💰 예산·공수 산출</h4><span id="bdHead">' + esc(bdHeadline(b)) + '</span></div>' +
+      '<div class="bd-head"><h4>' + L("💰 예산·공수 산출", "💰 Budget & labour") + '</h4><span id="bdHead">' + esc(bdHeadline(b)) + '</span></div>' +
       '<div class="bd-rate">' +
-      '<span class="bd-f"><label for="dxRate">1인일 노임 (원)</label>' +
-      '<input class="dx-input bd-input" id="dxRate" type="number" min="50000" max="1000000" step="10000" inputmode="numeric" value="' + b.rate + '" aria-label="1인일 노임 단가"></span>' +
-      '<span class="bd-f"><label for="dxMatPct">재료 단가 (%)</label>' +
-      '<input class="dx-input bd-input bd-input-sm" id="dxMatPct" type="number" min="50" max="200" step="5" inputmode="numeric" value="' + b.pct + '" aria-label="재료·장비 단가 보정 비율"></span>' +
-      '<span class="u">기본 230,000원 · 재료 단가는 참고 구간 대비 100%가 기준입니다.</span></div>' +
-      '<p class="bd-cap">1. 공수·인건비</p><div class="bd-scroll">' + bdLaborHtml(b) + '</div>' +
-      '<p class="bd-cap">2. 품목별 재료·장비비</p><div class="bd-scroll">' + bdMatHtml(b) + '</div>' +
-      '<p class="bd-hint" id="bdHint">표를 좌우로 밀면 금액까지 볼 수 있습니다.</p>' +
+      '<span class="bd-f"><label for="dxRate">' + L("1인일 노임 (원)", "Daily rate (KRW)") + '</label>' +
+      '<input class="dx-input bd-input" id="dxRate" type="number" min="50000" max="1000000" step="10000" inputmode="numeric" value="' + b.rate + '" aria-label="' + L("1인일 노임 단가", "Daily labour rate") + '"></span>' +
+      '<span class="bd-f"><label for="dxMatPct">' + L("재료 단가 (%)", "Material price (%)") + '</label>' +
+      '<input class="dx-input bd-input bd-input-sm" id="dxMatPct" type="number" min="50" max="200" step="5" inputmode="numeric" value="' + b.pct + '" aria-label="' + L("재료·장비 단가 보정 비율", "Material and equipment price adjustment") + '"></span>' +
+      '<span class="u">' + L("기본 230,000원 · 재료 단가는 참고 구간 대비 100%가 기준입니다.", "Default ₩230,000 · material prices are indexed to 100% of the reference range.") + '</span></div>' +
+      '<p class="bd-cap">' + L("1. 공수·인건비", "1. Labour and man-days") + '</p><div class="bd-scroll">' + bdLaborHtml(b) + '</div>' +
+      '<p class="bd-cap">' + L("2. 품목별 재료·장비비", "2. Materials and equipment by item") + '</p><div class="bd-scroll">' + bdMatHtml(b) + '</div>' +
+      '<p class="bd-hint" id="bdHint">' + L("표를 좌우로 밀면 금액까지 볼 수 있습니다.", "Swipe the table sideways to see the amounts.") + '</p>' +
       '<div id="bdSum">' + bdSumHtml(b) + '</div>' +
       '</div>';
   }
@@ -2944,6 +3165,16 @@
     });
   }
 
+  function dxLv(lv) { return { "필수": "Required", "권장": "Recommended", "조건부": "Conditional", "제외": "Not included" }[lv.t] || lv.t; }
+  function dxGrade(v) { return L(v, { "상": "High", "중": "Medium", "하": "Low" }[v] || v); }
+  function dxSched(c) {
+    if (LANG !== "en") return c.sched;
+    return dxState.urgency === "긴급"
+      ? { t: "D+0–1 day", s: "Emergency stabilisation, main treatment within a week" }
+      : dxState.urgency === "보통"
+        ? { t: "Within D+14", s: "Condition survey within 2 weeks, treatment within 3 months" }
+        : { t: "Within D+90", s: "Include in the annual conservation plan · manage the environment before treatment" };
+  }
   function dxRender() {
     var res = $("dxResult");
     if (!res) return;
@@ -2951,22 +3182,30 @@
     var c = dxCompute();
     var fmt = c.fmt;
     var picked = c.picked;
+    var fe = (LANG === "en" && EN && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var fmtName = fe ? fe.k : fmt.k;
+    var docName = L("📄 시방서·진단서 (.doc)", "📄 Specification (.doc, KO)");
+    var budName = L("📑 예산 내역서 (.doc)", "📑 Budget (.doc, KO)");
+    var ckName = L("📋 검수 체크리스트 (.doc)", "📋 Checklist (.doc, KO)");
+    var mnName = L("📘 사후관리 매뉴얼 (.doc)", "📘 Manual (.doc, KO)");
     if (!picked.length) {
-      res.innerHTML = '<div class="dx-res-head"><h3>진단 결과</h3><span class="dx-badge">선택 대기</span></div>' +
-        '<p class="dx-wait">훼손 유형을 하나 이상 선택하면 권장 복원 공정과 예상 기간, 공정별 공수와 예산까지 산출됩니다. 같은 손상이라도 형태에 따라 다른 공정이 권장됩니다 — 예를 들어 사진의 황변에는 탈산 대신 저습 보관과 디지털화를 권합니다.</p>' +
-        '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
-        '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>📄 시방서·진단서 (.doc)</button>' +
-        '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>📑 예산 내역서 (.doc)</button>' +
-        '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>📋 검수 체크리스트 (.doc)</button>' +
-        '<button class="btn btn-solid" type="button" id="dxManualBtn" disabled>📘 사후관리 매뉴얼 (.doc)</button></div>' +
-        '<p class="pc-cap" id="dxLive" aria-live="polite">훼손 유형을 선택하면 진단 결과가 표시됩니다.</p>';
+      res.innerHTML = '<div class="dx-res-head"><h3>' + L("진단 결과", "Diagnosis result") + '</h3><span class="dx-badge">' + L("선택 대기", "Waiting for input") + '</span></div>' +
+        '<p class="dx-wait">' + L("훼손 유형을 하나 이상 선택하면 권장 복원 공정과 예상 기간, 공정별 공수와 예산까지 산출됩니다. 같은 손상이라도 형태에 따라 다른 공정이 권장됩니다 — 예를 들어 사진의 황변에는 탈산 대신 저습 보관과 디지털화를 권합니다.", "Select at least one damage type to calculate the recommended treatment steps, estimated duration, per-process labour and a budget. The same damage suggests different steps by format — for yellowing in a photograph, for example, low-humidity storage and digitization are recommended instead of deacidification.") + '</p>' +
+        '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">' + L("선택 초기화", "Clear selection") + '</button>' +
+        '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>' + docName + '</button>' +
+        '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>' + budName + '</button>' +
+        '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>' + ckName + '</button>' +
+        '<button class="btn btn-solid" type="button" id="dxManualBtn" disabled>' + mnName + '</button></div>' +
+        '<p class="pc-cap" id="dxLive" aria-live="polite">' + L("훼손 유형을 선택하면 진단 결과가 표시됩니다.", "Select a damage type to see the diagnosis.") + '</p>';
       return;
     }
     var procsHtml = c.included.map(function (r, i) {
-      var note = r.risk || r.notes[0] || r.p.base;
+      var note = LANG === "en"
+        ? (r.riskEn || (r.notesEn && r.notesEn[0]) || (EN.dxProc && EN.dxProc[r.p.k] ? EN.dxProc[r.p.k].base : r.p.base))
+        : (r.risk || r.notes[0] || r.p.base);
       return '<li class="dx-proc ' + r.lv.c + '"><span class="no" aria-hidden="true">' + (i + 1) + '</span>' +
-        '<div><b>' + esc(r.p.k) + '</b><p>' + esc(note) + '</p></div>' +
-        '<span class="lv">' + r.lv.t + '</span></li>';
+        '<div><b>' + esc(LANG === "en" ? r.p.en : r.p.k) + '</b><p>' + esc(note) + '</p></div>' +
+        '<span class="lv">' + esc(dxLv(r.lv)) + '</span></li>';
     }).join("");
     var cautions = [];
     var inc = {};
@@ -2977,54 +3216,67 @@
         if (cautions.indexOf(x.s) === -1) cautions.push(x.s);
       });
     }
-    addCaut(fmt.cautions);
-    picked.forEach(function (d) { addCaut(d.cautions); });
-    var env = fmt.env.slice(0, 3).map(function (e) { return '<b>' + esc(e[0]) + '</b> ' + esc(e[1]); }).join(' · ');
+    addCaut(fe ? fe.cautions : fmt.cautions);
+    picked.forEach(function (d) {
+      var de = (LANG === "en" && EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k] : null;
+      addCaut(de ? de.cautions : d.cautions);
+    });
+    var envRows = fe ? fe.env : fmt.env;
+    var env = envRows.slice(0, 3).map(function (e) { return '<b>' + esc(e[0]) + '</b> ' + esc(e[1]); }).join(' · ');
     var offNote = "";
     if (fmt.k === "사진" && c.excluded.some(function (r) { return r.p.k === "탈산"; })) {
-      offNote = " 사진 유제에는 탈산을 적용하지 않고 산성 마운트·봉투만 무산성으로 교체합니다.";
+      offNote = L(" 사진 유제에는 탈산을 적용하지 않고 산성 마운트·봉투만 무산성으로 교체합니다.", " Deacidification is not applied to photographic emulsion; only acidic mounts and sleeves are replaced with acid-free materials.");
     }
     var per = c.period;
-    var perLabel = per.hi > 730 ? "약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년" : "약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일";
-    res.innerHTML = '<div class="dx-res-head"><h3>진단 결과</h3><span class="dx-badge">' + esc(fmt.icon + ' ' + fmt.k) + ' · ' + picked.length + '종</span></div>' +
+    var perLabel = per.hi > 730
+      ? L("약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년", "approx. " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + " years")
+      : L("약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일", "approx. " + dxNum(per.lo) + "–" + dxNum(per.hi) + " days");
+    var sched = dxSched(c);
+    res.innerHTML = '<div class="dx-res-head"><h3>' + L("진단 결과", "Diagnosis result") + '</h3><span class="dx-badge">' + esc(fmt.icon + ' ' + fmtName) + ' · ' + L(picked.length + '종', picked.length + (picked.length === 1 ? ' type' : ' types')) + '</span></div>' +
       '<ol class="dx-procs">' + procsHtml + '</ol>' +
-      (c.excluded.length ? '<p class="dx-off">적용하지 않음: ' + c.excluded.map(function (r) { return esc(r.p.k); }).join(' · ') + ' — 이번 손상·형태 조합에서는 권장하지 않습니다.' + offNote + '</p>' : '') +
-      '<div class="dx-period"><div><span class="k">예상 작업 기간 · 1인 기준</span><b>' + perLabel + '</b>' +
-      '<small>본처리 ' + dxNum(per.workDays) + '일 + 조사·건조·검수 ' + (per.survey + per.dry) + '일 · 1일 6시간 기준</small></div>' +
-      '<div class="urg"><span class="k">착수 권고</span><b>' + esc(c.sched.t) + '</b><span>' + esc(c.sched.s) + '</span></div></div>' +
-      '<div class="dx-block"><h4>지금 해야 할 첫 조치</h4><ul class="dx-list">' + picked.map(function (d) {
-        return '<li>' + esc(d.first) + '</li>';
+      (c.excluded.length ? '<p class="dx-off">' + L("적용하지 않음: ", "Not applied: ") + c.excluded.map(function (r) { return esc(LANG === "en" ? r.p.en : r.p.k); }).join(' · ') + L(" — 이번 손상·형태 조합에서는 권장하지 않습니다.", " — not recommended for this combination of damage and format.") + offNote + '</p>' : '') +
+      '<div class="dx-period"><div><span class="k">' + L("예상 작업 기간 · 1인 기준", "Duration · 1 conservator") + '</span><b>' + perLabel + '</b>' +
+      '<small>' + L("본처리 " + dxNum(per.workDays) + "일 + 조사·건조·검수 " + (per.survey + per.dry) + "일 · 1일 6시간 기준", "Treatment " + dxNum(per.workDays) + (per.workDays === 1 ? " day" : " days") + " + survey, drying and inspection " + (per.survey + per.dry) + " days · based on a 6-hour day") + '</small></div>' +
+      '<div class="urg"><span class="k">' + L("착수 권고", "Recommended start") + '</span><b>' + esc(sched.t) + '</b><span>' + esc(sched.s) + '</span></div></div>' +
+      '<div class="dx-block"><h4>' + L("지금 해야 할 첫 조치", "First steps now") + '</h4><ul class="dx-list">' + picked.map(function (d) {
+        var de = (LANG === "en" && EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k] : null;
+        return '<li>' + esc(de ? de.first : d.first) + '</li>';
       }).join('') + '</ul></div>' +
-      '<div class="dx-block"><h4>주의사항</h4><ul class="dx-list">' + cautions.slice(0, 5).map(function (s) {
+      '<div class="dx-block"><h4>' + L("주의사항", "Cautions") + '</h4><ul class="dx-list">' + cautions.slice(0, 5).map(function (s) {
         return '<li>' + esc(s) + '</li>';
       }).join('') + '</ul></div>' +
-      '<div class="dx-block" id="dxEnvBlock"><h4>보존 환경 · ' + esc(envOfFmt().k) + '</h4><p class="dx-env">' + env + ' · 전체 기준은 시방서에 수록됩니다.</p>' +
-      '<button class="btn btn-line btn-sm dx-envbtn" type="button" data-envsel="' + esc(envOfFmt().id) + '">🌡️ 보존환경 기준표 보기</button></div>' +
+      '<div class="dx-block" id="dxEnvBlock"><h4>' + L("보존 환경 · ", "Storage environment · ") + esc(LANG === "en" && EN.envStd && EN.envStd[envOfFmt().id] ? EN.envStd[envOfFmt().id].k : envOfFmt().k) + '</h4><p class="dx-env">' + env + ' · ' + L("전체 기준은 시방서에 수록됩니다.", "Full standards are included in the specification.") + '</p>' +
+      '<button class="btn btn-line btn-sm dx-envbtn" type="button" data-envsel="' + esc(envOfFmt().id) + '">' + L("🌡️ 보존환경 기준표 보기", "🌡️ View environment standards") + '</button></div>' +
       bdBlockHtml(c) +
-      '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">선택 초기화</button>' +
-      '<button class="btn btn-solid" type="button" id="dxDocBtn">📄 시방서·진단서 (.doc)</button>' +
-      '<button class="btn btn-solid" type="button" id="dxBudgetBtn">📑 예산 내역서 (.doc)</button>' +
-      '<button class="btn btn-solid" type="button" id="dxCheckBtn">📋 검수 체크리스트 (.doc)</button>' +
-      '<button class="btn btn-solid" type="button" id="dxManualBtn">📘 사후관리 매뉴얼 (.doc)</button></div>' +
-      '<p class="dx-note">종합 판정: 시급성 <b>' + c.grade + '</b> · 복원 난이도 <b>' + c.diff + '</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 들고, 보존과학 10항목·재료·환경·촬영 검수와 결재란은 검수 체크리스트(.doc)로 이어집니다. 복원 후 관리는 「사후관리 매뉴얼(.doc)」의 환경 기준표·30일 안정화·분기 점검표로 이어집니다.</p>' +
-      '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
+      '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">' + L("선택 초기화", "Clear selection") + '</button>' +
+      '<button class="btn btn-solid" type="button" id="dxDocBtn">' + docName + '</button>' +
+      '<button class="btn btn-solid" type="button" id="dxBudgetBtn">' + budName + '</button>' +
+      '<button class="btn btn-solid" type="button" id="dxCheckBtn">' + ckName + '</button>' +
+      '<button class="btn btn-solid" type="button" id="dxManualBtn">' + mnName + '</button></div>' +
+      '<p class="dx-note">' + L("종합 판정: 시급성 <b>" + c.grade + "</b> · 복원 난이도 <b>" + c.diff + "</b>. 이 값과 전체 주의사항·환경 기준·확인란이 시방서(.doc)에, 공수·품목별 산출과 합계·확인란이 예산 내역서(.doc)에 들고, 보존과학 10항목·재료·환경·촬영 검수와 결재란은 검수 체크리스트(.doc)로 이어집니다. 복원 후 관리는 「사후관리 매뉴얼(.doc)」의 환경 기준표·30일 안정화·분기 점검표로 이어집니다.", "Overall: urgency <b>" + dxGrade(c.grade) + "</b> · treatment difficulty <b>" + dxGrade(c.diff) + "</b>. These values, the full cautions, environment standards and sign-off are in the specification (.doc); labour, itemised quantities, totals and sign-off are in the budget breakdown (.doc); ten conservation checks, materials, environment and photography checks and an approval block continue in the checklist (.doc). Post-treatment care continues in the preservation manual (.doc) with its environment table, 30-day stabilisation and quarterly inspection sheets.") + '</p>' +
+      '<p class="pc-cap" id="dxLive" aria-live="polite">' + esc(LANG === "en"
+        ? fmtName + ' · ' + picked.length + ' damage type(s) · ' + ({ "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency]) + ' · ' + per.qty + ' item(s). Recommended: ' + c.included.map(function (r) { return r.p.en; }).join(', ') + '. Estimated ' + per.lo + '–' + per.hi + ' days.'
+        : fmt.k + ' · 훼손 ' + picked.length + '종 · ' + dxState.urgency + ' · ' + per.qty + '점. 권장 공정 ' + c.included.map(function (r) { return r.p.k; }).join(', ') + '. 예상 기간 약 ' + per.lo + '~' + per.hi + '일.') + '</p>';
     bdFit();
+    if (typeof renderPkg === "function") renderPkg();
   }
 
   function dxFmtChips() {
     var wrap = $("dxFmts");
     if (!wrap) return;
     wrap.innerHTML = DX_FORMATS.map(function (f, i) {
+      var fe = (LANG === "en" && EN.dxFmt && EN.dxFmt[f.k]) ? EN.dxFmt[f.k] : null;
       return '<button type="button" class="dx-chip" role="radio" data-fmt="' + i + '" aria-checked="' + (dxState.fmt === i ? "true" : "false") + '">' +
-        '<span class="ic" aria-hidden="true">' + f.icon + '</span><span class="tx"><b>' + esc(f.k) + '</b><small>' + esc(f.sub) + '</small></span></button>';
+        '<span class="ic" aria-hidden="true">' + f.icon + '</span><span class="tx"><b>' + esc(fe ? fe.k : f.k) + '</b><small>' + esc(fe ? fe.sub : f.sub) + '</small></span></button>';
     }).join("");
   }
   function dxDmgChips() {
     var wrap = $("dxDmgs");
     if (!wrap) return;
     wrap.innerHTML = DX_DMG.map(function (d) {
+      var de = (LANG === "en" && EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k] : null;
       return '<button type="button" class="dx-chip" role="checkbox" data-dmg="' + esc(d.k) + '" aria-checked="' + (dxState.dmg[d.k] ? "true" : "false") + '">' +
-        '<span class="ic" aria-hidden="true">' + d.icon + '</span><span class="tx"><b>' + esc(d.k) + '</b><small>' + esc(d.sign) + '</small></span></button>';
+        '<span class="ic" aria-hidden="true">' + d.icon + '</span><span class="tx"><b>' + esc(de ? de.k : d.k) + '</b><small>' + esc(de ? de.sign : d.sign) + '</small></span></button>';
     }).join("");
   }
   function dxReset() {
@@ -3104,24 +3356,28 @@
   /* ---------- 재질별 보존환경 기준 패널 ---------- */
   var envState = { key: "hanji" };
   function envCardHtml(e) {
-    return '<div class="envp-title"><h4>' + e.icon + ' ' + esc(e.k) + '</h4><span>' + esc(e.sub) + '</span></div>' +
-      '<p class="envp-lede">' + esc(e.lede) + '</p>' +
-      '<div class="envp-tw"><table class="envt"><tbody>' +
-      e.rows.map(function (r) {
+    var ee = (LANG === "en" && EN.envStd && EN.envStd[e.id]) ? EN.envStd[e.id] : null;
+    var title = ee ? ee.k : e.k, sub = ee ? ee.sub : e.sub, lede = ee ? ee.lede : e.lede;
+    var rows = ee ? ee.rows : e.rows, cautions = ee ? ee.cautions : e.cautions;
+    return '<div class="envp-title"><h4>' + e.icon + ' ' + esc(title) + '</h4><span>' + esc(sub) + '</span></div>' +
+      '<p class="envp-lede">' + esc(lede) + '</p>' +
+      '<div class="envp-tw"><table class="envt"><caption class="pc-cap">' + esc(title) + ' — ' + L("보존환경 기준", "preservation environment standards") + '</caption><tbody>' +
+      rows.map(function (r) {
         return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
       }).join("") +
       '</tbody></table></div>' +
-      '<div class="envp-cau"><h5>이 재질에서 특히 조심할 것</h5><ul>' +
-      e.cautions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") +
+      '<div class="envp-cau"><h5>' + L("이 재질에서 특히 조심할 것", "What to watch in this material") + '</h5><ul>' +
+      cautions.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") +
       '</ul></div>' +
-      '<p class="dx-note">※ 일반 권고 범위입니다. 기관의 보존규정과 유물 상태에 따른 전문가 판단이 우선하며, 측정값은 같은 지점·같은 측정기로 기록합니다.</p>';
+      '<p class="dx-note">' + L("※ 일반 권고 범위입니다. 기관의 보존규정과 유물 상태에 따른 전문가 판단이 우선하며, 측정값은 같은 지점·같은 측정기로 기록합니다.", "※ General recommended ranges. Institutional preservation rules and expert judgement based on the condition of the object take precedence; record readings at the same point with the same instrument.") + '</p>';
   }
   function envChipsHtml() {
     var wrap = $("envChips");
     if (!wrap) return;
     wrap.innerHTML = ENV_STD.map(function (e) {
+      var ee = (LANG === "en" && EN.envStd && EN.envStd[e.id]) ? EN.envStd[e.id] : null;
       return '<button type="button" class="envp-chip" role="radio" data-env="' + esc(e.id) + '" aria-checked="' + (envState.key === e.id ? "true" : "false") + '">' +
-        '<span class="ic" aria-hidden="true">' + e.icon + '</span><span>' + esc(e.k) + '</span></button>';
+        '<span class="ic" aria-hidden="true">' + e.icon + '</span><span>' + esc(ee ? ee.k : e.k) + '</span></button>';
     }).join("");
   }
   function renderEnvPanel() {
@@ -3129,6 +3385,7 @@
     if (!card) return;
     var e = envById(envState.key);
     card.innerHTML = envCardHtml(e);
+    envChipsHtml();
     Array.prototype.forEach.call(document.querySelectorAll("#envChips [data-env]"), function (b) {
       b.setAttribute("aria-checked", b.dataset.env === envState.key ? "true" : "false");
     });
@@ -3488,30 +3745,46 @@
   var cmpState = { mat: 0 };
   function cmpMat() { return CMP_MATS[cmpState.mat] || CMP_MATS[0]; }
   function cmpRange(lo, hi) {
+    if (LANG === "en") return "₩" + dxNum(lo) + "–" + dxNum(hi);
     if (lo % 10000 === 0 && hi % 10000 === 0) return (lo / 10000) + "–" + (hi / 10000) + "만원";
     return dxNum(lo) + "–" + dxNum(hi) + "원";
   }
   function cmpShort(lo, hi) {
+    if (LANG === "en") return "₩" + dxNum(lo) + "–" + dxNum(hi);
     if (lo % 10000 === 0 && hi % 10000 === 0) return (lo / 10000) + "–" + (hi / 10000) + "만";
     return dxNum(lo) + "–" + dxNum(hi) + "원";
   }
-  function cmpDays(c) { return c.dl + "–" + c.dh + "일"; }
+  function cmpDays(c) { return L(c.dl + "–" + c.dh + "일", c.dl + "–" + c.dh + (c.dh === 1 ? " day" : " days")); }
+  function cmpE(m) { return (LANG === "en" && EN.cmpMat && EN.cmpMat[m.id]) ? EN.cmpMat[m.id] : null; }
+  function cmpCell(m, k) {
+    var base = m.cells[k];
+    var e = cmpE(m);
+    var t = (e && e.cells) ? e.cells[k] : null;
+    if (!t || !base) return base;
+    return { m: t.m, p: t.p, n: t.n, lo: base.lo, hi: base.hi, dl: base.dl, dh: base.dh };
+  }
+  function cmpDmgName(k) { var d = dmgEn(k); return LANG === "en" && d ? d.k : k; }
+  function cmpDmgSign(k) {
+    for (var i = 0; i < CMP_DMG.length; i++) if (CMP_DMG[i].k === k) return (LANG === "en" && dmgEn(k)) ? dmgEn(k).sign : CMP_DMG[i].sign;
+    return "";
+  }
 
   function cmpChipsHtml() {
     var wrap = $("cmpChips");
     if (!wrap) return;
     wrap.innerHTML = CMP_MATS.map(function (m, i) {
+      var me = cmpE(m);
       return '<button type="button" class="envp-chip" role="radio" data-cmp="' + i + '" aria-checked="' + (i === cmpState.mat ? "true" : "false") + '">' +
-        '<span class="ic" aria-hidden="true">' + m.icon + '</span><span>' + esc(m.k) + '</span></button>';
+        '<span class="ic" aria-hidden="true">' + m.icon + '</span><span>' + esc(me ? me.k : m.k) + '</span></button>';
     }).join("");
   }
   function cmpTableHtml(m) {
     var h = '<colgroup><col style="width:15%"><col style="width:30%"><col style="width:16%"><col style="width:11%"><col style="width:28%"></colgroup>' +
-      '<thead><tr><th scope="col">훼손 유형</th><th scope="col">권장 복원 공법</th><th scope="col">예상 단가 <span>(1점)</span></th><th scope="col">소요 기간 <span>(1점)</span></th><th scope="col">발주 시 확인</th></tr></thead><tbody>';
+      '<thead><tr><th scope="col">' + L("훼손 유형", "Damage") + '</th><th scope="col">' + L("권장 복원 공법", "Recommended method") + '</th><th scope="col">' + L("예상 단가 <span>(1점)</span>", "Unit cost <span>(est., per item)</span>") + '</th><th scope="col">' + L("소요 기간 <span>(1점)</span>", "Lead time") + '</th><th scope="col">' + L("발주 시 확인", "Check before ordering") + '</th></tr></thead><tbody>';
     CMP_DMG.forEach(function (d) {
-      var c = m.cells[d.k];
+      var c = cmpCell(m, d.k);
       if (!c) return;
-      h += '<tr><td class="dg"><b><span class="di" aria-hidden="true">' + d.icon + '</span>' + esc(d.k) + '</b><small>' + esc(d.sign) + '</small></td>' +
+      h += '<tr><td class="dg"><b><span class="di" aria-hidden="true">' + d.icon + '</span>' + esc(cmpDmgName(d.k)) + '</b><small>' + esc(cmpDmgSign(d.k)) + '</small></td>' +
         '<td class="mn"><b>' + esc(c.m) + '</b><small>' + esc(c.p) + '</small></td>' +
         '<td class="pc"><span>' + cmpRange(c.lo, c.hi) + '</span></td>' +
         '<td class="du"><span>' + cmpDays(c) + '</span></td>' +
@@ -3521,13 +3794,14 @@
   }
   function cmpMatrixHtml() {
     var h = '<colgroup><col style="width:9%">' + CMP_MATS.map(function () { return '<col style="width:15.1%">'; }).join("") + '</colgroup>' +
-      '<thead><tr><th scope="col">훼손 유형</th>' + CMP_MATS.map(function (m) {
-        return '<th scope="col">' + m.icon + ' ' + esc(m.k) + '</th>';
+      '<thead><tr><th scope="col">' + L("훼손 유형", "Damage") + '</th>' + CMP_MATS.map(function (m) {
+        var me = cmpE(m);
+        return '<th scope="col">' + m.icon + ' ' + esc(me ? me.k : m.k) + '</th>';
       }).join("") + '</tr></thead><tbody>';
     CMP_DMG.forEach(function (d) {
-      h += '<tr><th scope="row">' + esc(d.k) + '</th>';
+      h += '<tr><th scope="row">' + esc(cmpDmgName(d.k)) + '</th>';
       CMP_MATS.forEach(function (m, i) {
-        var c = m.cells[d.k];
+        var c = cmpCell(m, d.k);
         h += '<td' + (i === cmpState.mat ? ' class="on"' : '') + '><b>' + esc(c.m) + '</b><span>' + cmpShort(c.lo, c.hi) + ' · ' + cmpDays(c) + '</span></td>';
       });
       h += '</tr>';
@@ -3536,16 +3810,18 @@
   }
   function renderCmp() {
     var m = cmpMat();
+    cmpChipsHtml();
+    var me = cmpE(m);
     var title = $("cmpTitle"), sub = $("cmpSub"), lede = $("cmpLede"), table = $("cmpTable");
     var first = $("cmpFirst"), note = $("cmpNote"), matrix = $("cmpMatrix");
-    if (title) title.innerHTML = m.icon + ' ' + esc(m.k);
-    if (sub) sub.textContent = m.sub;
-    if (lede) lede.textContent = m.lede;
+    if (title) title.innerHTML = m.icon + ' ' + esc(me ? me.k : m.k);
+    if (sub) sub.textContent = me ? me.sub : m.sub;
+    if (lede) lede.textContent = me ? me.lede : m.lede;
     if (table) table.innerHTML = cmpTableHtml(m);
-    if (first) first.innerHTML = m.first.map(function (f) {
+    if (first) first.innerHTML = (me ? me.first : m.first).map(function (f) {
       return '<li><b>' + esc(f.t) + '</b><span>' + esc(f.s) + '</span></li>';
     }).join("");
-    if (note) note.textContent = m.note;
+    if (note) note.textContent = me ? me.note : m.note;
     if (matrix) matrix.innerHTML = cmpMatrixHtml();
     if ($("cmpChips")) Array.prototype.forEach.call(document.querySelectorAll("#cmpChips [data-cmp]"), function (b) {
       b.setAttribute("aria-checked", Number(b.dataset.cmp) === cmpState.mat ? "true" : "false");
@@ -3554,6 +3830,7 @@
   function selectCmp(i) {
     cmpState.mat = Math.max(0, Math.min(CMP_MATS.length - 1, Number(i) || 0));
     renderCmp();
+    if (typeof renderPkg === "function") renderPkg();
   }
 
   /* ---------- 「복원 공법 비교 및 발주 실무 Q&amp;A」(.doc) — 로컬 생성 ---------- */
@@ -4673,45 +4950,387 @@
     downloadManualDoc(ctx, btn);
   }
 
+
+  /* ---------- 발주 준비 대시보드 · 통합 패키지 요약서 · 인쇄 미리보기 ---------- */
+  function pkgData(lang) {
+    var en = lang === "en";
+    var c = dxCompute();
+    var has = c.picked.length > 0;
+    var b = has ? dxBudget(c) : null;
+    var fmt = c.fmt;
+    var fe = (en && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var dmgNames = c.picked.map(function (d) { return (en && EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; });
+    var procNames = c.included.map(function (r) { return en ? r.p.en : r.p.k; });
+    var per = c.period;
+    var perText = !has ? "—" : (per.hi > 730
+      ? (en ? "approx. " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + " years" : "약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년")
+      : (en ? "approx. " + dxNum(per.lo) + "–" + dxNum(per.hi) + " days" : "약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일"));
+    var money = b ? (en ? "₩" + dxNum(b.totLo) + "–" + dxNum(b.totHi) : dxNum(b.totLo) + "–" + dxNum(b.totHi) + "원") : "—";
+    var m = cmpMat();
+    var me = (en && EN.cmpMat && EN.cmpMat[m.id]) ? EN.cmpMat[m.id] : null;
+    var envObj = envById(envState.key);
+    var ee = (en && EN.envStd && EN.envStd[envObj.id]) ? EN.envStd[envObj.id] : null;
+    var grade = function (v) { return en ? ({ "상": "High", "중": "Medium", "하": "Low" }[v] || v) : v; };
+    return {
+      en: en, has: has, c: c, b: b,
+      name: (dxState.name || "").trim() || (en ? "Not specified" : "미기재"),
+      fmtName: fe ? fe.k : fmt.k,
+      fmtSub: fe ? fe.sub : fmt.sub,
+      dmgText: dmgNames.length ? dmgNames.join(", ") : (en ? "Not selected" : "선택 없음"),
+      dmgCount: dmgNames.length,
+      qty: dxNum(Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1))),
+      urgency: en ? ({ "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency) : dxState.urgency,
+      procText: procNames.length ? procNames.join(" → ") : "—",
+      periodText: perText,
+      budgetText: money,
+      grade: grade(c.grade), diff: grade(c.diff),
+      matName: me ? me.k : m.k,
+      matSub: me ? me.sub : m.sub,
+      envName: ee ? ee.k : envObj.k,
+      envId: envObj.id,
+      lower: has ? (b ? b.totLo : 0) : 0,
+      upper: has ? (b ? b.totHi : 0) : 0
+    };
+  }
+
+  function pkgDocsModel(d) {
+    var ok = d.has ? "ok" : "need";
+    var stText = function (k) {
+      return k === "ok" ? L("준비됨", "Ready") : k === "need" ? L("진단 입력 필요", "Needs diagnosis") : L("언제든 생성", "Available now");
+    };
+    return [
+      { no: "01", code: "ARC-DX", stage: L("진단", "Diagnosis"), t: L("복원 처리 시방서·사전 진단서", "Treatment specification & diagnosis"), d: L("권장 공정·주의사항·환경 기준·확인란", "Recommended steps, cautions, environment standards and sign-off"), st: stText(ok), cls: ok, act: "spec" },
+      { no: "02", code: "ARC-BD", stage: L("예산", "Budget"), t: L("발주용 예산 산출 내역서", "Procurement budget breakdown"), d: L("공수·품목 단가·합계·부대비", "Man-days, item prices, totals and overheads"), st: stText(ok), cls: ok, act: "budget" },
+      { no: "03", code: "ARC-TM", stage: L("견적", "Quotation"), t: L("복원 공법 비교·발주 Q&A", "Method comparison & procurement Q&A"), d: L("6개 재질 36개 공법·Q&A 14문·견적 비교표", "36 methods across 6 materials, 14 Q&As and a quotation comparison"), st: stText("always") + " · " + L("선택 재질", "selected material"), cls: "always", act: "method" },
+      { no: "04", code: "ARC-CK", stage: L("착수·준공", "Start & completion"), t: L("복원 착수·준공 검수 체크리스트", "Start & completion inspection checklist"), d: L("보존과학 10항목·재료·환경·촬영·결재란", "10 conservation checks, materials, environment, photography and sign-off"), st: stText(ok), cls: ok, act: "check" },
+      { no: "05", code: "ARC-PM", stage: L("사후관리", "Aftercare"), t: L("복원 후 사후 보존관리 매뉴얼", "Post-treatment preservation manual"), d: L("환경 기준표·30일 안정화·분기 점검표·결재란", "Environment table, 30-day stabilisation, quarterly checks and sign-off"), st: stText("always") + " · " + d.envName, cls: "always", act: "manual" },
+      { no: "06", code: "ARC-PK", stage: L("총괄", "Overview"), t: L("통합 패키지 요약서", "Package summary"), d: L("문서 목록·발주 순서·확인 10항·결재란", "Document list, order, 10 checks and sign-off"), st: d.has ? stText("ok") : L("진단 전 초안", "Draft before diagnosis"), cls: d.has ? "ok" : "always", act: "package" }
+    ];
+  }
+
+  function renderPkg() {
+    var docsEl = $("pkgDocs"), basis = $("pkgBasis");
+    if (!docsEl || !basis) return;
+    if (typeof CMP_MATS === "undefined" || !CMP_MATS || !CMP_MATS.length) return;
+    var d = pkgData(LANG);
+    var baseHtml;
+    if (d.has) {
+      baseHtml = '<p class="pk-cap">' + L("현재 작업 기준", "Current basis") + '</p>' +
+        '<h3>🧾 ' + esc(d.name) + '</h3>' +
+        '<dl>' +
+          '<div><dt>' + L("형태", "Format") + '</dt><dd>' + esc(d.fmtName) + '</dd></div>' +
+          '<div><dt>' + L("훼손 유형", "Damage") + '</dt><dd>' + esc(d.dmgText) + ' <b>(' + L(d.dmgCount + "종", d.dmgCount + " types") + ')</b></dd></div>' +
+          '<div><dt>' + L("수량", "Quantity") + '</dt><dd>' + esc(d.qty) + L("점·매", " item(s) / sheet(s)") + ' · ' + esc(d.urgency) + '</dd></div>' +
+          '<div><dt>' + L("권장 공정", "Recommended") + '</dt><dd>' + esc(d.procText) + '</dd></div>' +
+          '<div><dt>' + L("예상 기간", "Duration") + '</dt><dd>' + esc(d.periodText) + '</dd></div>' +
+          '<div><dt>' + L("종합 판정", "Overall") + '</dt><dd>' + L("시급성 ", "Urgency ") + '<b>' + esc(d.grade) + '</b> · ' + L("난이도 ", "difficulty ") + '<b>' + esc(d.diff) + '</b></dd></div>' +
+          '<div><dt>' + L("공법 비교 재질", "Method material") + '</dt><dd>' + esc(d.matName) + '</dd></div>' +
+        '</dl>' +
+        '<div class="pk-tot"><span>' + L("예상 예산 범위 · 부가세 별도", "Estimated budget · VAT excluded")
+        + '</span><b>' + esc(d.budgetText) + '</b></div>';
+    } else {
+      baseHtml = '<p class="pk-cap">' + L("현재 작업 기준", "Current basis") + '</p>' +
+        '<h3>🧾 ' + L("아직 진단 전입니다", "No diagnosis yet") + '</h3>' +
+        '<p class="pk-empty">' + L("기록물명·형태·훼손 유형·수량을 사전 진단에 입력하면 시방서·예산 내역서·검수 체크리스트가 바로 준비됩니다. 공법 비교와 사후관리 매뉴얼은 지금 선택된 재질(" + d.matName + ")을 기준으로 언제든 만들 수 있습니다.", "Enter the record title, format, damage types and quantity in the diagnosis and the specification, budget and checklist become ready at once. The method comparison and preservation manual can be generated now for the selected material (" + d.matName + ").") + '</p>' +
+        '<a class="btn btn-line btn-sm" href="#diagnose">' + L("사전 진단 입력하기 →", "Go to the diagnosis →") + '</a>';
+    }
+    basis.innerHTML = baseHtml;
+
+    docsEl.innerHTML = pkgDocsModel(d).map(function (x) {
+      var disabled = (x.cls === "need") ? " disabled" : "";
+      var btn = '<button class="btn btn-solid btn-sm pkg-go" type="button" data-pkgact="' + x.act + '"' + disabled + ' title="' + (x.cls === "need" ? L("사전 진단을 먼저 입력하세요", "Enter a diagnosis first") : L("이 브라우저에서 .doc를 만들어 내려받습니다", "Generate and download the .doc in this browser")) + '">' + L("내려받기", "Download") + '</button>';
+      return '<div class="pkg-row"><span class="no">' + x.no + '</span>' +
+        '<div class="pd"><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><small>' + x.code + ' · ' + L("발주 단계 ", "stage ") + x.no + '/06</small></div>' +
+        '<div class="pkg-act"><span class="pkg-st ' + x.cls + '">' + esc(x.st) + '</span>' + btn + '</div></div>';
+    }).join("");
+  }
+
+  function pkgRow(label, value) {
+    return '<tr><th>' + esc(label) + '</th><td>' + esc(value) + '</td></tr>';
+  }
+
+  function pkgInfoRows(lang) {
+    var en = lang === "en";
+    var d = pkgData(lang);
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var rows = [
+      [en ? "Record title" : "기록물명", d.name],
+      [en ? "Format" : "형태", d.fmtName + (en ? "" : " (" + d.fmtSub + ")")],
+      [en ? "Damage types" : "훼손 유형", d.has ? d.dmgText + " (" + (en ? d.dmgCount + " types" : d.dmgCount + "종") + ")" : (en ? "Not selected" : "선택 없음")],
+      [en ? "Quantity" : "수량", d.qty + (en ? " item(s) / sheet(s)" : "점·매")],
+      [en ? "Urgency" : "긴급도", d.urgency],
+      [en ? "Recommended processes" : "권장 공정", d.procText],
+      [en ? "Estimated duration" : "예상 기간", d.periodText],
+      [en ? "Overall judgement" : "종합 판정", (en ? "Urgency " : "시급성 ") + d.grade + " · " + (en ? "difficulty " : "난이도 ") + d.diff],
+      [en ? "Estimated budget (VAT excl.)" : "예산 범위(부가세 별도)", d.budgetText],
+      [en ? "Method material" : "공법 비교 재질", d.matName],
+      [en ? "Preservation standard" : "보존환경 기준", d.envName]
+    ];
+    return { d: d, code: code, rows: rows, t: t };
+  }
+
+  function buildPackageDoc() {
+    var info = pkgInfoRows("ko");
+    var d = info.d;
+    var t = info.t, code = info.code;
+    var docNo = "ARC-PK-" + code;
+    var refs = "ARC-DX-" + code + " · ARC-BD-" + code + " · ARC-TM-" + code + " · ARC-CK-" + code + " · ARC-PM-" + code;
+    var dpart = t.date.split("-");
+    var dateKr = dpart[0] + "년 " + Number(dpart[1]) + "월 " + Number(dpart[2]) + "일";
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push('<title>기록물 복원 발주 패키지 요약서 · ' + esc(t.date) + '</title>');
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push('<style>' + DOC_CSS + '</style></head><body><div class="WordSection1">');
+    g.push('<div class="doc-top"><p class="agency">국가기록원 복원 사업 · 발주 준비 패키지</p>' +
+      '<p class="doc-title">기록물 복원 발주 패키지 요약서</p>' +
+      '<p class="doc-sub">사전 진단·시방서·예산·공법 비교·검수·사후관리를 한 부로 묶은 발주 준비 요약</p></div>');
+    g.push('<table class="t info"><tbody>' +
+      '<tr><th>문서번호</th><td class="c">' + docNo + '</td><th>작성일시</th><td class="c">' + esc(t.date) + ' ' + esc(t.time) + ' (KST)</td></tr>' +
+      '<tr><th>기준 문서</th><td colspan="3">' + refs + '</td></tr>' +
+      '<tr><th>작성 방식</th><td colspan="3">화면에서 입력한 사전 진단 값과 선택한 재질을 기준으로 브라우저 안에서 자동 작성. 외부 전송 없음.</td></tr>' +
+      '</tbody></table>');
+    g.push('<h2 class="sec">제1장 발주 개요</h2>');
+    if (!d.has) {
+      g.push('<p class="body" style="color:#8f2c22">사전 진단이 아직 입력되지 않았습니다. 이 요약서는 문서 목록과 발주 순서, 확인 항목만 담은 초안입니다. 진단을 입력한 뒤 다시 내려받으면 개요·예산·기간이 채워집니다.</p>');
+    }
+    g.push('<table class="t info"><tbody>');
+    info.rows.forEach(function (r) { g.push(pkgRow(r[0], r[1])); });
+    g.push('</tbody></table>');
+    g.push('<p class="muted">종합 판정은 입력한 긴급도·훼손 유형 수·형태 난이도를 합산한 화면 기준 값이며, 실제 발주 규모는 현장 상태 조사와 2곳 이상 견적으로 확정합니다.</p>');
+
+    g.push('<h2 class="sec">제2장 발주 문서 6종</h2>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:6%">연번</th><th style="width:16%">문서번호</th><th style="width:22%">문서명</th><th>담는 내용</th><th style="width:13%">발주 단계</th><th style="width:14%">생성 조건</th></tr></thead><tbody>');
+    var docs = [
+      ["1", "ARC-DX", "복원 처리 시방서·사전 진단서", "권장 공정·주의사항·환경 기준·확인란", "진단", d.has ? "생성 가능" : "진단 입력 후"],
+      ["2", "ARC-BD", "발주용 예산 산출 내역서", "공수·품목 단가·합계·부대비·확인란", "예산", d.has ? "생성 가능" : "진단 입력 후"],
+      ["3", "ARC-TM", "복원 공법 비교·발주 Q&A", "선택 재질 비교표·6개 재질 요약·Q&A 14문·견적 비교표", "견적", "언제든 생성"],
+      ["4", "ARC-CK", "복원 착수·준공 검수 체크리스트", "보존과학 10항목·재료·환경·촬영 검수·결재란", "착수·준공", d.has ? "생성 가능" : "진단 입력 후"],
+      ["5", "ARC-PM", "복원 후 사후 보존관리 매뉴얼", "환경 기준표·30일 안정화·분기 점검표·결재란", "사후관리", "언제든 생성"],
+      ["6", "ARC-PK", "통합 패키지 요약서(이 문서)", "문서 목록·발주 순서·확인 10항·결재란", "총괄", "언제든 생성"]
+    ];
+    docs.forEach(function (x) {
+      g.push('<tr><td class="c">' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td class="c">' + x[4] + '</td><td class="c">' + x[5] + '</td></tr>');
+    });
+    g.push('</tbody></table>');
+
+    g.push('<h2 class="sec">제3장 발주 순서</h2>');
+    g.push('<p class="body">다섯 문서는 같은 입력에서 나오므로, 아래 순서로 만들면 수치와 범위가 서로 어긋나지 않습니다.</p>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:7%">순서</th><th style="width:24%">단계</th><th>할 일과 남길 기록</th></tr></thead><tbody>' +
+      '<tr><td class="c">1</td><td>사전 진단·시방서</td><td>형태·훼손 유형·수량·긴급도를 입력하고 시방서(ARC-DX)를 내려받아 권장 공정과 주의사항을 현장 조사로 확인합니다.</td></tr>' +
+      '<tr><td class="c">2</td><td>예산 산출</td><td>같은 입력으로 예산 내역서(ARC-BD)를 만들어 공수·품목·합계를 확인하고, 기관 계약 기준에 맞게 노임·재료 단가를 조정합니다.</td></tr>' +
+      '<tr><td class="c">3</td><td>공법 비교·견적</td><td>공법 비교·발주 Q&amp;A(ARC-TM)의 재질별 표와 견적 비교표로 2곳 이상 견적을 같은 항목으로 받아 비교합니다.</td></tr>' +
+      '<tr><td class="c">4</td><td>착수·준공 검수</td><td>계약 후 착수 전 상태를 체크리스트(ARC-CK) 10항목으로 기록하고, 준공 시 같은 항목으로 확인합니다.</td></tr>' +
+      '<tr><td class="c">5</td><td>사후관리</td><td>납품 후 환경 기준표와 30일 안정화·분기 점검을 사후관리 매뉴얼(ARC-PM)에 기록합니다.</td></tr>' +
+      '</tbody></table>');
+
+    g.push('<h2 class="sec">제4장 발주 전 확인 10항</h2>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:8%">확인</th><th>항목</th><th class="c" style="width:8%">확인</th><th>항목</th></tr></thead><tbody>');
+    for (var i = 0; i < CMP_CHECK.length; i += 2) {
+      g.push('<tr><td class="c">☐</td><td>' + esc(CMP_CHECK[i]) + '</td><td class="c">' + (CMP_CHECK[i + 1] ? "☐" : "") + '</td><td>' + esc(CMP_CHECK[i + 1] || "") + '</td></tr>');
+    }
+    g.push('</tbody></table>');
+
+    g.push('<h2 class="sec">제5장 근거와 한계</h2>');
+    g.push('<p class="body">이 요약서와 다섯 문서는 국내 종이·사진 기록물 보존처리의 일반 절차와 공개 단가 구간을 참고한 사전 검토 자료입니다. 실제 처리 범위·순서·금액은 보존처리 전문가의 현장 상태 조사, 시료 시험, 2곳 이상 견적과 기관 계약 규정으로 확정해야 합니다. 예산은 공정별 인일(1인 1일 6시간)과 재료·장비의 참고 단가를 곱한 추정 범위이며, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니고 부가세는 별도입니다.</p>');
+    g.push('<p class="body">개인정보·기록물 정보는 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. 생성된 문서는 UTF-8(BOM) HTML 기반 .doc로, 워드에서 형식 확인 창이 뜨면 ‘예’를 누르면 열립니다.</p>');
+    g.push('<table class="t appr" style="margin-top:18pt"><thead><tr><th style="width:20%">구분</th><th>담당</th><th>검토</th><th>승인</th></tr></thead><tbody>' +
+      '<tr><th>소속·직위</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>성명</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>서명</th><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>일자</th><td class="c">' + dateKr + '</td><td class="c"></td><td class="c"></td></tr>' +
+      '</tbody></table>');
+    g.push('<p class="muted" style="margin-top:10pt">문서번호 ' + docNo + ' · 기준 문서 ' + refs + ' · 화면에서 자동 생성됨.</p>');
+    g.push('</div></body></html>');
+    return g.join("\n");
+  }
+
+  function downloadPackageDoc(btn) {
+    var html = buildPackageDoc();
+    if (!html) return;
+    var t = nowParts();
+    var fname = "기록물-복원-발주-패키지-요약서_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = L("🧾 내려받음 ✓", "🧾 Downloaded ✓");
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
+
+  function buildPkgPreview() {
+    var lang = LANG;
+    var en = lang === "en";
+    var info = pkgInfoRows(lang);
+    var d = info.d;
+    var docs = pkgDocsModel(d);
+    var pages = [];
+    pages.push('<article class="pkg-page">' +
+      '<p class="pp-agency">' + (en ? "National Archives of Korea · Restoration procurement package" : "국가기록원 복원 사업 · 발주 준비 패키지") + '</p>' +
+      '<h4>' + (en ? "Procurement package summary" : "기록물 복원 발주 패키지 요약서") + '</h4>' +
+      '<p class="pp-sub">' + (en ? "Diagnosis, specification, budget, method comparison, inspection and post-treatment care in one set" : "사전 진단·시방서·예산·공법 비교·검수·사후관리를 한 부로 묶은 발주 준비 요약") + '</p>' +
+      '<div class="pp-meta"><div><span>' + (en ? "Document no." : "문서번호") + '</span><b>ARC-PK-' + info.code + '</b></div>' +
+      '<div><span>' + (en ? "Created" : "작성일시") + '</span><b>' + info.t.date + ' ' + info.t.time + '</b></div></div>' +
+      '<h5>' + (en ? "1. Procurement overview" : "1. 발주 개요") + '</h5>' +
+      '<table><tbody>' + info.rows.map(function (r) { return '<tr><th style="width:32%">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join("") + '</tbody></table>' +
+      (d.has ? '' : '<p class="pp-note">' + (en ? "No diagnosis has been entered yet. This is a draft containing only the document list, order and checks." : "사전 진단이 아직 입력되지 않았습니다. 문서 목록과 발주 순서, 확인 항목만 담은 초안입니다.") + '</p>') +
+      '</article>');
+    pages.push('<article class="pkg-page">' +
+      '<p class="pp-agency">ARC-PK-' + info.code + '</p>' +
+      '<h5 style="margin-top:0">' + (en ? "2. The six procurement documents" : "2. 발주 문서 6종") + '</h5>' +
+      '<table><thead><tr><th class="c">' + (en ? "No." : "연번") + '</th><th>' + (en ? "Code" : "문서번호") + '</th><th>' + (en ? "Document" : "문서명") + '</th><th>' + (en ? "Contents" : "담는 내용") + '</th><th>' + (en ? "Stage" : "단계") + '</th></tr></thead><tbody>' +
+      docs.map(function (x) { return '<tr><td class="c">' + x.no + '</td><td>' + x.code + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.d) + '</td><td class="c">' + esc(x.stage) + '</td></tr>'; }).join("") +
+      '</tbody></table>' +
+      '<h5>' + (en ? "3. Order of issue" : "3. 발주 순서") + '</h5>' +
+      '<ol>' +
+      '<li><b>' + (en ? "Diagnosis and specification (ARC-DX)" : "사전 진단·시방서(ARC-DX)") + '</b> — ' + (en ? "enter format, damage, quantity and urgency; confirm the recommended steps by on-site survey." : "형태·훼손·수량·긴급도를 입력하고 권장 공정을 현장 조사로 확인합니다.") + '</li>' +
+      '<li><b>' + (en ? "Budget (ARC-BD)" : "예산 산출(ARC-BD)") + '</b> — ' + (en ? "check man-days, items and totals with the same inputs; adjust rates to the institution's rules." : "같은 입력으로 공수·품목·합계를 확인하고 기관 계약 기준에 맞게 조정합니다.") + '</li>' +
+      '<li><b>' + (en ? "Methods and quotations (ARC-TM)" : "공법 비교·견적(ARC-TM)") + '</b> — ' + (en ? "obtain at least two quotations on the same items and compare." : "2곳 이상 견적을 같은 항목으로 받아 비교합니다.") + '</li>' +
+      '<li><b>' + (en ? "Start and completion (ARC-CK)" : "착수·준공 검수(ARC-CK)") + '</b> — ' + (en ? "record condition before start and check the same items at completion." : "착수 전 상태를 10항목으로 기록하고 준공 시 같은 항목으로 확인합니다.") + '</li>' +
+      '<li><b>' + (en ? "Post-treatment care (ARC-PM)" : "사후관리(ARC-PM)") + '</b> — ' + (en ? "record environment, 30-day stabilisation and quarterly checks." : "환경 기준표와 30일 안정화·분기 점검을 기록합니다.") + '</li>' +
+      '</ol></article>');
+    pages.push('<article class="pkg-page">' +
+      '<p class="pp-agency">ARC-PK-' + info.code + '</p>' +
+      '<h5 style="margin-top:0">' + (en ? "4. Ten checks before ordering" : "4. 발주 전 확인 10항") + '</h5>' +
+      '<table><tbody>' + (en && EN.checklist ? EN.checklist : CMP_CHECK).map(function (c, i) { return '<tr><td class="c" style="width:8%">☐</td><td>' + (i + 1) + '. ' + esc(c) + '</td></tr>'; }).join("") + '</tbody></table>' +
+      '<p class="pp-note">' + (en ? "These checks follow the method comparison & procurement Q&A (.doc). The Word documents themselves are issued in Korean for domestic approval." : "확인 항목은 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」와 같은 기준입니다.") + '</p>' +
+      '<h5>' + (en ? "5. Basis and limits" : "5. 근거와 한계") + '</h5>' +
+      '<p class="pp-note">' + (en ? "This package is pre-review material based on general conservation practice in Korea and published price ranges. Actual scope, order and amount must be fixed by on-site survey, sample tests, at least two quotations and the institution's contract rules. The budget is an estimate from man-days (one person, six hours a day) and reference prices; it is not an official cost calculation, and VAT is separate." : "이 패키지는 국내 보존처리의 일반 절차와 공개 단가 구간을 참고한 사전 검토 자료입니다. 실제 처리 범위·순서·금액은 현장 상태 조사, 시료 시험, 2곳 이상 견적과 기관 계약 규정으로 확정해야 하며, 예산은 공정별 인일(1인 1일 6시간)과 참고 단가를 곱한 추정 범위로 공식 원가계산이 아니고 부가세는 별도입니다.") + '</p>' +
+      '<div class="pp-sign">' + (en ? "Approval — department / name / signature / date" : "결재 — 소속·직위 / 성명 / 서명 / 일자") + '</div>' +
+      '<p class="pp-note">' + (en ? "Generated in the browser; nothing is transmitted." : "브라우저 안에서 생성되었으며 외부로 전송되지 않습니다.") + '</p></article>');
+    return pages.join("");
+  }
+
+  var pkgLastFocus = null;
+  function openPkgPreview() {
+    var ov = $("pkgOverlay"), sheet = $("pkgSheet");
+    if (!ov || !sheet) return;
+    sheet.innerHTML = buildPkgPreview();
+    var no = $("pkgOverlayNo");
+    if (no) no.textContent = "ARC-PK-" + nowParts().stamp;
+    pkgLastFocus = document.activeElement;
+    ov.classList.add("open");
+    document.body.classList.add("pkg-lock");
+    var close = $("pkgCloseBtn");
+    if (close) close.focus();
+    if (typeof renderPkg === "function") renderPkg();
+  }
+  function closePkgPreview() {
+    var ov = $("pkgOverlay");
+    if (!ov) return;
+    ov.classList.remove("open");
+    document.body.classList.remove("pkg-lock");
+    if (pkgLastFocus && pkgLastFocus.focus) pkgLastFocus.focus();
+    pkgLastFocus = null;
+  }
+
+  function refreshBa() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ba-bar .ba-btn"), function (b) {
+      if (b.dataset.mode === "overlay") { b.textContent = L("겹쳐 보기", "Overlay"); b.title = L("복원 전후를 한 자리에 겹쳐서 봅니다", "Overlay before and after in one place"); }
+      else if (b.dataset.mode === "split") { b.textContent = L("나란히 보기", "Side by side"); b.title = L("복원 전과 후를 좌우에 나란히 놓고 봅니다", "Place before and after side by side"); }
+      else if (b.dataset.loupe) { b.textContent = L("🔍 돋보기", "🔍 Loupe"); b.title = L("이미지 위를 움직이면 2.6배 확대경이 그 자리를 따라갑니다", "Move over the image and a 2.6× loupe follows that spot"); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".ba-hint"), function (h) { h.textContent = L("2.6× 확대", "2.6× zoom"); });
+  }
+  function applyLang(lang, persist) {
+    LANG = (lang === "en" && EN) ? "en" : "ko";
+    document.documentElement.lang = LANG;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en]"), function (el) {
+      if (!el.hasAttribute("data-ko")) el.setAttribute("data-ko", el.innerHTML);
+      var v = LANG === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ko");
+      if (v != null) el.innerHTML = v;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en-aria]"), function (el) {
+      if (!el.hasAttribute("data-ko-aria")) el.setAttribute("data-ko-aria", el.getAttribute("aria-label") || "");
+      el.setAttribute("aria-label", LANG === "en" ? el.getAttribute("data-en-aria") : el.getAttribute("data-ko-aria"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en-ph]"), function (el) {
+      if (!el.hasAttribute("data-ko-ph")) el.setAttribute("data-ko-ph", el.getAttribute("placeholder") || "");
+      el.setAttribute("placeholder", LANG === "en" ? el.getAttribute("data-en-ph") : el.getAttribute("data-ko-ph"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en-alt]"), function (el) {
+      if (!el.hasAttribute("data-ko-alt")) el.setAttribute("data-ko-alt", el.getAttribute("alt") || "");
+      el.setAttribute("alt", LANG === "en" ? el.getAttribute("data-en-alt") : el.getAttribute("data-ko-alt"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lang-sw [data-lang]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.lang === LANG ? "true" : "false");
+    });
+    document.title = LANG === "en"
+      ? "Archives Restoration Korea — before/after, timeline, diagnosis, methods and procurement"
+      : TITLE_KO;
+    if (persist) {
+      try { localStorage.setItem("ark-lang", LANG); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (LANG === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+        history.replaceState(null, "", u.toString());
+      } catch (e) {}
+    }
+    renderGallery();
+    refreshBa();
+    renderTypes();
+    fillSelects();
+    renderMediaChips();
+    render();
+    renderProc();
+    dxFmtChips();
+    dxDmgChips();
+    dxRender();
+    renderCmp();
+    renderEnvPanel();
+    renderPkg();
+  }
+
   function render() {
     renderRail();
     var list = currentList();
     var rows = $("rows");
     if (!rows) return;
 
-    $("listTitle").textContent = state.q ? "검색 결과" : (state.year ? state.year + "년 사례" : "전체 사례");
-    $("listCount").textContent = list.length + "건";
+    $("listTitle").textContent = state.q ? L("검색 결과", "Search results") : (state.year ? L(state.year + "년 사례", "Cases from " + state.year) : L("전체 사례", "All cases"));
+    $("listCount").textContent = L(list.length + "건", list.length + (list.length === 1 ? " case" : " cases"));
 
     var parts = [];
     if (state.q) parts.push("‘" + state.q + "’");
-    if (state.year) parts.push(state.year + "년");
-    if (state.cat !== "all") parts.push(state.cat);
-    if (state.type !== "all") parts.push(state.type);
+    if (state.year) parts.push(L(state.year + "년", String(state.year)));
+    if (state.cat !== "all") parts.push(catN(state.cat));
+    if (state.type !== "all") parts.push(svcN(state.type));
     $("listMeta").textContent = parts.length
-      ? "선택 조건: " + parts.join(" · ") + "  /  전체 " + CASES.length + "건 중"
-      : "연도·매체·유형 조건 없음  /  전체 " + CASES.length + "건";
+      ? L("선택 조건: " + parts.join(" · ") + "  /  전체 " + CASES.length + "건 중", "Selected: " + parts.join(" · ") + "  /  of " + CASES.length + " total")
+      : L("연도·매체·유형 조건 없음  /  전체 " + CASES.length + "건", "No year, medium or type filter  /  " + CASES.length + " total");
 
     var side = $("tlSide");
-    if (side) side.textContent = parts.length ? "상세 " + CASES.length + "건 · 필터 " + list.length + "건" : "상세 " + CASES.length + "건 · 연도별";
+    if (side) side.textContent = parts.length ? L("상세 " + CASES.length + "건 · 필터 " + list.length + "건", CASES.length + " detailed · " + list.length + " filtered") : L("상세 " + CASES.length + "건 · 연도별", CASES.length + " detailed · by year");
 
     if (csvBtn) {
       csvBtn.disabled = !list.length;
-      csvBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다" : "조건에 맞는 사례가 없어 내려받을 수 없습니다";
+      csvBtn.title = list.length ? L("현재 조건에 맞는 " + list.length + "건을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다", "Download the " + list.length + " filtered cases as UTF-8 CSV that opens directly in Excel") : L("조건에 맞는 사례가 없어 내려받을 수 없습니다", "No cases match, so there is nothing to download");
     }
-    if (csvLabel) csvLabel.textContent = "CSV 내려받기 (" + list.length + "건)";
+    if (csvLabel) csvLabel.textContent = L("CSV 내려받기 (" + list.length + "건)", "Download CSV (" + list.length + ")");
     if (docBtn) {
       docBtn.disabled = !list.length;
-      docBtn.title = list.length ? "현재 조건에 맞는 " + list.length + "건을 개요·훼손 유형별 통계·사례별 상세표를 갖춘 워드(.doc) 보고서로 내려받습니다" : "조건에 맞는 사례가 없어 보고서를 만들 수 없습니다";
+      docBtn.title = list.length ? L("현재 조건에 맞는 " + list.length + "건을 개요·훼손 유형별 통계·사례별 상세표를 갖춘 워드(.doc) 보고서로 내려받습니다", "Download the " + list.length + " filtered cases as a Word (.doc) report with an overview, damage statistics and a per-case table (Korean document)") : L("조건에 맞는 사례가 없어 보고서를 만들 수 없습니다", "No cases match, so no report can be made");
     }
-    if (docLabel) docLabel.textContent = "📄 공문서 보고서 (" + list.length + "건)";
+    if (docLabel) docLabel.textContent = L("📄 공문서 보고서 (" + list.length + "건)", "📄 Official report (.doc, KO) (" + list.length + ")");
 
     renderDist(list);
 
     if (!list.length) {
       var msg = state.q
-        ? '‘' + esc(state.q) + '’에 맞는 사례가 없습니다. 검색어를 줄이거나 '
-        : '조건에 맞는 사례가 없습니다. ';
-      rows.innerHTML = '<p class="empty">' + msg + '<button type="button" class="link-btn" id="emptyReset">필터 초기화</button>를 눌러 보세요.</p>';
+        ? L('‘' + esc(state.q) + '’에 맞는 사례가 없습니다. 검색어를 줄이거나 ', 'No case matches ‘' + esc(state.q) + '’. Shorten the search or ')
+        : L('조건에 맞는 사례가 없습니다. ', 'No cases match. ');
+      rows.innerHTML = '<p class="empty">' + msg + '<button type="button" class="link-btn" id="emptyReset">' + L("필터 초기화", "reset the filters") + '</button>' + L("를 눌러 보세요.", " and try again.") + '</p>';
       var er = $("emptyReset");
       if (er) er.addEventListener("click", resetAll);
       return;
@@ -4719,8 +5338,8 @@
     rows.innerHTML = list.map(function (c) {
       return '<a class="row" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' +
         '<span class="y">' + esc(c.y || "—") + '</span>' +
-        '<span class="t">' + esc(c.t) + '<small>' + esc(c.o) + ' · ' + esc(c.s) + ' · ' + esc(c.c) + (c.q ? ' · ' + esc(c.q) : '') + '</small></span>' +
-        '<span class="go">보기 ↗</span></a>';
+        '<span class="t">' + esc(cF(c, "t")) + '<small>' + esc(cF(c, "o")) + ' · ' + esc(svcN(c.s)) + ' · ' + esc(catN(c.c)) + (c.q ? ' · ' + esc(cF(c, "q")) : '') + '</small></span>' +
+        '<span class="go">' + L("보기 ↗", "View ↗") + '</span></a>';
     }).join("");
   }
   syncControls();
@@ -4739,10 +5358,11 @@
   var tCount = {};
   CASES.forEach(function (c) { if (c.s) tCount[c.s] = (tCount[c.s] || 0) + 1; });
   var typesEl = $("typeGrid");
-  if (typesEl) {
+  function renderTypes() {
+    if (!typesEl) return;
     typesEl.innerHTML = Object.keys(tCount).sort(function (a, b) { return tCount[b] - tCount[a]; }).map(function (k) {
-      return '<div class="type reveal"><b>' + esc(k) + ' <i>' + tCount[k] + '</i></b><p>' +
-        esc(TYPE_DESC[k] || "국가기록원이 기록한 지원 유형입니다.") + '</p>' +
+      return '<div class="type reveal"><b>' + esc(svcN(k)) + ' <i>' + tCount[k] + '</i></b><p>' +
+        esc((LANG === "en" && EN.typeDesc[k]) || TYPE_DESC[k] || L("국가기록원이 기록한 지원 유형입니다.", "A support type recorded by the National Archives.")) + '</p>' +
         '<div class="cnt">' + Math.round((tCount[k] / CASES.length) * 100) + '% of cases</div></div>';
     }).join("");
     if ("IntersectionObserver" in window) {
@@ -4754,6 +5374,51 @@
       Array.prototype.forEach.call(typesEl.querySelectorAll(".reveal"), function (el) { el.classList.add("in"); });
     }
   }
+  renderTypes();
+
+
+  /* ---------- KO/EN toggle · package actions · print preview ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".lang-sw [data-lang]"), function (b) {
+    b.addEventListener("click", function () { applyLang(b.dataset.lang, true); });
+  });
+  var pkgD = $("pkgDocs");
+  if (pkgD) {
+    pkgD.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pkgact]");
+      if (!b || b.disabled) return;
+      var act = b.dataset.pkgact;
+      if (act === "spec") downloadSpecDoc(b);
+      else if (act === "budget") downloadBudgetDoc(b);
+      else if (act === "method") downloadMethodDoc(b);
+      else if (act === "check") { var ctx = dxChecklistCtx(); if (ctx) downloadChecklistDoc(ctx, b); }
+      else if (act === "manual") downloadManualDoc(envManualCtx(), b);
+      else if (act === "package") downloadPackageDoc(b);
+    });
+  }
+  if ($("pkgDocBtn")) $("pkgDocBtn").addEventListener("click", function () { downloadPackageDoc($("pkgDocBtn")); });
+  if ($("pkgPreviewBtn")) $("pkgPreviewBtn").addEventListener("click", openPkgPreview);
+  if ($("pkgCloseBtn")) $("pkgCloseBtn").addEventListener("click", closePkgPreview);
+  if ($("pkgPrintBtn")) $("pkgPrintBtn").addEventListener("click", function () { window.print(); });
+  if ($("pkgOverlay")) {
+    $("pkgOverlay").addEventListener("click", function (e) { if (e.target === this) closePkgPreview(); });
+  }
+  document.addEventListener("keydown", function (e) {
+    var ov = $("pkgOverlay");
+    if (!ov || !ov.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closePkgPreview(); return; }
+    if (e.key === "Tab") {
+      var f = ov.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  renderPkg();
+  if (LANG === "en") applyLang("en", false);
+  else Array.prototype.forEach.call(document.querySelectorAll(".lang-sw [data-lang]"), function (b) {
+    b.setAttribute("aria-pressed", b.dataset.lang === "ko" ? "true" : "false");
+  });
 })();
 </script>
 </body>

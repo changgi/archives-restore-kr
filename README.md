@@ -58,6 +58,8 @@ The **[showcase page](https://changgi.github.io/archives-restore-kr/)** (GitHub 
 - **Material Storage Standards** &mdash; A post-treatment environment panel for eight materials (hanji paper, modern acidic paper, maps, silk and textiles, woodblock and wood, metal, photographs and glass plates, film): temperature, relative humidity, illuminance and UV, container, display limits and inspection cycle, instantly selectable and linked to the diagnosis format and featured cases
 - **Post-Treatment Preservation Manual** &mdash; The selected material becomes an A4 Word-compatible `.doc` manual: environment criteria with measurement methods, a material comparison table, 30-day stabilisation checks, storage/display/handling rules, a four-quarter inspection sheet, emergency responses, annual review and sign-off — generated in the browser with UTF-8 BOM and nothing sent anywhere; exportable from the diagnosis, the panel and each featured case card
 - **Treatment Comparison & Procurement Q&A** &mdash; Six materials (paper and hanji, leather, metal, photographs, textiles, film) &times; six damage types (insects, mould, acidification, tearing, discolouration, loss): recommended treatment, per-item cost range, lead time and what to confirm before ordering, with a 36-cell matrix across all materials; exports an A4 Word-compatible `.doc` procurement brief — material comparison, quantity conversion, fourteen procurement Q&amp;A entries, checklist, three-vendor quotation table and sign-off — generated in the browser with UTF-8 BOM and nothing sent anywhere
+- **Korean / English switch** &mdash; A KO/EN toggle in the header switches the whole showcase: all 44 case titles, descriptions, institutions and quantities, the six-material &times; six-damage 36-method comparison, the diagnosis (formats, damage types, recommended processes, cautions, budget) and the eight preservation-environment standards are translated; documents stay Korean for domestic procurement and are labelled as such. The choice is remembered and can be linked directly with `?lang=en`; both languages audit at 100.0 A+ with 0 px horizontal overflow from 320 to 1920 px
+- **Procurement dashboard &amp; package summary** &mdash; One screen ties the five `.doc` generators together (treatment specification, budget breakdown, method comparison &amp; procurement Q&amp;A, start/completion checklist, post-treatment manual): live readiness from the current diagnosis and selected material, with the same figures across documents. Adds a sixth **package summary `.doc`** (document list and numbers, order of issue, ten pre-order checks, sign-off) and an **A4 print preview** that follows the KO/EN language and prints only the package sheets
 - **Case Change Summary** &mdash; Every featured case card shows the before/after essentials — material and documented damage &rarr; treatment &rarr; recommended storage environment — and says plainly when the public description does not state a damage type
 - **Related Cases** &mdash; Auto-recommended cases by organization and category
 
@@ -114,11 +116,12 @@ The single-file showcase at [changgi.github.io/archives-restore-kr](https://chan
 
 | Date | Score | H-overflow | Contrast (WCAG AA) | Touch 44px | Body text |
 |---|---|---|---|---|---|
+| 2026-12-06 (v2.3.0) | **100.0 / 100 · A+** | 0 / 0 px | 862 / 862 (100%) | 171 targets (99.4% at 44 px) | 15 px |
 | 2026-12-06 (v2.1.0) | **100.0 / 100 · A+** | 0 / 0 px | 639 / 639 (100%) | 136 / 136 (100%) | 15 px |
 | 2026-12-05 (v2.0.0) | **100.0 / 100 · A+** | 0 / 0 px | 582 / 582 (100%) | 129 / 129 (100%) | 15 px |
 | 2026-12-05 (before) | 74.0 / 100 · C | 0 / 0 px | 384 / 576 (66.7%) | 72 / 130 (55.4%) | 12.5 px |
 
-Narrow widths are checked separately: the header used to overflow by 51 px at 320 px and 11 px at 360 px; both are now 0 px (320 / 360 / 375 / 390 / 414 / 768 / 1024 / 1920).
+Narrow widths are checked separately in both languages: horizontal overflow is 0 px at 320 / 360 / 390 / 430 / 768 / 1024 / 1100 / 1180 / 1321 / 1440 / 1920. The English audit (`?lang=en`) also scores 100.0 A+; the header collapses to a menu below 1321 px so longer English navigation labels never collide.
 
 ```bash
 python3 scripts/design_17_audit.py https://changgi.github.io/archives-restore-kr/ --out-dir reports/design-17 --shots --fail-under 95
