@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
 <title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 사전 진단 · 공법 비교·발주 Q&amp;A · 발주 준비 패키지 (KO/EN)</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 KO/EN 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc), 훼손 유형별 복원 공정 비교, 6개 재질×6개 훼손 유형 36공법·점당 단가·소요 기간 비교표와 발주 Q&amp;A(.doc), 훼손 사전 진단·복원 처리 시방서(.doc), 공정별 인일·물량·참고 단가 기반 예산 내역서(.doc), 보존과학 10항목 착수·준공 검수 체크리스트(.doc), 재질별 보존환경 기준표와 사후 보존관리 매뉴얼(.doc), 다섯 문서를 한눈에 잇는 발주 준비 대시보드·통합 패키지 요약서(.doc)·A4 인쇄 미리보기.">
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 KO/EN 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc), 훼손 유형별 복원 공정 비교, 6개 재질×6개 훼손 유형 36공법·점당 단가·소요 기간 비교표와 발주 Q&amp;A(.doc), 훼손 사전 진단·복원 처리 시방서(.doc), 공정별 인일·물량·참고 단가 기반 예산 내역서(.doc), 보존과학 10항목 착수·준공 검수 체크리스트(.doc), 재질별 보존환경 기준표와 사후 보존관리 매뉴얼(.doc), 현재 필터·사전 진단에 맞는 A4 1장 보존처치 요약 브리핑(.doc), 아홉 문서를 한눈에 잇는 발주 준비 대시보드·통합 패키지 요약서(.doc)·A4 인쇄 미리보기. 모든 문서는 KO/EN 화면 언어를 그대로 따릅니다.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 사전 진단 · 발주 준비 (KO/EN)">
 <meta property="og:description" content="KO/EN 전환 · 복원 전후 슬라이더 · 2.6배 돋보기 · 2009–2025 타임라인 · 44건 사례 · 36공법 비교 · 훼손 사전 진단·시방서 · 예산 내역서 · 착수·준공 체크리스트 · 보존환경 기준표 · 사후관리 매뉴얼 · 발주 준비 대시보드·통합 패키지 요약서(.doc)·A4 인쇄 미리보기">
@@ -849,7 +849,7 @@
     </nav>
     <div class="top-act">
       <div class="lang-sw" role="group" aria-label="언어 선택" data-en-aria="Language">
-        <button type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어로 보기">KO</button>
+        <button type="button" data-lang="ko" aria-pressed="true" lang="ko" title="한국어로 보기" data-en-title="Switch to English">KO</button>
         <button type="button" data-lang="en" aria-pressed="false" lang="en" title="View in English">EN</button>
       </div>
       <a class="btn btn-line btn-sm gh-link" href="https://github.com/changgi/archives-restore-kr">GitHub</a>
@@ -944,10 +944,10 @@
       </div>
 
       <div class="rail-scroll reveal">
-        <div class="rail" id="rail" role="group" aria-label="연도별 복원 사례 수"></div>
+        <div class="rail" id="rail" role="group" aria-label="연도별 복원 사례 수" data-en-aria="Number of restoration cases by year"></div>
       </div>
 
-      <div class="tl-filters reveal" role="search" aria-label="사례 검색과 필터">
+      <div class="tl-filters reveal" role="search" aria-label="사례 검색과 필터" data-en-aria="Case search and filters">
         <div class="tf-row">
           <div class="tf-search">
             <span class="tf-ico" aria-hidden="true"></span>
@@ -961,6 +961,7 @@
           <div class="filters" id="mediaChips" role="group" aria-label="매체 필터" data-en-aria="Filter by medium"></div>
           <div class="tf-act">
             <button class="btn btn-line btn-sm" id="resetBtn" type="button" data-en="Reset filters">필터 초기화</button>
+            <button class="btn btn-line btn-sm" id="briefBtn" type="button" title="현재 조회 조건(재질·훼손 유형)과 사전 진단을 반영한 핵심 처치 기준·발주 체크 포인트를 A4 1장 워드(.doc) 브리핑으로 내려받습니다"><span id="briefLabel">🧭 보존처치 브리핑 (A4 1장)</span> <span aria-hidden="true">↓</span></button>
             <button class="btn btn-line btn-sm" id="docBtn" type="button" title="현재 조건에 맞는 사례를 개요·훼손 유형별 통계·사례별 상세표로 묶은 워드(.doc) 보고서로 내려받습니다"><span id="docLabel">📄 공문서 보고서 (.doc)</span> <span aria-hidden="true">↓</span></button>
             <button class="btn btn-solid btn-sm" id="csvBtn" type="button" title="현재 필터·검색에 맞는 사례 목록을 엑셀에서 바로 열리는 UTF-8 CSV로 내려받습니다"><span id="csvLabel">CSV 내려받기</span> <span aria-hidden="true">↓</span></button>
           </div>
@@ -1003,7 +1004,7 @@
         </div>
         <span class="side" data-en="4 types · 6 stages">4개 유형 · 6단계</span>
       </div>
-      <div class="proc-tabs reveal" id="procTabs" role="tablist" aria-label="훼손 유형 선택"></div>
+      <div class="proc-tabs reveal" id="procTabs" role="tablist" aria-label="훼손 유형 선택" data-en-aria="Choose a damage type"></div>
       <div id="procPanels"></div>
       <div class="pc-wrap reveal">
         <div class="pc-head">
@@ -1039,12 +1040,12 @@
 
           <div class="dx-field">
             <div class="dx-label"><b data-en="Format">기록물 형태</b><span data-en="Choose one">1개 선택</span></div>
-            <div class="dx-chips" id="dxFmts" role="radiogroup" aria-label="기록물 형태"></div>
+            <div class="dx-chips" id="dxFmts" role="radiogroup" aria-label="기록물 형태" data-en-aria="Record format"></div>
           </div>
 
           <div class="dx-field">
             <div class="dx-label"><b data-en="Damage type">훼손 유형</b><span data-en="Multiple">복수 선택</span></div>
-            <div class="dx-chips" id="dxDmgs" role="group" aria-label="훼손 유형"></div>
+            <div class="dx-chips" id="dxDmgs" role="group" aria-label="훼손 유형" data-en-aria="Damage types"></div>
           </div>
 
           <div class="dx-field">
@@ -1059,7 +1060,7 @@
               </div>
               <div class="dx-mini" style="flex:0 1 170px">
                 <div class="dx-unit">
-                  <input class="dx-input" id="dxQty" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" aria-label="수량">
+                  <input class="dx-input" id="dxQty" type="number" min="1" max="9999" step="1" value="1" inputmode="numeric" aria-label="수량" data-en-aria="Quantity">
                   <span class="u" data-en="items / sheets">점 · 매</span>
                 </div>
               </div>
@@ -1069,7 +1070,7 @@
           <p class="dx-note" data-en="Changing the format or damage types recalculates the result immediately. What you enter is never sent to a server; it stays in this browser.">형태와 훼손 유형을 바꾸면 결과가 즉시 다시 계산됩니다. 입력한 내용은 서버로 전송되지 않고 이 브라우저 안에서만 쓰입니다.</p>
         </div>
 
-        <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
+        <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과" data-en-aria="Diagnosis result"></aside>
       </div>
 
 
@@ -1100,7 +1101,7 @@
             <ul class="envp-steps" id="cmpFirst"></ul>
             <p id="cmpNote"></p>
             <div class="envp-act">
-              <button class="btn btn-solid btn-sm" type="button" id="cmpDocBtn" title="선택한 재질의 공법 비교표와 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표, 결재란을 담은 A4 워드(.doc)를 이 브라우저에서 만듭니다. 외부 전송은 없습니다." data-en="🏛️ Methods &amp; procurement Q&amp;A (.doc)">🏛️ 공법 비교·발주 Q&amp;A (.doc)</button>
+              <button class="btn btn-solid btn-sm" type="button" id="cmpDocBtn" title="선택한 재질의 공법 비교표와 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표, 결재란을 담은 A4 워드(.doc)를 이 브라우저에서 만듭니다. 외부 전송은 없습니다." data-en-title="Build this material’s method table, the six-material summary, 14 procurement Q&amp;As, a quotation comparison and an approval block as an A4 Word (.doc) in this browser. Nothing is transmitted." data-en="🏛️ Methods &amp; procurement Q&amp;A (.doc)">🏛️ 공법 비교·발주 Q&amp;A (.doc)</button>
             </div>
           </aside>
         </div>
@@ -1158,7 +1159,7 @@
           <h2 style="margin-top:10px" data-en="🧾 Procurement dashboard — every document generator on one screen">🧾 발주 준비 대시보드 — 문서 생성기를 한 화면에</h2>
           <p data-en="Based on the current filter, the record entered in the diagnosis and the material you selected, see the readiness and order of the case reports and procurement documents on one screen. Every document is generated in this browser, and the package summary (.doc) or the A4 print preview binds them into one set.">현재 필터, 사전 진단에서 입력한 기록물, 선택한 재질을 기준으로 사례 보고서와 발주 문서의 준비 상태·생성 순서를 한 화면에서 확인합니다. 각 문서는 이 브라우저에서 바로 만들어지고, 통합 패키지 요약서(.doc)와 A4 인쇄 미리보기로 한 부에 묶어 볼 수 있습니다.</p>
         </div>
-        <span class="side" data-en="7 document generators + package summary · print preview">7개 문서 생성기 + 통합 요약서 · 인쇄 미리보기</span>
+        <span class="side" data-en="8 document generators + package summary · print preview">8개 문서 생성기 + 통합 요약서 · 인쇄 미리보기</span>
       </div>
 
       <div class="pkg-grid">
@@ -1167,10 +1168,10 @@
       </div>
 
       <div class="pkg-foot reveal">
-        <p data-en="Generated .doc files are written in Korean, as they are issued for domestic procurement and approval. All five draw on the same inputs, so their figures agree.">생성되는 .doc는 국내 기관 발주·결재용이라 한국어로 작성됩니다. 다섯 문서의 수치는 같은 입력에서 나오므로 서로 어긋나지 않습니다.</p>
+        <p data-en="Generated .doc files follow the language of the screen (Korean or English), as they are issued for procurement and approval. All documents draw on the same inputs, so their figures agree.">생성되는 .doc는 화면 언어(한국어·영어)를 그대로 따릅니다. 모든 문서의 수치는 같은 입력에서 나오므로 서로 어긋나지 않습니다.</p>
         <div class="pkg-acts">
           <button class="btn btn-line" id="pkgPreviewBtn" type="button" data-en="🖨️ Print preview">🖨️ 인쇄 미리보기</button>
-          <button class="btn btn-solid" id="pkgDocBtn" type="button" data-en="🧾 Package summary (.doc, KO) ↓">🧾 통합 패키지 요약서 (.doc) ↓</button>
+          <button class="btn btn-solid" id="pkgDocBtn" type="button" data-en="🧾 Package summary (.doc) ↓">🧾 통합 패키지 요약서 (.doc) ↓</button>
         </div>
       </div>
     </div>
@@ -1586,8 +1587,8 @@
         caseDeltaHtml(c) +
         '<div class="case-acts">' +
         '<a class="link" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' + L("사례 보기 ↗", "View case ↗") + '</a>' +
-        '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="' + L("이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다", "Download an A4 start & completion checklist (.doc) based on this case's material and support type (Korean document)") + '">' + L("📋 착수·검수 (.doc) ↓", "📋 Checklist (.doc, KO) ↓") + '</button>' +
-        '<button class="btn btn-line btn-sm" type="button" data-caseman="' + esc(c.id) + '" title="' + L("이 사례의 재질을 기준으로 A4 사후 보존관리 매뉴얼(.doc)을 내려받습니다", "Download an A4 preservation manual (.doc) based on this case's material (Korean document)") + '">' + L("📘 사후관리 (.doc) ↓", "📘 Manual (.doc, KO) ↓") + '</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-case="' + esc(c.id) + '" title="' + L("이 사례의 재질·지원 유형을 기준으로 A4 착수·준공 검수 체크리스트(.doc)를 내려받습니다", "Download an A4 start & completion checklist (.doc) based on this case's material and support type") + '">' + L("📋 착수·검수 (.doc) ↓", "📋 Checklist (.doc) ↓") + '</button>' +
+        '<button class="btn btn-line btn-sm" type="button" data-caseman="' + esc(c.id) + '" title="' + L("이 사례의 재질을 기준으로 A4 사후 보존관리 매뉴얼(.doc)을 내려받습니다", "Download an A4 preservation manual (.doc) based on this case's material") + '">' + L("📘 사후관리 (.doc) ↓", "📘 Manual (.doc) ↓") + '</button>' +
         '</div>' +
         '</div></article>';
     });
@@ -2094,6 +2095,7 @@
   ].join("\n");
 
   function buildDoc(list) {
+    if (LANG === "en") return buildDocEN(list);
     var t = nowParts();
     var total = list.length;
     var years = list.map(function (c) { return c.y; }).filter(function (v) { return typeof v === "number"; });
@@ -2212,6 +2214,116 @@
     return g.join("\n");
   }
 
+  function buildDocEN(list) {
+    var t = nowParts();
+    var total = list.length;
+    var years = list.map(function (c) { return c.y; }).filter(function (v) { return typeof v === "number"; });
+    var yMin = years.length ? Math.min.apply(null, years) : null;
+    var yMax = years.length ? Math.max.apply(null, years) : null;
+    var orgN = Object.keys(tally(list, function (c) { return c.o; }).reduce(function (m, r) { m[r[0]] = 1; return m; }, {})).length;
+    var medias = tally(list, function (c) { return c.c; });
+    var types = tally(list, function (c) { return c.s; }).sort(function (a, b) { return b[1] - a[1]; });
+    var byYear = tally(list, function (c) { return c.y; }).sort(function (a, b) { return Number(b[0]) - Number(a[0]); });
+    var dmgName = function (k) { return (EN.dmg && EN.dmg[k]) ? EN.dmg[k].name : ((EN.cmpDmg && EN.cmpDmg[k]) ? EN.cmpDmg[k].k : k); };
+    var dmgRows = DMG.map(function (d) {
+      var hit = relatedTo(d, list);
+      return { k: dmgName(d.k), n: hit.length, cases: hit };
+    });
+    var rest = list.filter(function (c) { return classify(c).length === 0; });
+    dmgRows.push({ k: "Not stated", n: rest.length, cases: rest });
+    var named = total - rest.length;
+    var caseDmg = function (c) { var ks = classify(c).map(function (x) { return dmgName(x.k); }); return ks.length ? ks.join(" · ") : "Not stated"; };
+
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Archive restoration case report · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Archive restoration case report</p>');
+    g.push('<p class="doc-sub">Based on the National Archives of Korea\u2019s published restoration support programme · ' + esc(yMin || "-") + "–" + esc(yMax || "-") + "</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Document no.</th><td class="c">ARC-RS-' + t.stamp + "-" + (total < 10 ? "0" + total : total) + '</td><th>Created</th><td class="c">' + esc(t.date) + " " + esc(t.time) + " (KST)</td></tr>");
+    g.push('<tr><th>Record filter</th><td colspan="3">' + esc(briefCondText(true)) + " · " + total + " of " + CASES.length + " cases</td></tr>");
+    g.push('<tr><th>Source</th><td colspan="3">National Archives of Korea, published restoration support programme · https://archives-restore-kr.archives.ai.kr/ · case detail https://projectrestore.vercel.app/cases/{id}</td></tr>');
+    g.push('<tr><th>Prepared</th><td colspan="3">Archives Restoration Korea (generated in the browser · no data leaves it)</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Overview</h2>');
+    g.push('<p class="body">This report gathers the ' + total + ' cases matching the record filter, from the 44 published cases of the National Archives of Korea, into an overview, damage-type statistics and per-case detail. The programme covers 45 cases in total; one has no detail page yet. Originals and official descriptions remain with the National Archives.</p>');
+    g.push('<h3 class="sub">1.1 Key figures</h3>');
+    g.push('<table class="t"><tr><th style="width:22%">Cases included</th><th style="width:28%">Support years</th><th style="width:22%">Institutions</th><th>Media mix</th></tr><tr>' +
+      '<td class="c"><b>' + total + '</b></td>' +
+      '<td class="c">' + esc(yMin || "-") + "–" + esc(yMax || "-") + '</td>' +
+      '<td class="c">' + orgN + '</td>' +
+      '<td class="c">' + medias.map(function (m) { return esc(catN(m[0])) + " " + m[1]; }).join(" · ") + '</td>' +
+      "</tr></table>");
+    g.push('<h3 class="sub">1.2 By support type</h3>');
+    g.push('<table class="t"><colgroup><col style="width:52%"><col style="width:16%"><col style="width:32%"></colgroup><tr><th>Support type</th><th class="c">Cases</th><th class="c">Share</th></tr>' +
+      types.map(function (r) { return "<tr><td>" + esc(svcN(r[0])) + '</td><td class="c">' + r[1] + '</td><td class="c">' + pct(r[1], total) + "</td></tr>"; }).join("") + "</table>");
+    g.push('<h3 class="sub">1.3 By support year</h3>');
+    g.push('<table class="t"><colgroup><col style="width:52%"><col style="width:16%"><col style="width:32%"></colgroup><tr><th>Year</th><th class="c">Cases</th><th class="c">Share</th></tr>' +
+      byYear.map(function (r) { return "<tr><td>" + esc(r[0]) + '</td><td class="c">' + r[1] + '</td><td class="c">' + pct(r[1], total) + "</td></tr>"; }).join("") + "</table>");
+
+    g.push('<h2 class="sec">2. Damage-type statistics</h2>');
+    g.push('<p class="body">The National Archives publishes no separate damage-type field. A type is attached only where the published description states the cause of damage (' + named + ' cases); the other ' + rest.length + ' are left as \u201cNot stated\u201d. No type was inferred to fill a gap. Treatment processes by type, with AI links, are in Appendix A.</p>');
+    g.push('<table class="t"><colgroup><col style="width:18%"><col style="width:8%"><col style="width:9%"><col style="width:65%"></colgroup>' +
+      '<tr><th>Damage type</th><th class="c">Cases</th><th class="c">Share</th><th>Example cases</th></tr>' +
+      dmgRows.map(function (r) {
+        var ex = r.k === "Not stated" ? "— (no damage type in the published description)" : (r.cases.slice(0, 2).map(function (c) { return esc(cF(c, "t")); }).join(" / ") || "—");
+        if (r.k !== "Not stated" && r.cases.length > 2) ex += " +" + (r.cases.length - 2);
+        return "<tr><td><b>" + esc(r.k) + '</b></td><td class="c">' + r.n + '</td><td class="c">' + pct(r.n, total) + "</td><td>" + ex + "</td></tr>";
+      }).join("") + "</table>");
+    g.push('<p class="muted">Note: the classification relies only on wording actually present in the published descriptions; \u201cNot stated\u201d means the published text does not reveal the damage, not that there is none.</p>');
+
+    g.push('<h2 class="sec">3. Case detail</h2>');
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:6%"><col style="width:32%"><col style="width:18%"><col style="width:8%"><col style="width:12%"><col style="width:8%"><col style="width:7%"><col style="width:5%"></colgroup>' +
+      '<tr><th class="c">No.</th><th class="c">Year</th><th>Record and description</th><th>Institution</th><th class="c">Medium</th><th>Support type</th><th class="c">Qty</th><th class="c">Damage</th><th class="c">Link</th></tr>' +
+      list.map(function (c, i) {
+        return '<tr><td class="c">' + (i + 1) + '</td>' +
+          '<td class="c">' + esc(c.y || "—") + '</td>' +
+          '<td><b>' + esc(cF(c, "t")) + '</b><br><span class="muted">' + esc(cF(c, "d") || "") + '</span></td>' +
+          '<td>' + esc(cF(c, "o") || "—") + '</td>' +
+          '<td class="c">' + esc(catN(c.c) || "—") + '</td>' +
+          '<td>' + esc(svcN(c.s) || "—") + '</td>' +
+          '<td class="c">' + esc(cF(c, "q") || "—") + '</td>' +
+          '<td class="c">' + esc(caseDmg(c)) + '</td>' +
+          '<td class="c"><a href="' + caseUrl(c.id) + '">View</a></td></tr>';
+      }).join("") + "</table>");
+
+    g.push('<h2 class="sec">Appendix A. Treatment processes by damage type</h2>');
+    g.push('<table class="t"><colgroup><col style="width:12%"><col style="width:42%"><col style="width:46%"></colgroup>' +
+      '<tr><th>Damage type</th><th>Traditional conservation steps</th><th>AI reading · digital restoration link</th></tr>' +
+      DMG.map(function (d) {
+        var e = EN.dmg ? EN.dmg[d.k] : null;
+        var steps = e ? e.steps : d.steps;
+        var trad = steps.map(function (s, i) { return (i + 1) + ". " + s[0]; }).join(" → ");
+        var marks = ["①", "②", "③", "④", "⑤", "⑥"];
+        var ai = steps.map(function (s, i) { return marks[i] + " " + s[2]; }).join(" ");
+        return "<tr><td><b>" + esc(e ? e.name : d.k) + '</b><br><span class="muted">' + esc(e ? e.symptoms : d.symptoms) + '</span></td><td>' + esc(trad) + '</td><td class="muted">' + esc(ai) + "</td></tr>";
+      }).join("") + "</table>");
+
+    g.push('<h2 class="sec">Appendix B. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>Scope is the 44 cases with a public detail page; one of the 45 programme cases has no detail page and is excluded.</li>");
+    g.push("<li>Damage types are a reference classification from the damage wording in the published descriptions. Cases without such wording are left as \u201cNot stated\u201d; no type was inferred.</li>");
+    g.push("<li>The processes in Appendix A summarise general conservation practice for paper records in Korea. Actual order and scope for an individual item depend on a condition survey.</li>");
+    g.push("<li>AI links are possible points of application; whether to apply them is the institution\u2019s decision. Digital output must not overwrite the original and must carry its evidence and confidence.</li>");
+    g.push("<li>Images and original texts are not reproduced here. Originals and official descriptions are at the National Archives (archives.go.kr) and each case page.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose \u2018Yes\u2019 to open it.</li>");
+    g.push("</ul>");
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + total + " cases</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadDoc() {
     var list = currentList();
     if (!list.length) return;
@@ -2220,7 +2332,9 @@
     if (state.year) tag.push(String(state.year));
     if (state.cat !== "all") tag.push(state.cat);
     if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
-    var name = "기록유산-복원-사례-보고서" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + t.stamp + ".doc";
+    var name = LANG === "en"
+      ? "archive-restoration-case-report" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "cases_" + t.stamp + ".doc"
+      : "기록유산-복원-사례-보고서" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + buildDoc(list)], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -2237,6 +2351,8 @@
     }
   }
   if (docBtn) docBtn.addEventListener("click", downloadDoc);
+  var briefBtnEl = $("briefBtn");
+  if (briefBtnEl) briefBtnEl.addEventListener("click", function () { downloadBrief(briefBtnEl); });
 
   /* ---------- 시대·재질·기법 분포 요약 ---------- */
   var ERA_DEFS = [
@@ -2383,7 +2499,7 @@
       body.innerHTML = L('<p class="dist-empty">조건에 맞는 사례가 없어 분포를 계산할 수 없습니다. 검색어를 줄이거나 <b>필터 초기화</b>를 눌러 보세요.</p>', '<p class="dist-empty">No cases match, so the distribution cannot be calculated. Shorten the search or press <b>Reset filters</b>.</p>');
       if (sub) sub.textContent = L("조건에 맞는 사례 없음 · 전체 " + CASES.length + "건", "No matching cases · " + CASES.length + " total");
       if (sbtn) { sbtn.disabled = true; sbtn.title = L("조건에 맞는 사례가 없어 요약 보고서를 만들 수 없습니다", "No cases match, so no summary report can be made"); }
-      if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (.doc)", "📖 Case summary report (.doc, KO)");
+      if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (.doc)", "📖 Case summary report (.doc)");
       return;
     }
     var axes = [
@@ -2400,7 +2516,7 @@
       sbtn.disabled = false;
       sbtn.title = L("현재 조건 " + list.length + "건의 사례 목록과 시대·재질·기법 분포, 핵심 처리 기법, 보존 의의를 담은 A4 공문서형 워드(.doc) 요약 보고서로 내려받습니다", "Download an A4 official-style Word (.doc) summary of the " + list.length + " filtered cases with period, material and treatment distributions (Korean document)");
     }
-    if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (" + list.length + "건)", "📖 Case summary report (.doc, KO) (" + list.length + ")");
+    if (slab) slab.textContent = L("📖 복원 사례 요약 보고서 (" + list.length + "건)", "📖 Case summary report (.doc) (" + list.length + ")");
   }
   function condChips() {
     var p = [];
@@ -2422,6 +2538,7 @@
     return hits;
   }
   function buildSummaryDoc(list) {
+    if (LANG === "en") return buildSummaryDocEN(list);
     var t = nowParts();
     var total = list.length;
     var eras = aggEra(list), mats = aggMat(list), techs = aggTech(list);
@@ -2570,6 +2687,161 @@
     return g.join("\n");
   }
 
+  var ERA_EN = { "조선시대": "Joseon dynasty", "개항·대한제국": "Open ports & Korean Empire", "일제강점기": "Japanese colonial rule", "대한민국 초기": "Early Republic", "산업화·민주화기": "Industrialisation & democratisation", "현대": "Contemporary", "연대 미상": "Date unknown" };
+  var MAT_EN = { "종이(지류)": "Paper", "사진": "Photographs", "필름·영상": "Film & moving image", "음반·오디오": "Records & audio", "미디어아트": "Media art", "시청각 기타": "Other audiovisual" };
+  var TECH_DESC_EN = {
+    "복원": "Physical conservation — cleaning, mending, backing — stabilises the original and restores its former appearance.",
+    "복원·복제": "The original is conserved and a reproduction made for exhibition and access, preventing further wear.",
+    "복제": "Physical treatment of the original is kept to a minimum and a reproduction carries access and display.",
+    "응급복구": "Immediately after soaking or disaster, freezing and drying prevent further loss as emergency stabilisation.",
+    "보존처리·디지털화": "Physical conservation and high-resolution digitization are carried out together, securing both stability and access.",
+    "보존처리·디지털화·오디오복원": "Conservation and digitization are combined with audio restoration to recover playable sound.",
+    "디지털화·디지털복원": "Analogue media are migrated to digital and degraded image and sound are corrected by digital restoration."
+  };
+
+  function buildSummaryDocEN(list) {
+    var t = nowParts();
+    var total = list.length;
+    var eras = aggEra(list), mats = aggMat(list), techs = aggTech(list);
+    var years = [];
+    var oldest = null, newest = null;
+    list.forEach(function (c) {
+      var y = caseYear(c);
+      if (y == null) return;
+      years.push(y);
+      if (!oldest || y < oldest.y) oldest = { y: y, c: c };
+      if (!newest || y > newest.y) newest = { y: y, c: c };
+    });
+    var yMin = years.length ? Math.min.apply(null, years) : null;
+    var yMax = years.length ? Math.max.apply(null, years) : null;
+    var supYears = list.map(function (c) { return c.y; }).filter(function (v) { return typeof v === "number"; });
+    var sMin = supYears.length ? Math.min.apply(null, supYears) : null;
+    var sMax = supYears.length ? Math.max.apply(null, supYears) : null;
+    var orgs = [];
+    list.forEach(function (c) { var v = c.o || "—"; if (orgs.indexOf(v) < 0) orgs.push(v); });
+    var techSorted = techs.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var copyN = list.filter(function (c) { return String(c.s || "").indexOf("복제") > -1; }).length;
+    var digiN = list.filter(function (c) { return String(c.s || "").indexOf("디지털") > -1; }).length;
+    var eraTop = eras.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var matTop = mats.filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    var unk = eras.filter(function (r) { return r.k === ERA_UNK.k; }).map(function (r) { return r.n; })[0] || 0;
+    var eraN = function (k) { return ERA_EN[k] || k; };
+    var matN = function (k) { return MAT_EN[k] || k; };
+
+    function distTable(rows, name, note) {
+      var sum = distSum(rows);
+      var body = rows.filter(function (r) { return r.n > 0; }).map(function (r) {
+        var nt = (r.k === ERA_UNK.k) ? "no date in title or description" : r.note;
+        var rn = ERA_EN[r.k] ? eraN(r.k) : (MAT_EN[r.k] ? matN(r.k) : svcN(r.k));
+        return "<tr><td>" + esc(rn) + (note && nt ? ' <span class="muted">' + esc(nt) + "</span>" : "") +
+          '</td><td class="c">' + r.n + '</td><td class="c">' + pct(r.n, sum) + "</td></tr>";
+      }).join("");
+      return '<table class="t"><colgroup><col style="width:62%"><col style="width:16%"><col style="width:22%"></colgroup>' +
+        '<tr><th>' + esc(name) + '</th><th class="c">Cases</th><th class="c">Share</th></tr>' + body + "</table>";
+    }
+
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Restoration case summary report · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Restoration case summary report</p>');
+    g.push('<p class="doc-sub">National Archives of Korea, published restoration support programme · production dates ' + esc(yMin || "-") + "–" + esc(yMax || "-") + " · " + total + " cases</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Document no.</th><td class="c">ARC-SM-' + t.stamp + "-" + (total < 10 ? "0" + total : total) + '</td><th>Created</th><td class="c">' + esc(t.date) + " " + esc(t.time) + " (KST)</td></tr>");
+    g.push('<tr><th>Record filter</th><td colspan="3">' + esc(briefCondText(true)) + " · " + total + " of " + CASES.length + " cases</td></tr>");
+    g.push('<tr><th>Source</th><td colspan="3">National Archives of Korea, published restoration support programme · https://archives-restore-kr.archives.ai.kr/ · case detail https://projectrestore.vercel.app/cases/{id}</td></tr>');
+    g.push('<tr><th>Prepared</th><td colspan="3">Archives Restoration Korea (generated in the browser · no data leaves it)</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Summary</h2>');
+    g.push('<p class="body">This report takes the ' + total + ' cases matching the record filter from the National Archives\u2019 published restoration support programme and lays out the distribution of production period, material and medium, and conservation technique, adding what each technique involves and why it matters for preservation. Figures are reference values calculated from the published text; originals and official descriptions are at the National Archives and on each case page.</p>');
+    g.push('<h3 class="sub">1.1 Key figures</h3>');
+    g.push('<table class="t"><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup><tr>' +
+      '<th>Cases</th><th>Production dates (published text)</th><th>Institutions</th><th>Techniques</th></tr><tr>' +
+      '<td class="c"><b>' + total + '</b><br><span class="muted">support ' + esc(sMin || "-") + "–" + esc(sMax || "-") + '</span></td>' +
+      '<td class="c">' + (yMin ? esc(yMin) + "–" + esc(yMax) + '<br><span class="muted">about ' + (yMax - yMin) + ' years</span>' : "—") + "</td>" +
+      '<td class="c">' + orgs.length + '</td>' +
+      '<td class="c">' + techSorted.length + '<br><span class="muted">reproduction ' + copyN + ' · digital ' + digiN + '</span></td>' +
+      "</tr></table>");
+    g.push('<h3 class="sub">1.2 By period</h3>');
+    g.push(distTable(eras, "Period (production date)", true));
+    g.push('<h3 class="sub">1.3 By material and medium</h3>');
+    g.push(distTable(mats, "Material and medium", false));
+    g.push('<h3 class="sub">1.4 By conservation technique</h3>');
+    g.push(distTable(techs, "Conservation technique (support type)", false));
+
+    g.push('<h2 class="sec">2. Case list</h2>');
+    g.push('<p class="body">Cases matching the filter, in order of production date. \u201cProduction date\u201d is the earliest date in the title or description, and \u201cperiod\u201d is the band that date falls in.</p>');
+    var sorted = list.slice().sort(function (a, b) {
+      var ya = caseYear(a), yb = caseYear(b);
+      if (ya == null && yb == null) return 0;
+      if (ya == null) return 1;
+      if (yb == null) return -1;
+      return ya - yb;
+    });
+    g.push('<table class="t"><colgroup><col style="width:4%"><col style="width:7%"><col style="width:13%"><col style="width:27%"><col style="width:16%"><col style="width:7%"><col style="width:13%"><col style="width:8%"><col style="width:5%"></colgroup>' +
+      '<tr><th class="c">No.</th><th class="c">Made</th><th>Period</th><th>Record and description</th><th>Institution</th><th class="c">Medium</th><th>Support</th><th class="c">Qty</th><th class="c">Link</th></tr>' +
+      sorted.map(function (c, i) {
+        var y = caseYear(c);
+        return '<tr><td class="c">' + (i + 1) + '</td>' +
+          '<td class="c">' + esc(y == null ? "—" : y) + '</td>' +
+          '<td>' + esc(eraN(eraOf(c).k)) + '</td>' +
+          '<td><b>' + esc(cF(c, "t")) + '</b><br><span class="muted">' + esc(cF(c, "d") || "") + '</span></td>' +
+          '<td>' + esc(cF(c, "o") || "—") + '</td>' +
+          '<td class="c">' + esc(catN(c.c) || "—") + '</td>' +
+          '<td>' + esc(svcN(c.s) || "—") + '</td>' +
+          '<td class="c">' + esc(cF(c, "q") || "—") + '</td>' +
+          '<td class="c"><a href="' + caseUrl(c.id) + '">View</a></td></tr>';
+      }).join("") + "</table>");
+
+    g.push('<h2 class="sec">3. Key techniques</h2>');
+    g.push('<p class="body">Techniques are the support types published by the National Archives. The description summarises what the type means, and examples come from the published case text. Where the description does not reveal the processes, the basis is left blank rather than inferred.</p>');
+    g.push('<table class="t"><colgroup><col style="width:17%"><col style="width:8%"><col style="width:8%"><col style="width:38%"><col style="width:29%"></colgroup>' +
+      '<tr><th>Technique (support type)</th><th class="c">Cases</th><th class="c">Share</th><th>What it involves</th><th>Example cases</th></tr>' +
+      techSorted.map(function (r) {
+        var cases = list.filter(function (c) { return techOf(c) === r.k; });
+        var ex = cases.slice(0, 2).map(function (c) { return esc(cF(c, "t")); }).join(" / ");
+        if (cases.length > 2) ex += " +" + (cases.length - 2);
+        return "<tr><td><b>" + esc(svcN(r.k)) + '</b></td><td class="c">' + r.n + '</td><td class="c">' + pct(r.n, total) + '</td><td>' +
+          esc(TECH_DESC_EN[r.k] || "A support type recorded by the National Archives.") + '</td><td>' + ex + "</td></tr>";
+      }).join("") + "</table>");
+
+    g.push('<h2 class="sec">4. Why it matters</h2>');
+    if (yMin && oldest && newest) {
+      g.push('<p class="body">The ' + total + ' cases span about ' + (yMax - yMin) + ' years, from ' + yMin + ' to ' + yMax + ' by production date. The earliest is \u201c' + esc(cF(oldest.c, "t")) + '\u201d and the latest \u201c' + esc(cF(newest.c, "t")) + '\u201d. ' +
+        (eraTop.length ? 'By period, ' + eraTop.slice(0, 2).map(function (r) { return eraN(r.k) + ' ' + r.n + ' cases (' + pct(r.n, total) + ')'; }).join(", ") + ' dominate.' : '') +
+        (unk ? ' Cases whose date cannot be confirmed from the published text (' + unk + ') are left as \u201cDate unknown\u201d.' : '') + '</p>');
+    } else {
+      g.push('<p class="body">None of the ' + total + ' cases has a production date that can be confirmed from the published text. Dates can be checked on each case page.</p>');
+    }
+    g.push('<p class="body">By material and medium the order is ' + matTop.map(function (r) { return matN(r.k) + ' ' + r.n + ' (' + pct(r.n, total) + ')'; }).join(", ") +
+      '. Paper records account for most, but photographs, film, records and media art depend on playback equipment and formats, showing where restoration and digital migration are both needed.</p>');
+    g.push('<p class="body">The most common treatment is ' + (techSorted[0] ? '\u201c' + svcN(techSorted[0].k) + '\u201d with ' + techSorted[0].n + ' cases (' + pct(techSorted[0].n, total) + ')' : '—') + '; reproduction is involved in ' + copyN + ' cases (' + pct(copyN, total) + ') and digitization or digital restoration in ' + digiN + ' (' + pct(digiN, total) + '). If conservation is physical stabilisation, reproduction and digitization let access, exhibition and research continue without further use of the original. The distribution shows the programme supports both axes.</p>');
+    g.push('<p class="body">A record, once damaged, often cannot be returned to its former state. Recording which record was brought back, from what condition and by what method becomes the standard for the next treatment and lets the same problem be solved again. The ' + total + ' cases here are part of that record; originals and official descriptions are at the National Archives.</p>');
+
+    g.push('<h2 class="sec">5. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>Scope is the 44 cases with a public detail page " + (total === 44 ? "(all of them)" : "(" + total + " matching the filter)") + ". One of the 45 programme cases has no detail page and is excluded.</li>");
+    g.push("<li>Period is a reference band from the earliest production date in the title or description. Cases without a date are left as \u201cDate unknown\u201d rather than inferred from neighbouring cases.</li>");
+    g.push("<li>Material and medium follow the published medium (paper, audiovisual); audiovisual is subdivided only by the material named in the public description. Detail such as maps, photo albums or newspapers inside paper is not separated.</li>");
+    g.push("<li>Conservation technique is the published support type unchanged; the actual order and scope of treatment depend on the condition of the item.</li>");
+    g.push("<li>Examples are taken from wording actually present in the published descriptions; cases without such wording are left blank.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose \u2018Yes\u2019 to open it.</li>");
+    g.push("</ul>");
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + total + " cases</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadSummary() {
     var list = currentList();
     if (!list.length) return;
@@ -2579,6 +2851,7 @@
     if (state.cat !== "all") tag.push(state.cat);
     if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
     var name = "기록유산-복원-사례-요약보고서" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + t.stamp + ".doc";
+    if (LANG === "en") name = "archive-restoration-case-summary" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "cases_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + buildSummaryDoc(list)], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -2597,6 +2870,161 @@
   }
   var sumBtn = $("sumBtn");
   if (sumBtn) sumBtn.addEventListener("click", downloadSummary);
+
+  /* ---------- A4 1장 보존처치 요약 브리핑(.doc) — 현재 필터 + 사전 진단 ---------- */
+  var BRIEF_CSS = [
+    "@page{size:A4;margin:10mm 11mm;}",
+    "body{margin:0;font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:8pt;color:#141210;line-height:1.45;word-break:keep-all;}",
+    ".b-top{border-bottom:2pt solid #14110d;padding-bottom:4pt;margin-bottom:6pt;}",
+    ".b-agency{font-size:6.4pt;letter-spacing:.2em;color:#6f6555;}",
+    ".b-title{font-family:'바탕','Batang',serif;font-size:15.5pt;font-weight:700;margin-top:2pt;line-height:1.2;}",
+    ".b-sub{font-size:6.9pt;color:#5b5245;margin-top:2pt;}",
+    "table.bt{border-collapse:collapse;width:100%;font-size:7.4pt;margin:2pt 0 4pt;}",
+    "table.bt th,table.bt td{border:.5pt solid #9a9081;padding:2pt 3pt;vertical-align:top;line-height:1.38;}",
+    "table.bt th{background:#f1ebe0;font-weight:700;text-align:left;}",
+    "table.bt td.c{text-align:center;}",
+    "table.bt td.lv{text-align:center;font-weight:700;white-space:nowrap;}",
+    "h2.bs{font-family:'바탕','Batang',serif;font-size:9.2pt;font-weight:700;margin:6pt 0 2pt;padding-bottom:1pt;border-bottom:.75pt solid #9a9081;}",
+    ".b-note{font-size:6.4pt;color:#6f6555;line-height:1.4;margin:2pt 0 0;}",
+    ".b-warn{color:#8f2c22;}",
+    "table.bchk td.chk{text-align:center;width:4%;font-size:8pt;line-height:1.2;}",
+    ".b-first{margin:0;padding:0 0 0 9pt;font-size:6.9pt;line-height:1.45;}",
+    ".b-first li{margin:0 0 1.5pt;}",
+    ".appr-b{margin-top:6pt;}"
+  ].join("\n");
+
+  function briefCondText(en) {
+    var p = [];
+    if (state.q) p.push((en ? "search ‘" : "검색어 ‘") + state.q + "’");
+    if (state.year) p.push(en ? String(state.year) : state.year + "년");
+    if (state.cat !== "all") p.push((en ? "medium " : "매체 ") + catN(state.cat));
+    if (state.type !== "all") p.push((en ? "support " : "지원 유형 ") + svcN(state.type));
+    return p.length ? p.join(" · ") : L("조건 없음(전체)", "no filter (all)");
+  }
+
+  function buildBriefDoc() {
+    var en = LANG === "en";
+    var c = dxCompute();
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-BRF-" + code;
+    var list = currentList();
+    var viewN = list.length;
+    var has = c.picked.length > 0;
+    var fmt = c.fmt;
+    var fe = (en && EN && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var m = cmpMat();
+    var me = (en && EN && EN.cmpMat && EN.cmpMat[m.id]) ? EN.cmpMat[m.id] : null;
+    var per = c.period;
+    var qty = Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1));
+    var dmgNames = c.picked.map(function (d) { return (en && EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; });
+    var procNames = c.included.map(function (r) { return en ? r.p.en : r.p.k; });
+    var b = has ? dxBudget(c) : null;
+    var periodTxt = !has ? "—" : (per.hi > 730
+      ? (en ? "approx. " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + " years" : "약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년")
+      : (en ? "approx. " + dxNum(per.lo) + "–" + dxNum(per.hi) + " days" : "약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일"));
+    var moneyTxt = b ? (en ? "₩" + dxNum(b.totLo) + "–" + dxNum(b.totHi) : dxNum(b.totLo) + "–" + dxNum(b.totHi) + "원") : "—";
+    var lvN = function (v) { return en ? dxLv(v) : v; };
+    var gradeN = function (v) { return en ? ({ "상": "High", "중": "Medium", "하": "Low" }[v] || v) : v; };
+    var urgN = en ? ({ "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency) : dxState.urgency;
+    var schedT = en ? ({ "D+0~1일": "within 1 day", "D+14일 이내": "within 14 days", "D+90일 이내": "within 90 days" }[c.sched.t] || c.sched.t) : c.sched.t;
+    var nameTxt = (dxState.name || "").trim() || L("미기재", "Not stated");
+    var checks = en && EN.checklist ? EN.checklist : CMP_CHECK;
+    var pickIdx = [0, 1, 3, 4, 6, 8];
+    var firsts = (me ? me.first : m.first) || [];
+
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>" + L("보존처치 요약 브리핑", "Preservation treatment brief") + " · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + BRIEF_CSS + "</style></head><body lang=\"" + (en ? "EN" : "KO") + "\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="b-top">');
+    g.push('<p class="b-agency">' + L("기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA", "ARCHIVES RESTORATION KOREA") + '</p>');
+    g.push('<p class="b-title">' + L("보존처치 요약 브리핑", "Preservation treatment brief") + '</p>');
+    g.push('<p class="b-sub">' + L("국가기록원 공개 복원 사업 44건 기준 · A4 1장 · 현재 조회 조건과 사전 진단을 반영", "National Archives of Korea · 44 published restoration cases · one A4 page · reflects the current filter and diagnosis") + '</p>');
+    g.push("</div>");
+
+    g.push('<table class="bt info">');
+    g.push('<tr><th style="width:15%">' + L("문서번호", "Document no.") + '</th><td class="c" style="width:35%">' + docNo + '</td><th style="width:15%">' + L("작성일시 · 출력 언어", "Created · language") + '</th><td class="c" style="width:35%">' + esc(t.date) + " " + esc(t.time) + " (KST) · " + L("한국어", "English") + '</td></tr>');
+    g.push('<tr><th>' + L("진단 대상", "Record") + '</th><td>' + esc(nameTxt) + '</td><th>' + L("조회 조건", "Filter") + '</th><td>' + esc(briefCondText(en)) + " · " + L("44건 중 " + viewN + "건", viewN + " of 44") + '</td></tr>');
+    g.push('<tr><th>' + L("재질·형태", "Material · format") + '</th><td>' + esc((fe ? fe.k : fmt.k) + (en ? "" : " (" + fmt.sub + ")")) + '</td><th>' + L("훼손 유형", "Damage types") + '</th><td>' + (has ? esc(dmgNames.join(", ") + " (" + L(dmgNames.length + "종", dmgNames.length + (dmgNames.length > 1 ? " types" : " type")) + ")") : L("선택 없음 — 유형을 고르면 기준이 채워집니다", "Not selected — choose damage types to fill the criteria")) + '</td></tr>');
+    g.push('<tr><th>' + L("수량·긴급도", "Quantity · urgency") + '</th><td>' + dxNum(qty) + L("점·매", " item(s) / sheet(s)") + " · " + esc(urgN) + '</td><th>' + L("권장 공정 · 기간", "Processes · duration") + '</th><td>' + (has ? esc(procNames.join(" → ")) + " · " + esc(periodTxt) : "—") + '</td></tr>');
+    g.push('<tr><th>' + L("추정 예산", "Estimated budget") + '</th><td>' + esc(moneyTxt) + ' <span class="b-note">' + L("부가세 별도", "VAT excluded") + '</span></td><th>' + L("종합 판정", "Assessment") + '</th><td>' + (has ? L("시급성 ", "Urgency ") + gradeN(c.grade) + " · " + L("난이도 ", "difficulty ") + gradeN(c.diff) + " · " + esc(en ? "start " : "착수 ") + esc(schedT) : "—") + '</td></tr>');
+    g.push("</table>");
+
+    /* 1. 핵심 처치 기준 */
+    g.push('<h2 class="bs">1. ' + L("핵심 처치 기준 — 훼손 유형별 공정과 주의", "Key treatment criteria — steps and cautions by damage") + '</h2>');
+    g.push('<table class="bt"><colgroup><col style="width:15%"><col style="width:8%"><col style="width:41%"><col style="width:36%"></colgroup>' +
+      '<tr><th>' + L("공정", "Process") + '</th><th class="c">' + L("판정", "Level") + '</th><th>' + L("처치 기준", "Treatment standard") + '</th><th>' + L("주의", "Caution") + '</th></tr>');
+    c.rows.forEach(function (r) {
+      var pe = (en && EN.dxProc && EN.dxProc[r.p.k]) ? EN.dxProc[r.p.k] : null;
+      var base = pe ? pe.base : r.p.base;
+      var caut = pe ? pe.caution : r.p.caution;
+      var off = r.score <= 0;
+      g.push('<tr' + (off ? ' style="color:#8d8272"' : '') + '><td><b>' + esc(en ? r.p.en : r.p.k) + '</b></td><td class="lv">' + esc(lvN(r.lv.t)) + '</td><td>' + esc(off ? L("이번 조합에서는 적용하지 않습니다.", "Not applied to this combination.") : base) + '</td><td class="b-note">' + esc(off ? "—" : caut) + '</td></tr>');
+    });
+    g.push("</table>");
+    g.push('<p class="b-note">' + L("※ 판정은 형태·훼손 유형·긴급도·수량을 합산한 사전 검토값입니다. 실제 범위와 순서는 보존처리 전문가의 현장 조사와 시료 시험으로 확정합니다." + (has ? "" : " 훼손 유형을 선택하지 않아 형태 기준의 기본 판정만 표시합니다 — 유형을 고르면 처치 기준과 공정이 채워집니다."), "※ Levels are a pre-review value combining format, damage, urgency and quantity. Actual scope and order must be fixed by an on-site survey and sample tests." + (has ? "" : " No damage type is selected, so only the format-based default levels are shown — choose damage types to fill the criteria and processes.")) + '</p>');
+
+    /* 2. 발주 체크 포인트 */
+    g.push('<h2 class="bs">2. ' + L("발주 체크 포인트", "Procurement checkpoints") + '</h2>');
+    g.push('<table class="bt"><tr><td style="width:40%">' +
+      '<b>' + L("먼저 할 일 · " + m.k, "First steps · " + (me ? me.k : m.k)) + '</b><ol class="b-first">' +
+      firsts.map(function (x) { return '<li><b>' + esc(x.t) + '</b> — ' + esc(x.s) + '</li>'; }).join("") + '</ol>' +
+      '<p class="b-note">' + L("재질 주의: ", "Material note: ") + esc(me ? me.note : m.note) + '</p></td>' +
+      '<td style="width:60%"><table class="bt bchk" style="margin:0"><tbody>' + pickIdx.map(function (ix, i) {
+        return '<tr><td class="chk">☐</td><td>' + (i + 1) + '. ' + esc(checks[ix]) + '</td></tr>';
+      }).join("") + '</tbody></table></td></tr></table>');
+    g.push('<p class="b-note">' + L("※ 견적은 2곳 이상을 같은 항목으로 받고, 공정 범위·재료·인일이 같은 조건인지 먼저 확인합니다. 조건이 다르면 금액 차이는 의미가 없습니다.", "※ Obtain at least two quotations on the same items, and check first that scope, materials and man-days are comparable. If they differ, the price difference means nothing.") + '</p>');
+
+    /* 3. 근거 사례 */
+    g.push('<h2 class="bs">3. ' + L("근거 사례 — 현재 조회 조건", "Reference cases — current filter") + '</h2>');
+    g.push('<p class="b-note" style="font-size:7.2pt;color:#332c23">' + L(
+      "현재 조회 조건 " + viewN + "건 가운데 대표 사례입니다. 사례별 상세와 훼손 통계는 사례 보고서(ARC-RS)와 요약 보고서(ARC-SM)에 담기고, 공법 단가·기간 비교는 공법 비교·발주 Q&amp;A(ARC-TM)를 참조하십시오.",
+      "Representative cases from the " + viewN + " in the current filter. Case-level detail and damage statistics are in the case report (ARC-RS) and summary report (ARC-SM); unit costs and lead times are compared in the methods & procurement Q&A (ARC-TM).") + '</p>');
+    g.push('<table class="bt"><colgroup><col style="width:7%"><col style="width:42%"><col style="width:33%"><col style="width:18%"></colgroup>' +
+      '<tr><th class="c">' + L("연도", "Year") + '</th><th>' + L("기록물", "Record") + '</th><th>' + L("요청 기관", "Institution") + '</th><th>' + L("지원 유형", "Support") + '</th></tr>' +
+      list.slice(0, 3).map(function (x) {
+        return '<tr><td class="c">' + esc(x.y || "—") + '</td><td>' + esc(cF(x, "t")) + '</td><td>' + esc(cF(x, "o")) + '</td><td>' + esc(svcN(x.s)) + '</td></tr>';
+      }).join("") + '</table>');
+
+    /* 4. 근거와 한계 */
+    g.push('<h2 class="bs">4. ' + L("근거와 한계", "Basis and limits") + '</h2>');
+    g.push('<p class="b-note" style="font-size:7.2pt;color:#332c23">' + L(
+      "이 브리핑은 국가기록원이 공개한 복원 사례와 국내 종이·사진 기록물 보존처리의 일반 절차, 공개 단가 구간을 참고한 사전 검토 자료입니다. 예산은 공정별 인일(1인 1일 6시간)과 참고 단가를 곱한 추정 범위로 공식 원가계산이 아니며 부가세는 별도입니다. 생성은 브라우저 안에서만 이루어져 어떤 데이터도 외부로 전송되지 않습니다(0B).",
+      "This brief is pre-review material based on the National Archives' published cases, general conservation practice for paper and photographic records in Korea and published price ranges. The budget is an estimate from man-days (one person, six hours a day) and reference prices, not an official cost calculation; VAT is separate. Everything is generated in the browser and nothing is transmitted (0 B).") + '</p>');
+    g.push('<table class="bt appr-b"><tr><th style="width:12%">' + L("결재", "Approval") + '</th><th>' + L("담당", "Prepared") + '</th><th>' + L("검토", "Reviewed") + '</th><th>' + L("승인", "Approved") + '</th></tr>' +
+      '<tr><td class="c">' + L("서명 · 일자", "Signature · date") + '</td><td style="height:22pt"></td><td></td><td></td></tr></table>');
+    g.push('<p class="b-note">' + docNo + " · " + L("기록유산 복원 아카이브에서 화면 값으로 자동 생성", "Generated from the on-screen values by Archives Restoration Korea") + '</p>');
+    g.push('</div></body></html>');
+    return g.join("\n");
+  }
+
+  function downloadBrief(btn) {
+    var html = buildBriefDoc();
+    if (!html) return;
+    var t = nowParts();
+    var en = LANG === "en";
+    var fname = (en ? "preservation-brief_" : "보존처치-요약브리핑_") + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = L("🧭 내려받음 ✓", "🧭 Downloaded ✓");
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
 
   /* ---------- 훼손 사전 진단 · 복원 처리 시방서 ---------- */
   var DX_FORMATS = [
@@ -3190,14 +3618,16 @@
     var picked = c.picked;
     var fe = (LANG === "en" && EN && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
     var fmtName = fe ? fe.k : fmt.k;
-    var docName = L("📄 시방서·진단서 (.doc)", "📄 Specification (.doc, KO)");
-    var budName = L("📑 예산 내역서 (.doc)", "📑 Budget (.doc, KO)");
-    var ckName = L("📋 검수 체크리스트 (.doc)", "📋 Checklist (.doc, KO)");
-    var mnName = L("📘 사후관리 매뉴얼 (.doc)", "📘 Manual (.doc, KO)");
+    var docName = L("📄 시방서·진단서 (.doc)", "📄 Specification (.doc)");
+    var budName = L("📑 예산 내역서 (.doc)", "📑 Budget (.doc)");
+    var ckName = L("📋 검수 체크리스트 (.doc)", "📋 Checklist (.doc)");
+    var mnName = L("📘 사후관리 매뉴얼 (.doc)", "📘 Manual (.doc)");
+    var brName = L("🧭 브리핑 (A4 1장)", "🧭 Brief (A4, 1p)");
     if (!picked.length) {
       res.innerHTML = '<div class="dx-res-head"><h3>' + L("진단 결과", "Diagnosis result") + '</h3><span class="dx-badge">' + L("선택 대기", "Waiting for input") + '</span></div>' +
         '<p class="dx-wait">' + L("훼손 유형을 하나 이상 선택하면 권장 복원 공정과 예상 기간, 공정별 공수와 예산까지 산출됩니다. 같은 손상이라도 형태에 따라 다른 공정이 권장됩니다 — 예를 들어 사진의 황변에는 탈산 대신 저습 보관과 디지털화를 권합니다.", "Select at least one damage type to calculate the recommended treatment steps, estimated duration, per-process labour and a budget. The same damage suggests different steps by format — for yellowing in a photograph, for example, low-humidity storage and digitization are recommended instead of deacidification.") + '</p>' +
         '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">' + L("선택 초기화", "Clear selection") + '</button>' +
+        '<button class="btn btn-solid" type="button" id="dxBriefBtn" disabled>' + brName + '</button>' +
         '<button class="btn btn-solid" type="button" id="dxDocBtn" disabled>' + docName + '</button>' +
         '<button class="btn btn-solid" type="button" id="dxBudgetBtn" disabled>' + budName + '</button>' +
         '<button class="btn btn-solid" type="button" id="dxCheckBtn" disabled>' + ckName + '</button>' +
@@ -3255,6 +3685,7 @@
       '<button class="btn btn-line btn-sm dx-envbtn" type="button" data-envsel="' + esc(envOfFmt().id) + '">' + L("🌡️ 보존환경 기준표 보기", "🌡️ View environment standards") + '</button></div>' +
       bdBlockHtml(c) +
       '<div class="dx-act"><button class="btn btn-line" type="button" id="dxReset">' + L("선택 초기화", "Clear selection") + '</button>' +
+      '<button class="btn btn-solid" type="button" id="dxBriefBtn">' + brName + '</button>' +
       '<button class="btn btn-solid" type="button" id="dxDocBtn">' + docName + '</button>' +
       '<button class="btn btn-solid" type="button" id="dxBudgetBtn">' + budName + '</button>' +
       '<button class="btn btn-solid" type="button" id="dxCheckBtn">' + ckName + '</button>' +
@@ -3334,6 +3765,8 @@
     if (bd && !bd.disabled) { downloadBudgetDoc(bd); return; }
     var ck = e.target.closest("#dxCheckBtn");
     if (ck && !ck.disabled) { downloadChecklistDoc(dxChecklistCtx(), ck); return; }
+    var br = e.target.closest("#dxBriefBtn");
+    if (br && !br.disabled) { downloadBrief(br); return; }
     var b = e.target.closest("#dxDocBtn");
     if (b && !b.disabled) downloadSpecDoc(b);
   });
@@ -3866,6 +4299,7 @@
   ].join("\n");
 
   function buildMethodDoc() {
+    if (LANG === "en") return buildMethodDocEN();
     var t = nowParts();
     var code = t.stamp + "-" + t.time.replace(":", "");
     var docNo = "ARC-TM-" + code;
@@ -4005,13 +4439,182 @@
     return g.join("\n");
   }
 
+  var CMP_QSUM_EN = [
+    ["Requesting a quote", "Send the record name, quantity, material, damage photographs and scope"],
+    ["Comparing unit costs", "Ask for process, quantity, materials and man-days item by item"],
+    ["Small orders", "Minimum survey and drying labour raises the unit cost per item"],
+    ["Contract method", "Direct contract or two or more quotes, by amount and institutional rules"],
+    ["Inspection", "Check before/after photographs, treatment log, materials and digital specifications"],
+    ["Defects", "Agree a free re-treatment period for problems caused by the treatment"],
+    ["Storage", "Acid-free containers, environment standards, 30-day stabilisation and quarterly checks"]
+  ];
+  var CMP_QN_EN = [
+    ["What should I send when requesting a quote?",
+      "The record name, quantity (sheets or items), material, damage types, current storage condition, front, back and close-up photographs of the damage, target completion date, budget range and whether digitization or containers are included. A request that only asks \u201ccan this be restored?\u201d without photographs lets each supplier set a wide scope, and the prices diverge. Using the damage names in chapter 2 of this document helps align quotations item by item."],
+    ["Why do suppliers differ by a factor of two for the same material?",
+      "The quoted scope (partial or full backing), materials (type and thickness of mulberry paper), whether condition survey and sample tests are included, whether digitization and containers are included, and the daily labour rate all differ. Ask for process, quantity, materials and man-days item by item, with included and excluded items marked, then compare."],
+    ["Are the unit costs in the table official prices?",
+      "No. They are estimated ranges derived from published restoration projects and market reference prices, divided per process unit. An official estimated price is built from labour rates and cost calculation under the institution\u2019s contract rules; this table is for sizing a project beforehand."],
+    ["Can I commission a single item? Why is there a minimum?",
+      "Yes, but survey, material preparation, drying and pressing take time regardless of quantity, so a minimum labour charge applies and the unit cost comes out higher than the table. For small quantities, stabilise the item as an emergency first and combine the full treatment with other work."],
+    ["Does the unit cost fall for large quantities?",
+      "Survey, drying and material preparation do not scale exactly with quantity, so above about 100 items the unit cost often falls. It rises again if the degree of damage varies within the same type, so ask for unit costs by quantity band in the quotation."],
+    ["How do I commission urgent mould or water damage?",
+      "Isolation and drying come first, then a reduced-scope \u201cemergency stabilisation\u201d is commissioned separately. Full treatment waits until the condition is stable, and any urgency surcharge is agreed before contract and stated in the quotation. At the emergency stage, environment control matters more than chemical spraying."],
+    ["Are VAT and transport included?",
+      "The table\u2019s unit costs exclude VAT, transport, insurance and containers. The quotation should state VAT included or excluded, return transport, insurance and box costs separately so that totals can be compared."],
+    ["May I use a direct contract, or must I obtain several quotes?",
+      "It depends on the amount and the institution\u2019s contract rules. The threshold for a small direct contract differs between national and local contract rules, so the contract department must confirm. Either way, obtaining two or more quotations on the same items with the comparison table in chapter 6 helps both review and inspection."],
+    ["What should be checked at inspection?",
+      "Before and after photographs, the treatment log, materials and chemicals used, whether any new damage occurred, changes in colour, dimensions and strength, and digital file specifications (600dpi or higher, colour difference recorded). Using the items in the start & completion checklist (ARC-CK) reduces omissions."],
+    ["How should defect and re-treatment terms be set?",
+      "Problems caused by the treatment — lifted backing, colour bleeding, mould returning — should carry a free re-treatment period after completion (for example six months). Biological damage or discoloration caused by the storage environment should be separated in the contract so that responsibility is clear."],
+    ["Who is liable if the original is damaged or lost during work?",
+      "Risk during transport and treatment is set in the contract. When items leave for a supplier\u2019s studio, require records insurance, a handover sheet, photographic records and the dates of dispatch and return, and work inside the institution where possible."],
+    ["Should digitization be commissioned together?",
+      "Include before-treatment photography in the quotation, and commission post-treatment capture at 600dpi or higher, colour correction and an access surrogate together. State file format (TIFF or JPEG), colour space, checksum and delivery media in the quotation."],
+    ["How far does a supplier handle pest and mould control?",
+      "Fumigation and insecticide treatment are a specialist pest-control field. If a conservation supplier undertakes them, check the pest-control licence and the chemicals, concentrations and ventilation records; it is safer for the institution to hold a separate pest-control contract. Confirm that no chemical residue remains on the item afterwards."],
+    ["What should I require for storage and display after treatment?",
+      "Store in acid-free boxes and envelopes matching the temperature, humidity and illuminance in the environment standards by material, and record the first 30 days of stabilisation and quarterly checks. Requiring container specifications and an environment record at delivery in the purchase order keeps later management continuous."]
+  ];
+  var CMP_APPROVE_EN = ["Process scope (partial/full, steps included)", "Materials and chemicals (mulberry paper, adhesive, solvent)", "Man-days · daily labour rate", "Amount (VAT, transport, insurance included?)", "Work period · delivery date", "Defects · re-treatment · digitization included?"];
+
+  function buildMethodDocEN() {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-TM-" + code;
+    var refDx = "ARC-DX-" + code, refBd = "ARC-BD-" + code, refCk = "ARC-CK-" + code, refPm = "ARC-PM-" + code;
+    var m = cmpMat();
+    var me = (EN.cmpMat && EN.cmpMat[m.id]) ? EN.cmpMat[m.id] : null;
+    var mm = { k: me ? me.k : m.k, sub: me ? me.sub : m.sub, lede: me ? me.lede : m.lede, note: me ? me.note : m.note, cells: me ? me.cells : m.cells, first: me ? me.first : m.first };
+    var qty = Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1));
+    var picked = dxPicked().map(function (d) { return (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; }).join(", ");
+    var dmgN = function (k) { return (EN.cmpDmg && EN.cmpDmg[k]) ? EN.cmpDmg[k].k : k; };
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Restoration methods comparison and procurement Q&A · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + CMP_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Restoration methods comparison<br>and procurement Q&amp;A</p>');
+    g.push('<p class="doc-sub">Document no. ' + docNo + " · created " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">PROCUREMENT REFERENCE</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Target material</th><td class="c"><b>' + esc(mm.k) + '</b></td><th>Medium · format</th><td>' + esc(mm.sub) + "</td></tr>");
+    g.push('<tr><th>Comparison scope</th><td colspan="3">Insect damage · mould · acidification · tears · discoloration · loss — six damage types</td></tr>');
+    g.push('<tr><th>Order quantity (ref.)</th><td class="c">' + dxNum(qty) + ' item(s)</td><th>Planned order date</th><td></td></tr>');
+    g.push('<tr><th>Diagnosis selection</th><td colspan="3">' + (picked ? esc(picked) : "Not selected — check the types in the chapter 2 table") + "</td></tr>");
+    g.push('<tr><th>Linked documents</th><td colspan="3">Specification ' + refDx + " · Budget " + refBd + " · Inspection checklist " + refCk + " · Preservation manual " + refPm + ' <span class="muted">(same issue code)</span></td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. How to use this document</h2>');
+    g.push('<p class="lead">This reference gathers, in one set, which method to choose by material and damage type, what the cost and lead time are likely to be, and what to check when ordering. Chapter 2 compares the six damage types for the selected material (\u201c' + esc(mm.k) + '\u201d) from a procurement point of view; chapter 3 widens the same basis to all six materials. The Q&amp;A in chapter 4, the checklist in chapter 5 and the quotation comparison in chapter 6 are written to be copied directly into a purchase order and contract.</p>');
+    g.push('<div class="box"><b>Sequence</b> · ① sort the damage into six types and photograph it → ② check method, unit cost and lead time in chapter 2 → ③ fix scope and contract terms with the chapter 4 Q&amp;A → ④ compare two or more suppliers on the same items in the chapter 6 table → ⑤ inspect with the chapter 5 checklist. Storage and display after treatment continue in the preservation manual (' + refPm + ').</div>');
+
+    g.push('<h2 class="sec">2. ' + esc(mm.k) + ' — method, unit cost and lead time by damage type</h2>');
+    g.push('<p class="body">' + esc(mm.lede) + "</p>");
+    g.push('<p class="muted">' + esc(mm.k) + ' · six types compared · unit cost is an estimated range of materials and labour per item; survey, drying and VAT are separate.</p>');
+    g.push('<table class="t cmp2">' +
+      '<colgroup><col style="width:8%"><col style="width:17%"><col style="width:31%"><col style="width:13%"><col style="width:8%"><col style="width:23%"></colgroup><thead>' +
+      '<tr><th>Damage</th><th>Recommended method</th><th>Process</th><th class="c">Unit cost</th><th class="c">Lead time</th><th>Check before ordering</th></tr></thead><tbody>');
+    CMP_DMG.forEach(function (d) {
+      var c = mm.cells[d.k];
+      g.push('<tr><td><b>' + esc(dmgN(d.k)) + '</b></td><td>' + esc(c.m) + '</td><td class="muted">' + esc(c.p) + '</td><td class="pc c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpDays(c)) + '</td><td class="muted">' + esc(c.n) + "</td></tr>");
+    });
+    g.push("</tbody></table>");
+    g.push('<h3 class="sub">2.1 Quantity scaling — materials and labour only</h3>');
+    g.push('<table class="t"><colgroup><col style="width:22%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"></colgroup><thead>' +
+      '<tr><th>Damage</th><th class="c">1 item</th><th class="c">10 items</th><th class="c">50 items</th><th class="c">Entered qty (' + dxNum(qty) + ')</th></tr></thead><tbody>');
+    CMP_DMG.forEach(function (d) {
+      var c = mm.cells[d.k];
+      g.push('<tr><td><b>' + esc(dmgN(d.k)) + '</b></td><td class="c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpRange(c.lo * 10, c.hi * 10)) + '</td><td class="c">' + esc(cmpRange(c.lo * 50, c.hi * 50)) + '</td><td class="c">' + esc(cmpRange(c.lo * qty, c.hi * qty)) + "</td></tr>");
+    });
+    g.push("</tbody></table>");
+    g.push('<p class="muted">Note: multiplied figures are a simple scaling of materials and labour. Actual orders add condition survey, drying and pressing, minimum mobilisation labour and VAT, and unit costs often fall above 100 items. Exact amounts are fixed by on-site survey and quotations.</p>');
+
+    g.push('<h2 class="sec">3. Six materials at a glance — same damage, different method</h2>');
+    g.push('<p class="body">When the material changes, the same-named damage is treated differently and priced differently. The tables below set out all six materials on the same basis; find the material to be ordered and read that row.</p>');
+    CMP_MATS.forEach(function (x, i) {
+      var xe = (EN.cmpMat && EN.cmpMat[x.id]) ? EN.cmpMat[x.id] : null;
+      var xx = xe ? { k: xe.k, sub: xe.sub, cells: xe.cells } : x;
+      var sel = x.id === m.id;
+      g.push('<h3 class="sub">3.' + (i + 1) + " " + esc(xx.k) + " — " + esc(xx.sub) + (sel ? ' <span class="muted">— this order</span>' : "") + "</h3>");
+      g.push('<table class="t cmp2"><colgroup><col style="width:12%"><col style="width:34%"><col style="width:16%"><col style="width:10%"><col style="width:28%"></colgroup><thead>' +
+        '<tr><th>Damage</th><th>Recommended method</th><th class="c">Unit cost</th><th class="c">Lead time</th><th>Check before ordering</th></tr></thead><tbody>');
+      CMP_DMG.forEach(function (d) {
+        var c = xx.cells[d.k];
+        g.push('<tr><td><b>' + esc(dmgN(d.k)) + '</b></td><td>' + esc(c.m) + '</td><td class="pc c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpDays(c)) + '</td><td class="muted">' + esc(c.n) + "</td></tr>");
+      });
+      g.push("</tbody></table>");
+    });
+
+    g.push('<h2 class="sec">4. Procurement Q&amp;A</h2>');
+    g.push('<p class="body">Recurring field questions are split into a summary and detailed answers. Read the conclusion in the summary first, then copy the answers you need into the purchase order and contract.</p>');
+    g.push('<table class="t qs"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th>Topic</th><th>One-line conclusion</th></tr></thead><tbody>');
+    CMP_QSUM_EN.forEach(function (r) { g.push('<tr><td class="k">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"); });
+    g.push("</tbody></table>");
+    CMP_QN_EN.forEach(function (q, i) {
+      g.push('<div class="qwrap"><p class="qa"><b>Q' + (i + 1) + ".</b> " + esc(q[0]) + '</p><p class="qa-a"><b>A.</b> ' + esc(q[1]) + "</p></div>");
+    });
+
+    g.push('<h2 class="sec">5. Checklist before ordering</h2>');
+    g.push('<p class="body">Confirm every item below before writing the purchase order. Where an item cannot be confirmed, state that in the order and make the order conditional on confirmation after the condition survey.</p>');
+    g.push('<table class="t"><colgroup><col style="width:6%"><col style="width:76%"><col style="width:9%"><col style="width:9%"></colgroup><thead><tr><th class="c">No.</th><th>Check</th><th class="c">Done</th><th class="c">By</th></tr></thead><tbody>');
+    var checks = EN.checklist || CMP_CHECK;
+    checks.forEach(function (s, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td>" + esc(s) + '</td><td class="chkcell">☐</td><td></td></tr>');
+    });
+    g.push('<tr><th colspan="4">Notes · special conditions</th></tr><tr><td colspan="4" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">6. Quotation comparison (three suppliers)</h2>');
+    g.push('<p class="body">Enter quotations received on the same items side by side. Do not compare amounts alone; first check that scope, materials and man-days are on the same terms. If the terms differ, the price difference means nothing.</p>');
+    g.push('<table class="t"><colgroup><col style="width:26%"><col style="width:24.6%"><col style="width:24.6%"><col style="width:24.8%"></colgroup><thead>' +
+      '<tr><th>Item</th><th class="c">Supplier A</th><th class="c">Supplier B</th><th class="c">Supplier C</th></tr></thead><tbody>');
+    g.push('<tr><td><b>Supplier name</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>');
+    CMP_APPROVE_EN.forEach(function (r) { g.push('<tr><td><b>' + esc(r) + '</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>'); });
+    g.push("</tbody></table>");
+    g.push('<div class="qwrap"><p class="body" style="margin-top:7pt"><b>Overall assessment · reason for selection</b></p><div class="writebox">&nbsp;</div></div>');
+
+    g.push('<h2 class="sec">7. Approval</h2>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">APPROVAL</th><th class="c">Prepared</th><th class="c">Reviewed</th><th class="c">Approved</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>Department · post</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Name</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Date</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">Note: this document is a procurement reference, not a contract. Confirmed amounts and periods belong in the contract and work order.</p>');
+
+    g.push('<h2 class="sec">Appendix. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>Method descriptions summarise general conservation practice for paper, leather, metal, photographic, textile and audiovisual records in Korea. Even within one material, the process and order depend on the cause and extent of damage.</li>");
+    g.push("<li>Unit costs are estimated ranges per item, from per-process man-days (one person, six hours a day) and market reference prices for materials and chemicals. They are not an official cost calculation or quantity survey; VAT, transport, insurance and containers are separate.</li>");
+    g.push("<li>The contract method and amount basis follow the institution\u2019s contract rules and national or local contract law. This document does not replace that judgement.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose \u2018Yes\u2019 to open it.</li>");
+    g.push("</ul>");
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">The above is submitted for procurement review.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(t.date) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">Ordering institution : ______________________________  (seal)</p>');
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + esc(mm.k) + " · 6 materials, 36 methods</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadMethodDoc(btn) {
     var html = buildMethodDoc();
     if (!html) return;
     var t = nowParts();
     var m = cmpMat();
     var nm = String(m.k).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "");
-    var fname = "복원-공법비교-발주QnA_" + nm + "_" + t.stamp + ".doc";
+    var fname = LANG === "en" ? "restoration-methods-procurement-QA_" + m.id + "_" + t.stamp + ".doc" : "복원-공법비교-발주QnA_" + nm + "_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4066,6 +4669,7 @@
   }
 
   function buildSpecDoc() {
+    if (LANG === "en") return buildSpecDocEN();
     var c = dxCompute();
     if (!c.picked.length) return "";
     var t = nowParts();
@@ -4184,11 +4788,156 @@
     return g.join("\n");
   }
 
+  var DX_UNIV_EN = [
+    "Never attach self-adhesive tape, cyanoacrylate or office glue directly to the original.",
+    "Never wash the original with water or dry it in direct sunlight or near a heater.",
+    "Treat with the minimum intervention that does not cover the original, and keep before/after photographs and a treatment log.",
+    "This specification is for pre-review; the actual scope is fixed after an on-site condition survey and sample tests by a conservator."
+  ];
+
+  function buildSpecDocEN() {
+    var c = dxCompute();
+    if (!c.picked.length) return "";
+    var t = nowParts();
+    var fmt = c.fmt;
+    var fe = (EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var per = c.period;
+    var name = (dxState.name || "").trim() || "Not stated";
+    var docNo = "ARC-DX-" + t.stamp + "-" + t.time.replace(":", "");
+    var dmgN = c.picked.map(function (d) { return (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; }).join(", ");
+    var procNames = c.included.map(function (r) { return r.p.en; }).join(" → ");
+    var urg = { "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency;
+    var grade = function (v) { return { "상": "High", "중": "Medium", "하": "Low" }[v] || v; };
+    var schedT = { "D+0~1일": "within 1 day", "D+14일 이내": "within 14 days", "D+90일 이내": "within 90 days" }[c.sched.t] || c.sched.t;
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Pre-treatment condition diagnosis and treatment specification · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + SPEC_EXTRA_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Pre-treatment condition diagnosis<br>and treatment specification</p>');
+    g.push('<p class="doc-sub">Document no. ' + docNo + " · dated " + esc(t.date) + " " + esc(t.time) + " (KST)</p>");
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Record</th><td>' + esc(name) + '</td><th>Diagnosis no.</th><td class="c">' + docNo + "</td></tr>");
+    g.push('<tr><th>Format</th><td class="c">' + esc(fe ? fe.k : fmt.k) + '</td><th>Quantity</th><td class="c">' + dxNum(per.qty) + " item(s) / sheet(s)</td></tr>");
+    g.push('<tr><th>Urgency</th><td class="c">' + esc(urg) + '</td><th>Overall urgency</th><td class="c">' + esc(grade(c.grade)) + "</td></tr>");
+    g.push('<tr><th>Holding / requesting institution</th><td></td><th>Department</th><td></td></tr>');
+    g.push('<tr><th>Purpose</th><td colspan="3">☐ Procurement of conservation  ☐ Budget and staffing  ☐ Check before exhibition or access  ☐ Other : ________________</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Diagnosis overview</h2>');
+    g.push('<p class="body">This diagnosis was produced with the pre-treatment diagnosis tool of Archives Restoration Korea. The format is \u201c' + esc(fe ? fe.k : fmt.k) + '\u201d; the damage types confirmed are \u201c' + esc(dmgN) + '\u201d (' + c.picked.length + ' type(s)); the quantity is ' + dxNum(per.qty) + ' item(s)/sheet(s), and urgency was entered as \u201c' + esc(urg) + '\u201d. The recommended steps are ' + esc(procNames) + ', with an estimated duration of about ' + dxNum(per.lo) + '–' + dxNum(per.hi) + ' days for one person. Actual scope and order are fixed by an on-site survey and sample tests.</p>');
+    g.push('<div class="box"><b>Overall</b> · urgency <b>' + esc(grade(c.grade)) + '</b> · treatment difficulty <b>' + esc(grade(c.diff)) + '</b> · recommended start <b>' + esc(schedT) + '</b></div>');
+
+    g.push('<h2 class="sec">2. Condition checklist</h2>');
+    g.push('<p class="body">Selected damage types are ticked. The observations summarise the input and are extended by location, extent and degree during the on-site survey.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:22%"><col style="width:9%"><col style="width:64%"></colgroup>' +
+      '<tr><th class="c">No.</th><th>Item</th><th class="c">Check</th><th>Observation</th></tr>');
+    DX_DMG.forEach(function (d, i) {
+      var on = !!dxState.dmg[d.k];
+      var de = (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k] : null;
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(de ? de.k : d.k) + '</b></td><td class="chkcell">' + (on ? "☑" : "☐") + '</td><td>' + (on ? esc(de ? de.sign : d.sign) : "—") + '</td></tr>');
+    });
+    g.push('<tr><td class="c">7</td><td><b>Other observation</b></td><td class="chkcell">☐</td><td>&nbsp;</td></tr>');
+    g.push('<tr><th colspan="4">Overall observation</th></tr>');
+    g.push('<tr><td colspan="4" style="height:46pt">&nbsp;</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">3. Assessment</h2>');
+    g.push('<table class="t"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup>' +
+      '<tr><th>Urgency</th><td class="c"><b>' + esc(grade(c.grade)) + '</b></td><th>Treatment difficulty</th><td class="c"><b>' + esc(grade(c.diff)) + '</b></td></tr>' +
+      '<tr><th>Recommended steps</th><td>' + esc(procNames) + ' (' + c.included.length + ')</td><th>Estimated duration</th><td class="c">approx. ' + dxNum(per.lo) + '–' + dxNum(per.hi) + ' days (one person)</td></tr>' +
+      '<tr><th>Recommended start</th><td colspan="3">' + esc(schedT) + '</td></tr></table>');
+
+    g.push('<h2 class="sec">4. Recommended steps and treatment specification</h2>');
+    g.push('<p class="lead">The order follows normal conservation practice for paper records. Confirm the essential steps marked in bold first, and decide conditional steps after sample tests.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:8%"><col style="width:48%"><col style="width:26%"></colgroup>' +
+      '<tr><th class="c">No.</th><th>Step</th><th class="c">Level</th><th>Specification</th><th>Caution</th></tr>');
+    c.included.forEach(function (r, i) {
+      var pe = (EN.dxProc && EN.dxProc[r.p.k]) ? EN.dxProc[r.p.k] : null;
+      var body = r.notesEn.length ? r.notesEn.join(" ") : (pe ? pe.base : r.p.base);
+      var caution = (pe ? pe.caution : r.p.caution) + (r.riskEn ? " " + r.riskEn : (r.risk ? "" : ""));
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(r.p.en) + '</b></td><td class="c">' + esc(dxLv(r.lv.t)) + '</td><td>' + esc(body) + '</td><td class="muted">' + esc(caution) + '</td></tr>');
+    });
+    if (c.excluded.length) {
+      g.push('<tr><td class="c">—</td><td><b>Not applied</b></td><td class="c">—</td><td colspan="2">' + c.excluded.map(function (r) { return esc(r.p.en); }).join(", ") + ' — excluded as not recommended or not safe for this combination of damage and format.</td></tr>');
+    }
+    g.push("</table>");
+
+    g.push('<h2 class="sec">5. Estimated duration and input</h2>');
+    g.push('<table class="t"><colgroup><col style="width:24%"><col style="width:16%"><col style="width:60%"></colgroup>' +
+      '<tr><th>Stage</th><th class="c">Days</th><th>Details</th></tr>' +
+      '<tr><td>Condition survey and records</td><td class="c">' + per.survey + '</td><td>Damage map by area, before-treatment photography, sample tests</td></tr>' +
+      '<tr><td>Treatment</td><td class="c">' + dxNum(per.workDays) + '</td><td>' + esc(procNames) + '</td></tr>' +
+      '<tr><td>Drying and inspection</td><td class="c">' + per.dry + '</td><td>Gentle drying and pressing, after-treatment photography, quality inspection</td></tr>' +
+      '<tr><th>Total</th><td class="c"><b>approx. ' + dxNum(per.lo) + '–' + dxNum(per.hi) + ' days</b></td><td>One person, six hours a day · varies with condition and the institution</td></tr></table>');
+    g.push('<p class="muted">Note: treatment days are an approximation from ' + dxNum(per.qty) + ' item(s)/sheet(s), ' + c.picked.length + ' damage type(s) and the format\u2019s standard handling time (' + fmt.unit + ' min/item).' + (per.workDays > 20 || per.qty >= 100 ? ' For this volume, consider two or more staff in parallel and splitting the order by process.' : '') + '</p>');
+
+    g.push('<h2 class="sec">6. Recommended storage environment</h2>');
+    g.push('<table class="t"><colgroup><col style="width:18%"><col style="width:82%"></colgroup><tr><th>Item</th><th>Recommended standard</th></tr>');
+    (fe ? fe.env : fmt.env).forEach(function (e) {
+      g.push('<tr><td><b>' + esc(e[0]) + '</b></td><td>' + esc(e[1]) + '</td></tr>');
+    });
+    g.push("</table>");
+    g.push('<p class="muted">Note: avoid 24-hour swings in temperature and humidity, record readings at least monthly in the stack, and manage illuminance and UV together during display and access.</p>');
+
+    g.push('<h2 class="sec">7. Cautions and prohibited actions</h2>');
+    g.push('<ol class="cau">');
+    var cauts = DX_UNIV_EN.slice();
+    var inc = {};
+    c.included.forEach(function (r) { inc[r.p.k] = true; });
+    function addCaut(list) {
+      list.forEach(function (x) {
+        if (x.p && !x.p.some(function (k) { return inc[k]; })) return;
+        if (cauts.indexOf(x.s) === -1) cauts.push(x.s);
+      });
+    }
+    addCaut(fe ? fe.cautions : fmt.cautions);
+    c.picked.forEach(function (d) {
+      var de = (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k] : null;
+      addCaut(de ? de.cautions : d.cautions);
+    });
+    cauts.forEach(function (s) { g.push("<li>" + esc(s) + "</li>"); });
+    g.push("</ol>");
+
+    g.push('<h2 class="sec">8. Signature</h2>');
+    g.push('<table class="t sign"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:16%"><col style="width:24%"><col style="width:22%"></colgroup>' +
+      '<tr><th>Role</th><th>Department · post</th><th>Name</th><th>Signature</th><th>Date</th></tr>' +
+      '<tr><td class="c"><b>Prepared</b><br><span class="muted">diagnosis</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>Reviewed</b><br><span class="muted">conservator</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>Approved</b><br><span class="muted">head of department</span></td><td></td><td></td><td></td><td></td></tr></table>');
+
+    g.push('<h2 class="sec">Appendix. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>Recommended steps are pre-review values combining general conservation practice for paper and photographic records in Korea by format and damage type.</li>");
+    g.push("<li>Format adjustments: deacidification is not applied to photographic emulsion, and wet cleaning of photographs is left to a conservator's judgement. Blueprint and ozalid drawings are sensitive to alkali and water and are excluded or tested locally first.</li>");
+    g.push("<li>Estimated duration assumes one person, six hours a day, including survey, treatment, drying and inspection, and varies with the actual condition, area and soiling of the item and with the institution's staff and equipment.</li>");
+    g.push("<li>For large quantities or durations over a year, consider splitting the order and assigning dedicated staff. This document supports procurement and budget review; it is not a completed treatment plan.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose \u2018Yes\u2019 to open it.</li>");
+    g.push("</ul>");
+    g.push('<p style="margin-top:20pt;text-align:center;font-size:9.5pt">The above is diagnosed.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(t.date) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">Diagnosing institution : ______________________________  (seal)</p>');
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + esc(fe ? fe.k : fmt.k) + " · " + c.picked.length + " damage type(s)</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadSpecDoc(btn) {
     var html = buildSpecDoc();
     if (!html) return;
     var t = nowParts();
-    var fname = "복원-처리-시방서_" + DX_FORMATS[dxState.fmt].k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
+    var fmt = DX_FORMATS[dxState.fmt];
+    var fe = (LANG === "en" && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var fname = LANG === "en" ? "treatment-specification_" + (fe ? fe.k.toLowerCase().replace(/[^a-z0-9]+/g, "-") : fmt.id) + "_" + t.stamp + ".doc" : "복원-처리-시방서_" + fmt.k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4219,6 +4968,7 @@
   ].join("\n");
 
   function buildBudgetDoc() {
+    if (LANG === "en") return buildBudgetDocEN();
     var c = dxCompute();
     if (!c.picked.length) return "";
     var b = dxBudget(c);
@@ -4356,11 +5106,155 @@
     return g.join("\n");
   }
 
+  function buildBudgetDocEN() {
+    var c = dxCompute();
+    if (!c.picked.length) return "";
+    var b = dxBudget(c);
+    var t = nowParts();
+    var fmt = c.fmt;
+    var fe = (EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var per = c.period;
+    var rawName = (dxState.name || "").trim();
+    var titleName = rawName || "Record restoration project (title not stated)";
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-BD-" + code;
+    var refNo = "ARC-DX-" + code;
+    var dmgN = c.picked.map(function (d) { return (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; }).join(", ");
+    var procNames = c.included.map(function (r) { return r.p.en; }).join(" → ");
+    var n = c.picked.length;
+    var factor = Math.min(2.8, 1 + 0.32 * (n - 1));
+    var procFactor = 1 + 0.08 * Math.max(0, c.included.length - 2);
+    var urg = { "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency;
+    var grade = function (v) { return { "상": "High", "중": "Medium", "하": "Low" }[v] || v; };
+    var schedT = { "D+0~1일": "within 1 day", "D+14일 이내": "within 14 days", "D+90일 이내": "within 90 days" }[c.sched.t] || c.sched.t;
+    var itemOf = function (k) { return (EN.dxMat && EN.dxMat[k]) ? EN.dxMat[k] : DX_MAT[k].item; };
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Restoration project budget breakdown · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + BUDGET_EXTRA_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Restoration project<br>budget breakdown</p>');
+    g.push('<p class="doc-sub">Document no. ' + docNo + " · created " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">ESTIMATE · REFERENCE RANGE</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Project</th><td colspan="3">' + esc(titleName) + "</td></tr>");
+    g.push('<tr><th>Format</th><td class="c">' + esc(fe ? fe.k : fmt.k) + '</td><th>Quantity</th><td class="c">' + dxNum(per.qty) + " item(s)/sheet(s)</td></tr>");
+    g.push('<tr><th>Damage types</th><td colspan="3">' + esc(dmgN) + " (" + n + ")</td></tr>");
+    g.push('<tr><th>Recommended steps</th><td colspan="3">' + esc(procNames) + " (" + c.included.length + ") · urgency " + esc(urg) + " · overall urgency " + esc(grade(c.grade)) + "</td></tr>");
+    g.push('<tr><th>Ordering institution</th><td></td><th>Department</th><td></td></tr>');
+    g.push('<tr><th>Diagnosis ref.</th><td class="c">' + refNo + '</td><th>Budget type</th><td>☐ Estimate  ☐ Main budget  ☐ Supplementary</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Project overview</h2>');
+    g.push('<p class="body">This breakdown sets out the estimated labour and item costs of treating \u201c' + esc(fe ? fe.k : fmt.k) + '\u201d, ' + dxNum(per.qty) + ' item(s)/sheet(s), for ' + n + ' damage type(s) (\u201c' + esc(dmgN) + '\u201d), on the basis of the pre-treatment diagnosis of Archives Restoration Korea. The recommended steps are ' + esc(procNames) + '; the total of ' + dxNum(b.totalMd.toFixed(1)) + ' man-days at reference rates is below. All amounts are an estimate for procurement review, not an official cost calculation, and VAT is separate.</p>');
+    g.push('<div class="totbox">');
+    g.push('<div class="line"><span class="l">Total labour</span><b>' + dxNum(b.totalMd.toFixed(1)) + ' man-days</b> (treatment ' + dxNum(per.workDays) + ' + survey, drying and inspection ' + (per.survey + per.dry) + ' · one person, six hours a day)</div>');
+    g.push('<div class="line"><span class="l">Estimated total (VAT excluded)</span><span class="big">' + dxRange(b.totLo, b.totHi) + '</span></div>');
+    g.push('<div class="line"><span class="l">Estimated duration</span>approx. ' + dxNum(per.lo) + '–' + dxNum(per.hi) + ' days · recommended start ' + esc(schedT) + '</div>');
+    g.push("</div>");
+
+    g.push('<h2 class="sec">2. Budget summary</h2>');
+    g.push('<table class="t"><colgroup><col style="width:26%"><col style="width:22%"><col style="width:52%"></colgroup>' +
+      '<tr><th>Item</th><th class="r">Amount (KRW)</th><th>Basis</th></tr>');
+    g.push('<tr><td><b>Labour</b></td><td class="r">' + dxNum(b.labor) + '</td><td>' + dxNum(b.totalMd.toFixed(1)) + ' man-days × ₩' + dxNum(b.rate) + '/day</td></tr>');
+    g.push('<tr><td><b>Materials, equipment, packing</b></td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td><td>Quantity per step × reference unit-price range (see 4)</td></tr>');
+    g.push('<tr><td><b>Direct cost subtotal</b></td><td class="r">' + dxNum(b.directLo) + '–' + dxNum(b.directHi) + '</td><td>Labour + materials, equipment and packing</td></tr>');
+    g.push('<tr><td><b>Overheads</b></td><td class="r">' + dxNum(Math.round(b.ohLo / 1000) * 1000) + '–' + dxNum(Math.round(b.ohHi / 1000) * 1000) + '</td><td>8–12% of direct cost · packing, transport, insurance, administration</td></tr>');
+    g.push('<tr class="sum"><td>Total (VAT excluded)</td><td class="r">' + dxNum(b.totLo) + '–' + dxNum(b.totHi) + '</td><td>Rounded to the nearest ₩1,000 · VAT separate</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">3. Labour build-up</h2>');
+    g.push('<p class="body">Treatment man-days are first calculated from quantity and the standard handling time by format, then allocated by the standard workload weight of each step. Survey and documentation, and drying and inspection, are separate stages.</p>');
+    g.push('<table class="t"><colgroup><col style="width:23%"><col style="width:47%"><col style="width:12%"><col style="width:18%"></colgroup>' +
+      '<tr><th>Stage · step</th><th>Basis</th><th class="r">Man-days</th><th class="r">Labour (KRW)</th></tr>');
+    g.push('<tr><td><b>Condition survey &amp; documentation</b></td><td>Damage map, pre-treatment capture, pH and colour measurement, sample tests (' + dxNum(per.qty) + ' item(s)/sheet(s))</td><td class="r">' + per.survey.toFixed(1) + '</td><td class="r">' + dxNum(per.survey * b.rate) + '</td></tr>');
+    b.rows.forEach(function (r) {
+      var pe = (EN.dxProc && EN.dxProc[r.k]) ? EN.dxProc[r.k] : null;
+      g.push('<tr><td><b>' + esc(pe ? pe.en : r.k) + '</b></td><td>Treatment ' + dxNum(per.workDays) + ' days × share ' + (r.share * 100).toFixed(1) + '% (workload ' + (DX_MD_W[r.k] || 1).toFixed(1) + ')</td><td class="r">' + r.md.toFixed(1) + '</td><td class="r">' + dxNum(r.labor) + '</td></tr>');
+    });
+    g.push('<tr><td><b>Drying &amp; inspection</b></td><td>Gentle drying and pressing, post-treatment capture, quality inspection</td><td class="r">' + per.dry.toFixed(1) + '</td><td class="r">' + dxNum(per.dry * b.rate) + '</td></tr>');
+    g.push('<tr class="sum"><td>Total</td><td>' + dxNum(b.totalMd.toFixed(1)) + ' man-days × ₩' + dxNum(b.rate) + '/day</td><td class="r">' + dxNum(b.totalMd.toFixed(1)) + '</td><td class="r">' + dxNum(b.labor) + '</td></tr>');
+    g.push("</table>");
+    g.push('<p class="muted">Note: treatment man-days = ' + dxNum(per.qty) + ' items × ' + fmt.unit + ' min/item × damage factor ' + factor.toFixed(2) + ' × step factor ' + procFactor.toFixed(2) + ' ÷ 360 min = ' + dxNum(per.workDays) + ' days (rounded up). The damage factor adds for the number of damage types (' + n + '), the step factor for the number of included steps (' + c.included.length + ').</p>');
+
+    g.push('<h2 class="sec">4. Itemised budget</h2>');
+    g.push('<p class="body">Material and equipment costs are quantity × the reference unit-price range per item (sheet, image) by step, applying the adjustment of ' + b.pct + '% (100% = reference). Containers and packing are a separate line.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:34%"><col style="width:11%"><col style="width:21%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c">No.</th><th>Step · item</th><th class="c">Quantity</th><th class="r">Unit price (KRW)</th><th class="r">Amount (KRW, ref.)</th></tr>');
+    b.rows.forEach(function (r, i) {
+      var pe = (EN.dxProc && EN.dxProc[r.k]) ? EN.dxProc[r.k] : null;
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(pe ? pe.en : r.k) + '</b><br><span class="muted">' + esc(itemOf(r.k)) + '</span></td><td class="c">' + dxNum(r.qty) + " " + esc(unitN(r.unit, r.qty)) + '</td><td class="r">' + dxNum(r.uLo) + '–' + dxNum(r.uHi) + '<br><span class="muted">/' + esc(unitN(r.unit, r.qty)) + '</span></td><td class="r">' + dxNum(r.matLo) + '–' + dxNum(r.matHi) + '</td></tr>');
+    });
+    g.push('<tr><td class="c">' + (b.rows.length + 1) + '</td><td><b>Containers &amp; packing</b><br><span class="muted">' + esc(EN.dxStoreItem || b.store.item) + '</span></td><td class="c">' + dxNum(b.store.qty) + " " + esc(unitN(b.store.unit, b.store.qty)) + '</td><td class="r">' + dxNum(b.store.lo) + '–' + dxNum(b.store.hi) + '<br><span class="muted">/' + esc(unitN(b.store.unit, b.store.qty)) + '</span></td><td class="r">' + dxNum(b.store.amtLo) + '–' + dxNum(b.store.amtHi) + '</td></tr>');
+    g.push('<tr class="sum"><td class="c">—</td><td>Materials, equipment and packing total</td><td class="c"></td><td class="r"></td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>');
+    g.push("</table>");
+
+    g.push('<h2 class="sec">5. Total</h2>');
+    g.push('<table class="t"><colgroup><col style="width:64%"><col style="width:36%"></colgroup>' +
+      '<tr><th>Item</th><th class="r">Amount (KRW)</th></tr>' +
+      '<tr><td>Labour (' + dxNum(b.totalMd.toFixed(1)) + ' man-days)</td><td class="r">' + dxNum(b.labor) + '</td></tr>' +
+      '<tr><td>Materials, equipment and packing</td><td class="r">' + dxNum(b.matAllLo) + '–' + dxNum(b.matAllHi) + '</td></tr>' +
+      '<tr><td>Overheads (8–12% of direct cost)</td><td class="r">' + dxNum(Math.round(b.ohLo / 1000) * 1000) + '–' + dxNum(Math.round(b.ohHi / 1000) * 1000) + '</td></tr>' +
+      '<tr class="sum"><td>Total (VAT excluded)</td><td class="r">' + dxNum(b.totLo) + '–' + dxNum(b.totHi) + '</td></tr>' +
+      "</table>");
+    g.push('<p class="body">The amounts above are an estimated range at the applied rate of ₩' + dxNum(b.rate) + '/day. At a different rate the labour in section 3 and the total change proportionally, and materials, equipment and overheads must be recalculated to match.</p>');
+    if (b.totalMd > 240 || per.qty >= 500) {
+      g.push('<p class="body"><b>Scale check</b> At ' + dxNum(b.totalMd.toFixed(1)) + ' man-days this is more than one person-year. To execute within a single-year budget, consider two or more staff in parallel and splitting the order by step and year, and recalculate the per-item handling time from a sample survey for large volumes.</p>');
+    }
+
+    g.push('<h2 class="sec">6. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li><b>This is an estimate for procurement review, not an official cost calculation.</b> It does not apply the cost-calculation rules, standard quantity survey or market price survey of the estimated-price guidelines, and cannot be used as an estimated price or base amount.</li>");
+    g.push("<li>The applied rate of ₩" + dxNum(b.rate) + "/day is the value entered on screen. As a reference, the 2025 Korea Heritage Service notified labour rates by survey grade (assistant surveyor ₩167,758, surveyor ₩246,686, senior surveyor ₩281,642 per day, including insurance and severance accrual) are suggested; these are not conservation-specific notified rates and must be adjusted to the institution's contract basis and staff grade.</li>");
+    g.push("<li>Material and equipment unit prices are domestic market prices for mulberry paper, acid-free conservation supplies, deacidification chemicals and imaging equipment, multiplied by per-item consumption and the " + b.pct + "% adjustment. Actual procurement prices, specifications, tax exemption and stock vary; confirm by quotation.</li>");
+    g.push("<li>Labour assumes one person, six hours a day, and varies with the actual condition, area and soiling of the item, whether wet treatment is possible, and the institution's staff and equipment. Two or more staff shorten the period but leave man-days and indirect cost unchanged or higher.</li>");
+    g.push("<li>Overheads are a rough 8–12% of direct cost for packing, transport, insurance and administration, and vary with contract rules and transport distance. VAT is separate.</li>");
+    g.push("<li>Before ordering, fix the scope through an on-site survey and sample tests by a conservator, and obtain two or more quotations to verify unit prices. The procurement method (open or restricted competition, direct contract) follows the estimated price and the institution's contract rules.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted. If Word shows a file-format confirmation, choose ‘Yes’ to open it.</li>");
+    g.push("</ul>");
+
+    g.push('<h2 class="sec">7. Confirmation</h2>');
+    g.push('<table class="t sign"><colgroup><col style="width:14%"><col style="width:24%"><col style="width:16%"><col style="width:24%"><col style="width:22%"></colgroup>' +
+      '<tr><th>Role</th><th>Department · post</th><th>Name</th><th>Signature</th><th>Date</th></tr>' +
+      '<tr><td class="c"><b>Prepared</b><br><span class="muted">budget</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>Reviewed</b><br><span class="muted">conservator</span></td><td></td><td></td><td></td><td></td></tr>' +
+      '<tr><td class="c"><b>Approved</b><br><span class="muted">head of department</span></td><td></td><td></td><td></td><td></td></tr></table>');
+
+    g.push('<h2 class="sec">Appendix. Assumptions</h2>');
+    g.push('<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup>' +
+      '<tr><th>Item</th><th>Applied value</th></tr>' +
+      '<tr><td>Format</td><td>' + esc(fe ? fe.k : fmt.k) + ' (' + esc(fe ? fe.sub : fmt.sub) + ') · standard handling ' + fmt.unit + ' min/item</td></tr>' +
+      '<tr><td>Quantity</td><td>' + dxNum(per.qty) + ' item(s)/sheet(s)</td></tr>' +
+      '<tr><td>Damage types</td><td>' + esc(dmgN) + ' (' + n + ') · factor ' + factor.toFixed(2) + '</td></tr>' +
+      '<tr><td>Steps</td><td>' + esc(procNames) + ' (' + c.included.length + ') · factor ' + procFactor.toFixed(2) + (c.excluded.length ? ' · excluded: ' + esc(c.excluded.map(function (r) { return r.p.en; }).join(", ")) : "") + '</td></tr>' +
+      '<tr><td>Applied rate</td><td>₩' + dxNum(b.rate) + '/day (six hours a day)</td></tr>' +
+      '<tr><td>Material prices</td><td>Reference range × ' + b.pct + '% (100% = reference)</td></tr>' +
+      '<tr><td>Labour</td><td>Survey ' + per.survey + ' + treatment ' + dxNum(per.workDays) + ' + drying and inspection ' + per.dry + ' = ' + dxNum(b.totalMd.toFixed(1)) + ' man-days</td></tr>' +
+      '<tr><td>Overheads</td><td>8–12% of direct cost</td></tr>' +
+      '<tr><td>VAT</td><td>Separate</td></tr></table>');
+
+    g.push('<p style="margin-top:20pt;text-align:center;font-size:9.5pt">The above is calculated.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(t.date) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">Ordering institution : ______________________________  (seal)</p>');
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + esc(fe ? fe.k : fmt.k) + " · " + n + " type(s) · " + dxNum(b.totalMd.toFixed(1)) + " man-days</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadBudgetDoc(btn) {
     var html = buildBudgetDoc();
     if (!html) return;
     var t = nowParts();
-    var fname = "발주용-예산-산출-내역서_" + DX_FORMATS[dxState.fmt].k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
+    var fmt = DX_FORMATS[dxState.fmt];
+    var fe = (LANG === "en" && EN.dxFmt && EN.dxFmt[fmt.k]) ? EN.dxFmt[fmt.k] : null;
+    var fname = LANG === "en" ? "procurement-budget-breakdown_" + (fe ? fe.k.toLowerCase().replace(/[^a-z0-9]+/g, "-") : fmt.id) + "_" + t.stamp + ".doc" : "발주용-예산-산출-내역서_" + fmt.k.replace(/\s+/g, "") + "_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4465,7 +5359,7 @@
         return { k: r.p.k, en: r.p.en, lv: r.lv.t, spec: r.notes.length ? r.notes.join(" ") : r.p.base, caution: r.p.caution + (r.risk ? " " + r.risk : "") };
       }),
       excluded: c.excluded.map(function (r) { return r.p.k; }),
-      env: c.fmt.env,
+      env: c.fmt.env, envId: envOfFmt().id, fmtKey: c.fmt.k,
       intro: "이 체크리스트는 훼손 사전 진단에서 입력한 기록물 형태·훼손 유형·수량·긴급도와, 그 결과로 만든 시방서·예산 내역서를 기준으로 작성한 착수·준공 확인서이다. 착수 전에는 제2장의 10항목으로 처리 전 상태를 수치와 사진으로 남기고, 그 결과로 시방서의 공정과 범위를 확정한다. 준공 시에는 같은 항목과 제6·7장으로 처리 결과를 확인한다.",
       basis: "화면에서 입력한 값과 시방서(ARC-DX-), 예산 내역서(ARC-BD-)를 기준으로 자동 작성되었다."
     };
@@ -4490,13 +5384,14 @@
       dmgText: b.dmg,
       urgent: "—", grade: "—", diff: "—",
       procs: procs, excluded: [],
-      env: pr.env,
+      env: pr.env, envId: ENV_BY_PROF[b.p] || "hanji", fmtKey: pr.k,
       intro: "이 체크리스트는 공개된 복원 사례 「" + c.t + "」의 재질과 지원 유형(" + (c.s || "미기재") + ")을 기준으로 작성한 착수·준공 확인서이다. 공개 자료에는 세부 손상과 처리 공정이 나오지 않으므로, 제2장의 상태 점검과 제3장의 공정은 현장 조사에서 채운다.",
       basis: "공개된 사례의 재질·지원 유형만을 기준으로 작성했고, 사례의 세부 공정·손상은 공개 문장에 없어 비워 두었다."
     };
   }
 
   function buildChecklistDoc(ctx) {
+    if (LANG === "en") return buildChecklistDocEN(ctx);
     var t = nowParts();
     var code = t.stamp + "-" + t.time.replace(":", "");
     var docNo = "ARC-CK-" + code;
@@ -4643,13 +5538,202 @@
     return g.join("\n");
   }
 
+  var CK_SCI_EN = [
+    ["Re-survey the condition", "Compare the pre-treatment photographs and damage map area by area with actual condition, and check that quantity, losses and new damage have not increased.", "Damage map · photo numbers"],
+    ["Identify material and components", "Confirm paper type (mulberry, machine-made), fillers, adhesives, pigments and ink, and record where foreign materials occur.", "Identification · sample no."],
+    ["Biological damage and soiling", "Check mould spores, insect frass and galleries, and rodent traces. Isolate and dry before starting.", "Isolation · HEPA record"],
+    ["Acidity and degradation", "Measure surface pH and colour difference (ΔE), judge embrittlement non-destructively and record the numbers.", "pH · ΔE"],
+    ["Ink and seal solubility test", "Test on the margins whether ink, water-based ink, seal paste or dye bleeds in water or alcohol.", "Test area · result"],
+    ["Suitability of materials", "Check that mulberry paper, paste, deacidification agent and acid-free boxes match the original in colour, weight and pH, and test on samples first.", "Certificate · test piece"],
+    ["Work environment", "Measure and record temperature and RH (20±2℃, 50±5%), illuminance, ventilation and bench cleanliness.", "Logger · date and time"],
+    ["Safety, security, handover", "Reconcile the accession register and quantity at handover, and confirm storage, access, photography rights and incident procedure.", "Handover sheet · count"],
+    ["Photography and records", "Confirm that pre-treatment capture (600dpi or higher, colour target and scale) links to the treatment log numbers.", "Photo no. · log no."],
+    ["Schedule, staff, order terms", "Check that steps and duration in the specification match the staff and schedule, and confirm split ordering and the inspector.", "Specification no. · inspector"]
+  ];
+  var CK_MAT_EN = [
+    ["Mulberry paper (mending, backing)", "Same fibre and colour as the original; thinner than the original; acid-free (pH 7.0–8.5)", "sheet"],
+    ["Wheat-starch paste, natural adhesive", "Refined wheat-starch paste; no synthetic adhesive or tape", "batch"],
+    ["Deacidification agent (calcium hydroxide, magnesium bicarbonate)", "Record concentration and dwell time; confirm residual alkali 0.5–1.5%", "batch"],
+    ["Acid-free boxes and envelopes", "Acid-free, buffered, PVC-free; larger than the item", "item"],
+    ["Blotters, drying boards, felt", "Acid-free and non-fluorescent; used for gentle drying after wet treatment", "sheet"],
+    ["Imaging and recording media", "Lossless files at 600dpi or higher, colour target and scale, duplicate preservation media", "file"]
+  ];
+  var CK_PHOTO_EN = [
+    ["Before treatment", "Front, back and close-ups of damage. 600dpi or higher with a colour target and scale in frame"],
+    ["During each step", "Layer structure before separating a backing, before and after mending and infill, before and after cleaning, in the same composition"],
+    ["After treatment", "Re-photograph with the same lighting, distance and colour reference as before treatment so that comparison is possible"],
+    ["Colour and resolution", "State the colour difference (ΔE) and resolution standard in the document and keep the unedited original files"],
+    ["Metadata", "Record the record number, date, photographer and step in both the file and the register"],
+    ["Preservation and duplication", "Keep a second copy on separate media from the institution\u2019s storage and verify integrity with checksums"]
+  ];
+  var CK_DONE_EN = {
+    "세척": "Surface soiling and dust removed with no bleeding or discoloration at the cleaned area. Record the pH change after drying.",
+    "탈산": "Measure and record the pH rise and residual alkali (0.5–1.5%) at the treated area. Colour change within the permitted range.",
+    "보강": "Losses and tears joined without misalignment, and the join finished without difference in thickness or texture from the original.",
+    "배접": "No bubbles, wrinkles or lifting, and no warping after drying beyond the permitted range by eye and flat measurement.",
+    "디지털화": "600dpi or higher, colour reference and target included, and file numbers match the register numbers."
+  };
+  var CK_STAB_EN = [
+    ["D+1", "Photograph front and back after treatment, measure colour, dimensions and weight, check for new cracks, lifting or discoloration", "No difference from the post-treatment photographs. No new lifting, wrinkling or colour bleeding"],
+    ["D+7", "First temperature and humidity record inside the container; check smell, damp and mould", "Within the standard range. No mouldy smell or condensation"],
+    ["D+14", "Reconfirm stabilisation without display or access; check where cushioning and container touch the item", "Container does not press the item; no change in warp or fold"],
+    ["D+30", "Compare with the reference values for the first stabilisation judgement and fix the inspection schedule", "Readings stayed within range for 30 days and appearance change is within the permitted range"]
+  ];
+
+  function buildChecklistDocEN(ctx) {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-CK-" + code;
+    var refDx = "ARC-DX-" + code;
+    var refBd = "ARC-BD-" + code;
+    var enEnv = (EN.envStd && EN.envStd[ctx.envId]) ? EN.envStd[ctx.envId] : null;
+    var caseInfo = (ctx.source === "case" && ctx.id && EN.cases) ? EN.cases[ctx.id] : null;
+    var kCase = (ctx.source === "case" && ctx.id) ? CASES.filter(function (c) { return c.id === ctx.id; })[0] : null;
+    var kBrief = (kCase && EN.caseBrief) ? EN.caseBrief[kCase.t] : null;
+    var refText = ctx.source === "dx"
+      ? "Specification & diagnosis " + refDx + " · budget breakdown " + refBd
+      : (ctx.source === "case"
+        ? "Published case material · " + ((caseInfo && caseInfo.o) || ctx.org || "holding institution") + " · case ID " + (ctx.id || "—")
+        : "Environment standards by material · " + (enEnv ? enEnv.k : ctx.shape));
+    var nameTxt = (ctx.name === "미기재") ? "Not stated" : ctx.name;
+    var qtyTxt = ctx.source === "dx" ? dxNum(dxCompute().period.qty) + " item(s)/sheet(s)" : ((caseInfo && caseInfo.q) || ctx.qty);
+    var shapeTxt = (enEnv ? enEnv.k : ctx.shape);
+    var mediaTxt = (enEnv ? enEnv.sub : ctx.media);
+    var dmgTxt = (kBrief && kBrief.dmg) ? kBrief.dmg : ctx.dmgText;
+    if (ctx.source === "dx") {
+      var c0 = dxCompute();
+      dmgTxt = c0.picked.map(function (d) { return (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; }).join(", ") + " (" + c0.picked.length + ")";
+    }
+    var urgTxt = { "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed", "—": "—" }[ctx.urgent] || ctx.urgent;
+    var gradeTxt = function (v) { return { "상": "High", "중": "Medium", "하": "Low" }[v] || v; };
+    var intro = ctx.source === "dx"
+      ? "This checklist is a start and completion confirmation drawn from the format, damage types, quantity and urgency entered in the pre-treatment diagnosis and from the specification and budget made from them. Before starting, chapter 2 records the pre-treatment condition in numbers and photographs, and that result fixes the steps and scope in the specification. At completion the same items and chapters 6 and 7 confirm the result."
+      : (ctx.source === "case"
+        ? "This checklist is a start and completion confirmation based on the material and support type of the published case \u201c" + (caseInfo ? caseInfo.t : ctx.name) + "\u201d. The published material does not give detailed damage or processes, so the condition check in chapter 2 and the steps in chapter 3 are filled in during the on-site survey."
+        : "This checklist is a start and completion confirmation for records of the selected material.");
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Start and completion inspection checklist · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + CK_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Start and completion<br>inspection checklist</p>');
+    g.push('<p class="doc-sub">Document no. ' + docNo + " · created " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">START &amp; COMPLETION</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Record</th><td colspan="3">' + esc(caseInfo ? caseInfo.t : nameTxt) + "</td></tr>");
+    g.push('<tr><th>Holding / requesting institution</th><td>' + esc(caseInfo ? caseInfo.o : (ctx.org || "")) + '</td><th>Department</th><td></td></tr>');
+    g.push('<tr><th>Format</th><td class="c">' + esc(shapeTxt) + '</td><th>Quantity</th><td class="c">' + esc(qtyTxt) + "</td></tr>");
+    g.push('<tr><th>Material · medium</th><td class="c">' + esc(mediaTxt) + '</td><th>Support type</th><td class="c">' + esc(ctx.source === "case" ? svcN(ctx.support) : ctx.support) + "</td></tr>");
+    g.push('<tr><th>Damage types</th><td colspan="3">' + esc(dmgTxt) + "</td></tr>");
+    g.push('<tr><th>Urgency · overall</th><td class="c">' + esc(urgTxt) + ' · ' + esc(gradeTxt(ctx.grade)) + '</td><th>Treatment difficulty</th><td class="c">' + esc(gradeTxt(ctx.diff)) + "</td></tr>");
+    g.push('<tr><th>Planned start</th><td></td><th>Planned completion</th><td></td></tr>');
+    g.push('<tr><th>Reference</th><td colspan="3">' + esc(refText) + "</td></tr>");
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Scope and how to use</h2>');
+    g.push('<p class="lead">' + esc(intro) + "</p>");
+    g.push('<div class="box"><b>How to use</b> · Check chapters 2–3 before starting and chapters 6–7 at completion. Do not leave non-applicable items blank; write \u201cnot applicable\u201d. Every judgement should carry evidence that can be verified later — a measured value, photograph number or inspector\u2019s name.</div>');
+
+    g.push('<h2 class="sec">2. Ten conservation checks before starting</h2>');
+    g.push('<p class="body">The format and the name of the damage are not enough to fix the scope. Record the pre-treatment condition in numbers and photographs with the ten items below, and use the result to confirm the steps and scope in the specification. Measured values become the baseline for comparison, so state the unit and instrument.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:18%"><col style="width:44%"><col style="width:14%"><col style="width:19%"></colgroup><thead>' +
+      '<tr><th class="c">No.</th><th>Item</th><th>Standard</th><th class="c">Judgement</th><th>Evidence / value</th></tr></thead><tbody>');
+    CK_SCI_EN.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b><br><span class=\"muted\">" + esc(r[2]) + "</span></td><td>" + esc(r[1]) + '</td><td class="judge">☐ OK　☐ Improve<br>☐ N/A</td><td></td></tr>');
+    });
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">3. Start and completion by step</h2>');
+    g.push('<p class="body">' + (ctx.source === "dx"
+      ? "The recommended steps and specification are the same as the specification made from the same inputs (" + refDx + "). The actual steps and scope are fixed by the chapter 2 checks."
+      : "The published case does not give detailed steps, so a representative flow for the support type is shown. The actual steps are fixed by the chapter 2 checks.") +
+      " Mark steps not used as \u201cnot applicable\u201d, and if the order changes, record the reason in the notes.</p>");
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:13%"><col style="width:33%"><col style="width:39%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">No.</th><th>Step</th><th>Check before starting</th><th>Completion criteria</th><th class="c">Done</th></tr></thead><tbody>');
+    ctx.procs.forEach(function (p, i) {
+      var pe = (EN.dxProc && EN.dxProc[p.k]) ? EN.dxProc[p.k] : null;
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(pe ? pe.en : p.en) + "</b></td><td>" + esc(pe ? pe.caution : (p.caution || "—")) + "</td><td>" + esc(CK_DONE_EN[p.k] || (pe ? pe.base : p.spec) || "—") + '</td><td class="chkcell">☐</td></tr>');
+    });
+    if (ctx.excluded.length) {
+      g.push('<tr><td class="c">—</td><td><b>Not applied</b></td><td colspan="3">' + esc(ctx.excluded.map(function (k) { return (EN.dxProc && EN.dxProc[k]) ? EN.dxProc[k].en : k; }).join(", ")) + " — excluded by the specification for this condition.</td></tr>");
+    }
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">4. Materials and components</h2>');
+    g.push('<p class="body">Use materials that match the original in colour, weight and pH, and keep the certificate and test-piece results. Test any material that touches the original on a sample first, and record the reason if a different specification is substituted.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:27%"><col style="width:44%"><col style="width:9%"><col style="width:15%"></colgroup><thead>' +
+      '<tr><th class="c">No.</th><th>Material</th><th>Standard</th><th class="c">Unit</th><th class="c">Result</th></tr></thead><tbody>');
+    CK_MAT_EN.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + '</td><td class="c">' + esc(r[2]) + "</td><td></td></tr>");
+    });
+    g.push('<tr><th colspan="5">Materials not used · additional purchases</th></tr>');
+    g.push('<tr><td colspan="5" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">5. Storage environment check</h2>');
+    g.push('<p class="body">Confirm by measurement that the storage and display environment after treatment is within the recommended standard. Measure at the same point at least three times on the same day, and record the stack at least monthly.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:42%"><col style="width:24%"><col style="width:18%"></colgroup><thead>' +
+      '<tr><th>Item</th><th>Recommended standard</th><th>Measured</th><th class="c">Judgement</th></tr></thead><tbody>');
+    (enEnv ? enEnv.rows : []).forEach(function (e) {
+      g.push('<tr><td><b>' + esc(e[0]) + "</b></td><td>" + esc(e[1]) + '</td><td class="blank">&nbsp;</td><td class="judge">☐ OK<br>☐ Improve</td></tr>');
+    });
+    g.push('<tr><th>Date · instrument</th><td colspan="3" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">6. Photography and records check</h2>');
+    g.push('<p class="body">Photograph before, during and after under the same conditions so that the comparison and later deterioration checks have a baseline. Do not overwrite original files; keep them with the corrected versions.</p>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:20%"><col style="width:65%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">No.</th><th>Item</th><th>Standard</th><th class="c">Done</th></tr></thead><tbody>');
+    CK_PHOTO_EN.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + '</td><td class="chkcell">☐</td></tr>');
+    });
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">7. Completion judgement and approval</h2>');
+    g.push('<table class="t"><colgroup><col style="width:30%"><col style="width:70%"></colgroup><tbody>' +
+      '<tr><th>Completion judgement</th><td>☐ Accepted  ☐ Accepted after correction  ☐ Rejected</td></tr>' +
+      '<tr><th>Items to correct · re-treatment</th><td class="blank">&nbsp;</td></tr>' +
+      '<tr><th>Deliverables (original, digital copy, treatment log)</th><td class="blank">&nbsp;</td></tr></tbody></table>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">APPROVAL</th><th class="c">Prepared</th><th class="c">Reviewed</th><th class="c">Approved</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>Department · post</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Name</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Date</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">Note: complete once at start and once at completion. As a rule a different inspector from the one at start handles the completion inspection, and signatures are handwritten or electronic.</p>');
+    g.push('<p class="body" style="margin-top:8pt">Effective date : ______ / ____ / ____　·　Reference no. : ________________　·　Section : ________________</p>');
+
+    g.push('<h2 class="sec">Appendix. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>The ten items in chapter 2 summarise general checks in the conservation of paper, photographic and film records. The institution\u2019s conservation rules and the conservator\u2019s judgement take precedence.</li>");
+    g.push("<li>The figures in the criteria (temperature and humidity, illuminance, resolution, residual alkali) are general recommended ranges and may differ with material and condition.</li>");
+    g.push("<li>" + (ctx.source === "dx" ? "Generated automatically from the values entered on screen and the specification (" + refDx + ") and budget breakdown (" + refBd + ")." : "Generated from the published case\u2019s material and support type only; detailed damage and processes are not in the published text and are left blank.") + "</li>");
+    g.push("<li>Signatures, measured values and photograph numbers are not filled automatically; the inspector who checked the actual result writes them.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose ‘Yes’ to open it.</li>");
+    g.push("</ul>");
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">The above is confirmed.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(t.date) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">Confirming institution : ______________________________  (seal)</p>');
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + esc(shapeTxt) + " · " + esc(ctx.source === "dx" ? "diagnosis inputs" : "published case") + "</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
   function downloadChecklistDoc(ctx, btn) {
     if (!ctx) return;
     var html = buildChecklistDoc(ctx);
     if (!html) return;
     var t = nowParts();
     var nm = String(ctx.name || "기록물").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "").slice(0, 24) || "기록물";
-    var fname = "복원-착수-준공-검수-체크리스트_" + nm + "_" + t.stamp + ".doc";
+    var fname = LANG === "en" ? "start-completion-inspection-checklist_" + t.stamp + ".doc" : "복원-착수-준공-검수-체크리스트_" + nm + "_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -4728,8 +5812,8 @@
     var has = c.picked.length > 0;
     return {
       source: "panel", name: (dxState.name || "").trim() || "미기재", org: "",
-      qty: has ? dxNum(c.period.qty) + "점·매" : "—", shape: e.k, media: e.sub,
-      dmg: has ? c.picked.map(function (d) { return d.k; }).join(", ") : "미선택", env: e,
+      qty: has ? dxNum(c.period.qty) + "점·매" : "—", shape: e.k, media: e.sub, envId: e.id,
+      dmg: has ? c.picked.map(function (d) { return d.k; }).join(", ") : "미선택", env: e, envId: e.id, fmtKey: e.k,
       intro: "이 매뉴얼은 재질별 보존환경 기준표에서 선택한 ‘" + e.k + "’을 기준으로, 복원을 마친 기록물의 보관·전시·점검 기준을 정리한 것이다. 제2장의 환경 기준을 그대로 적용하고, 제3장의 30일 안정화와 제5장의 분기별 점검표를 실제 관리 기록으로 쓴다.",
       basis: "재질별 보존환경 기준표(‘" + e.k + "’)를 기준으로 자동 작성되었으며, 화면의 진단 입력값은 참고로만 반영되었다."
     };
@@ -4740,7 +5824,7 @@
     var dmg = c.picked.length ? c.picked.map(function (d) { return d.k; }).join(", ") : "미선택";
     return {
       source: "dx", name: (dxState.name || "").trim() || "미기재", org: "",
-      qty: dxNum(c.period.qty) + "점·매", shape: c.fmt.k, media: c.fmt.sub, dmg: dmg, env: e,
+      qty: dxNum(c.period.qty) + "점·매", shape: c.fmt.k, media: c.fmt.sub, dmg: dmg, env: e, envId: e.id,
       intro: "이 매뉴얼은 훼손 사전 진단에서 입력한 기록물 형태·훼손 유형과 그 결과로 만든 시방서·예산·검수 문서를 바탕으로, 복원을 마친 뒤의 보관·전시·점검 기준을 정리한 것이다. 제2장의 환경 기준은 대상 재질(‘" + e.k + "’)에 맞춘 값이고, 제3장의 30일 안정화와 제5장의 분기별 점검표가 실제 관리 기록으로 이어진다.",
       basis: "화면에서 입력한 값과 시방서(ARC-DX-)·예산 내역서(ARC-BD-)·검수 체크리스트(ARC-CK-)를 기준으로 자동 작성되었다."
     };
@@ -4750,12 +5834,13 @@
     if (!b) return null;
     var e = envById(ENV_BY_PROF[b.p] || "hanji");
     return {
-      source: "case", name: c.t, org: c.o || "", qty: c.q || "—", shape: e.k, media: b.mat, dmg: b.dmg, env: e,
+      source: "case", name: c.t, org: c.o || "", qty: c.q || "—", shape: e.k, media: b.mat, dmg: b.dmg, env: e, envId: (ENV_BY_PROF[b.p] || "hanji"),
       intro: "이 매뉴얼은 공개된 복원 사례 「" + c.t + "」의 재질과 지원 유형(" + (c.s || "미기재") + ")을 기준으로, 복원 후 보관·전시·점검 기준을 정리한 것이다. 공개 자료에 세부 처리 공정이 없으므로 제2장 환경 기준과 제3~5장 관리 기록을 중심으로 쓰고, 유물 상태에 따른 심화 점검은 현장에서 정한다.",
       basis: "공개된 사례의 재질·지원 유형만을 기준으로 작성했고, 세부 손상·공정은 공개 문장에 없어 비워 두었다."
     };
   }
   function buildManualDoc(ctx) {
+    if (LANG === "en") return buildManualDocEN(ctx);
     var t = nowParts();
     var code = t.stamp + "-" + t.time.replace(":", "");
     var docNo = "ARC-PM-" + code;
@@ -4927,13 +6012,218 @@
     g.push("</div></body></html>");
     return g.join("\n");
   }
+
+  var PM_METHOD_EN = {
+    "Temperature": "Measure at two points (wall and centre) at 1 m above the floor. Log 24 hours with a data logger and download the record monthly.",
+    "Relative humidity": "Measure at the same points as temperature. Judge sudden change by the 24-hour swing, and re-measure at least 30 minutes after dehumidifying or humidifying.",
+    "Illuminance": "Place the meter on the object surface and measure at the start, middle and end of display. Record cumulative exposure (lux·h) during display.",
+    "UV": "Measure the source in μW/lm with a UV meter and note the filter replacement date.",
+    "Container": "Check for acid-free (pH 7.0–8.5), buffered and PVC-free material; leave 2–3 cm clearance and ensure the lid does not press the item.",
+    "Display & access": "Record date, purpose, user and exposure time in the display and access register each time.",
+    "Inspection": "Carry out the in-depth check at the recommended interval, and confirm readings and appearance quarterly in between."
+  };
+  var PM_QROWS_EN = [
+    ["Inspection date (YYYY-MM-DD)", ""],
+    ["Temperature (℃) min–max", ""],
+    ["Relative humidity (%) min–max", ""],
+    ["Illuminance (lux) · UV (μW/lm)", ""],
+    ["Appearance · discoloration · yellowing · mould", "☐ No change　☐ Change"],
+    ["Insects · rodent traces", "☐ None　☐ Found"],
+    ["Container · packing condition", "☐ Good　☐ Improve"],
+    ["Cumulative display · access", "times · hours"],
+    ["Action required", ""]
+  ];
+  var PM_EMER_EN = [
+    ["Damp · water stain", "RH above 60%, leak or condensation", "Isolate at once, blot the water and dry within 24 hours. Check for mould.", "Staff → conservation"],
+    ["Mould spots", "Rising humidity, poor ventilation", "Separate and bag from other records, lower RH below 50%. Remove with HEPA vacuum and soft brush without dispersing spores.", "Conservation → specialist"],
+    ["Insects · frass", "Insect or termite ingress", "Seal and isolate at once and call a pest-control specialist. Do not fumigate or spray insecticide yourself.", "Conservation → pest control"],
+    ["Yellowing · worsening discoloration", "Acidification, light exposure", "Stop display and move to an acid-free box. Re-photograph and re-measure pH and colour difference.", "Staff → conservation"],
+    ["Lifting · delamination · cracks", "Rapid temperature or humidity change", "Stop movement and access, return to flat buffered storage and stabilise humidity gradually.", "Conservation → specialist"],
+    ["Metal corrosion · white bloom", "Rising humidity, salt from fingerprints", "Move with gloves, replace desiccant and separate corroded parts dry.", "Conservation"],
+    ["Vinegar smell from film", "Acetic acid off-gassing", "Separate from other film, manage gas with ventilation and adsorbent, and review cold storage.", "Conservation → specialist"]
+  ];
+  var PM_RULES_EN = [
+    ["Storage", "Place flat or supported in acid-free, buffered containers, raised from floor and wall on shelving. Group the same material and separate unlike materials.", "Never wrap directly in vinyl, corrugated board, newspaper or ordinary tape."],
+    ["Display", "Prefer a reproduction; expose the original minimally within illuminance, UV and duration limits. Record temperature and RH inside the case separately.", "Never place in direct sun, under halogen or near a heater, or press against glass in a frame."],
+    ["Moving", "Carry on a board or tray and wear gloves. Stabilise for at least 30 minutes in the same environment before and after moving.", "Never lift by corners or decoration, or carry several items stacked."],
+    ["Access", "Record date, purpose, user and time in the access register and view flat with a support.", "Never mark the original with ballpoint, highlighter or adhesive notes."],
+    ["Loan · transfer", "Check and photograph condition before moving, and send buffered packing with the environment record.", "Never send in a different box without the environment record."]
+  ];
+  var PM_YEAR_EN = [
+    ["Annual environment record", "Collect 12 months of temperature, humidity and illuminance data and summarise the number and cause of excursions."],
+    ["In-depth condition check", "Re-check pH, colour difference, fibre and corrosion condition at the recommended interval for the material."],
+    ["Container and packing renewal", "Check acid-free boxes, envelopes and cushioning for discoloration, crushing or soiling and replace as needed."],
+    ["Display and access totals", "Add up the year\u2019s display days and access counts to set next year\u2019s exposure limit."],
+    ["Digital surrogates", "Check the files, checksums and media of the before/after photographs and access copies."],
+    ["Next-year plan", "Set the inspection schedule, staff, budget and training, and open next year\u2019s quarterly sheet."]
+  ];
+
+  function buildManualDocEN(ctx) {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-PM-" + code;
+    var refDx = "ARC-DX-" + code;
+    var refBd = "ARC-BD-" + code;
+    var refCk = "ARC-CK-" + code;
+    var e = ctx.env;
+    var ee = (EN.envStd && EN.envStd[ctx.envId]) ? EN.envStd[ctx.envId] : null;
+    var envName = ee ? ee.k : e.k;
+    var envRows = ee ? ee.rows : [];
+    var caseInfo = (ctx.source === "case" && ctx.id && EN.cases) ? EN.cases[ctx.id] : null;
+    var kCase = (ctx.source === "case" && ctx.id) ? CASES.filter(function (c) { return c.id === ctx.id; })[0] : null;
+    var kBrief = (kCase && EN.caseBrief) ? EN.caseBrief[kCase.t] : null;
+    var nameTxt = (ctx.name === "미기재") ? "Not stated" : ctx.name;
+    var qtyTxt = ctx.source === "dx" ? dxNum(dxCompute().period.qty) + " item(s)/sheet(s)" : ((caseInfo && caseInfo.q) || ctx.qty);
+    var dmgTxt = (kBrief && kBrief.dmg) ? kBrief.dmg : ctx.dmg;
+    if (ctx.source === "dx") {
+      var c0 = dxCompute();
+      dmgTxt = c0.picked.length ? c0.picked.map(function (d) { return (EN.dxDmg && EN.dxDmg[d.k]) ? EN.dxDmg[d.k].k : d.k; }).join(", ") : "Not selected";
+    }
+    var refText = ctx.source === "dx"
+      ? "Diagnosis & specification " + refDx + " · budget " + refBd + " · checklist " + refCk
+      : (ctx.source === "case"
+        ? "Published case material · " + ((caseInfo && caseInfo.o) || ctx.org || "holding institution") + " · case ID " + (ctx.id || "—")
+        : "Environment standards by material · " + envName);
+    var intro = ctx.source === "dx"
+      ? "This manual sets out storage, display and inspection standards after treatment, based on the format and damage types entered in the pre-treatment diagnosis and on the specification, budget and inspection documents made from them. The standards in chapter 2 match the material (\u201c" + envName + "\u201d), and the 30-day stabilisation in chapter 3 and the quarterly sheet in chapter 5 become the actual management record."
+      : (ctx.source === "case"
+        ? "This manual sets out storage, display and inspection standards after treatment for the published case \u201c" + (caseInfo ? caseInfo.t : ctx.name) + "\u201d, based on its material and support type. The published material has no detailed processes, so the environment standards in chapter 2 and the records in chapters 3–5 are the core, and in-depth checks are set on site."
+        : "This manual sets out storage, display and inspection standards for records of the selected material (\u201c" + envName + "\u201d) after treatment.");
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>Post-treatment preservation manual · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + PM_CSS + "</style></head><body lang=\"EN\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">Post-treatment<br>preservation manual</p>');
+    g.push('<p class="doc-sub">Document no. ' + docNo + " · created " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">ONGOING CARE AFTER TREATMENT</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>Record</th><td colspan="3">' + esc(caseInfo ? caseInfo.t : nameTxt) + "</td></tr>");
+    g.push('<tr><th>Holding / requesting institution</th><td>' + esc((caseInfo && caseInfo.o) || ctx.org || "") + '</td><th>Department</th><td></td></tr>');
+    g.push('<tr><th>Material</th><td class="c"><b>' + esc(envName) + '</b></td><th>Quantity</th><td class="c">' + esc(qtyTxt) + "</td></tr>");
+    g.push('<tr><th>Format · medium</th><td>' + esc(ee ? ee.sub : ctx.shape) + '</td><th>Damage types</th><td class="c">' + esc(dmgTxt) + "</td></tr>");
+    g.push('<tr><th>Treatment completed</th><td></td><th>Storage location</th><td></td></tr>');
+    g.push('<tr><th>Reference</th><td colspan="3">' + esc(refText) + "</td></tr>");
+    g.push("</table>");
+
+    g.push('<h2 class="sec">1. Scope and how to use</h2>');
+    g.push('<p class="lead">' + esc(intro) + "</p>");
+    g.push('<div class="box"><b>How to use</b> · Check stabilisation with chapter 3 for the first 30 days after treatment, then keep filling in the quarterly sheet in chapter 5. Record readings at the same point with the same instrument; if a standard is exceeded, follow the immediate action in chapter 6 and report to the responsible officer. This manual is the management record for one item (or group) and its standards table can be applied directly to other records of the same material.</div>');
+
+    g.push('<h2 class="sec">2. Preservation environment standards for this material</h2>');
+    g.push('<p class="body">The values below are recommended standards for storing and displaying \u201c' + esc(envName) + '\u201d after treatment. They are general recommendations, not fixed statutory limits; the institution\u2019s preservation rules and a conservator\u2019s judgement on the item take precedence.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:40%"><col style="width:44%"></colgroup><thead>' +
+      '<tr><th>Item</th><th>Recommended standard</th><th>How to measure</th></tr></thead><tbody>');
+    envRows.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="muted">' + esc(PM_METHOD_EN[r[0]] || "") + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+    g.push('<h3 class="sub">2.1 Reference — standards by material</h3>');
+    g.push('<table class="t cmp"><colgroup><col style="width:17%"><col style="width:20%"><col style="width:18%"><col style="width:27%"><col style="width:18%"></colgroup><thead>' +
+      '<tr><th>Material</th><th>Temperature</th><th>RH</th><th>Illuminance · UV</th><th>Inspection</th></tr></thead><tbody>');
+    ENV_STD.forEach(function (x) {
+      var xe = (EN.envStd && EN.envStd[x.id]) ? EN.envStd[x.id] : null;
+      var want = x.id === ctx.envId ? ' style="background:#f7f2e7;"' : "";
+      var rw = xe ? xe.rows : x.rows;
+      g.push('<tr' + want + '><td><b>' + esc(xe ? xe.k : x.k) + '</b></td><td>' + esc(rw[0][1]) + '</td><td>' + esc(rw[1][1]) + '</td><td>' + esc(rw[2][1]) + '<br><span class="muted">' + esc(rw[3][1]) + '</span></td><td>' + esc(rw[6][1]) + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+    g.push('<p class="muted">Note: the highlighted row is the material of this record. Media requiring additional cold storage, such as photographs and film, also follow the institution\u2019s cold and frozen storage rules.</p>');
+
+    g.push('<h2 class="sec">3. Stabilisation after treatment (30 days)</h2>');
+    g.push('<p class="body">Immediately after treatment, paper, paste and materials come into equilibrium with the surrounding humidity and dimensions and colour may shift slightly. For 30 days, keep display and access to a minimum and check condition at the points below against the reference values.</p>');
+    g.push('<table class="t"><colgroup><col style="width:9%"><col style="width:33%"><col style="width:33%"><col style="width:25%"></colgroup><thead>' +
+      '<tr><th class="c">Day</th><th>Check</th><th>Criterion</th><th>Record · signature</th></tr></thead><tbody>');
+    CK_STAB_EN.forEach(function (r) {
+      g.push('<tr><td class="c"><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="blank">&nbsp;</td></tr>');
+    });
+    g.push('<tr><th colspan="4">30-day conclusion · next inspection interval</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">4. Storage, display and movement</h2>');
+    g.push('<table class="t"><colgroup><col style="width:14%"><col style="width:50%"><col style="width:36%"></colgroup><thead>' +
+      '<tr><th>Area</th><th>Principle</th><th>Never do this</th></tr></thead><tbody>');
+    PM_RULES_EN.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="muted">' + esc(r[2]) + '</td></tr>');
+    });
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">5. Quarterly inspection sheet</h2>');
+    g.push('<p class="body">Check the same items in the same way each quarter and write them in one sheet. Even for materials with an annual recommended interval, record readings and appearance quarterly, and carry out the in-depth check at the recommended interval.</p>');
+    g.push('<table class="t q"><colgroup><col style="width:26%"><col style="width:18.5%"><col style="width:18.5%"><col style="width:18.5%"><col style="width:18.5%"></colgroup><thead>' +
+      '<tr><th>Item</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead><tbody>');
+    PM_QROWS_EN.forEach(function (r) {
+      g.push('<tr><td class="l"><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[1]) + '</td></tr>');
+    });
+    g.push('<tr><td class="l"><b>Inspector (signature)</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
+    g.push('<tr><td class="l"><b>Notes · action</b></td><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+    g.push('<p class="muted">Note: record readings as min–max, and where a standard is exceeded, note the chapter 6 action and report together. If the sheet runs out, continue on the next page in the same format.</p>');
+
+    g.push('<h2 class="sec">6. Immediate action by symptom</h2>');
+    g.push('<p class="body">If a symptom below appears, do not guess the cause and treat it alone: isolate and record first, then tell the responsible officer. Do not apply chemicals, fumigation or wet treatment without a conservator\u2019s judgement.</p>');
+    g.push('<table class="t"><colgroup><col style="width:16%"><col style="width:22%"><col style="width:42%"><col style="width:20%"></colgroup><thead>' +
+      '<tr><th>Symptom</th><th>Likely cause</th><th>Immediate action</th><th>Report</th></tr></thead><tbody>');
+    PM_EMER_EN.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td class="muted">' + esc(r[3]) + '</td></tr>');
+    });
+    g.push('<tr><th colspan="4">Date · circumstances · result</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">7. Annual review and handover</h2>');
+    g.push('<table class="t"><colgroup><col style="width:5%"><col style="width:28%"><col style="width:57%"><col style="width:10%"></colgroup><thead>' +
+      '<tr><th class="c">No.</th><th>Annual item</th><th>What to check</th><th class="c">Done</th></tr></thead><tbody>');
+    PM_YEAR_EN.forEach(function (r, i) {
+      g.push('<tr><td class="c">' + (i + 1) + '</td><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td class="chkcell">☐</td></tr>');
+    });
+    g.push('<tr><th colspan="4">Annual conclusion · handover notes (on change of officer)</th></tr>');
+    g.push('<tr><td colspan="4" class="blank-lg">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    g.push('<h2 class="sec">8. Approval</h2>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">APPROVAL</th><th class="c">Prepared</th><th class="c">Reviewed</th><th class="c">Approved</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>Department · post</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Name</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Date</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">Note: complete this manual once when treatment finishes and add to the handover row if the officer or storage location changes. Signatures are handwritten or electronic.</p>');
+    g.push('<p class="body" style="margin-top:8pt">Effective date : ______ / ____ / ____　·　Reference no. : ________________　·　Section : ________________</p>');
+
+    g.push('<h2 class="sec">Appendix. Basis and limits</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>Temperature and humidity standards are narrowed from the general recommendations of ISO 11799:2024 (Information and documentation — Document storage requirements for archive and library materials), Annex B (paper and general collections 14–22℃, RH 35–60%, short-term fluctuation ±2℃ and ±5%) to Korean institutional practice. The annex is advisory, not a certification requirement.</li>");
+    g.push("<li>Photographic and film standards refer to the general recommendations of ISO 18902 (imaging materials — storage enclosures) and ISO 18911 (processed films — storage). Long-term storage of colour photographs and acetate film follows the institution\u2019s cold and frozen storage rules.</li>");
+    g.push("<li>Textile (18–22℃, 45–55%, ≤50lux), wood (18–20℃, 50–60%) and metal (RH ≤45%, iron ≤35%) standards refer to general guidance of conservation associations such as AICCM reCollections.</li>");
+    g.push("<li>All figures are general recommended ranges; the item\u2019s material and condition, display conditions and the institution\u2019s preservation rules take precedence. Instrument, measurement point and calibration date must be recorded for comparison.</li>");
+    g.push("<li>" + (ctx.source === "dx" ? "Generated automatically from the values entered on screen and the specification (" + refDx + "), budget breakdown (" + refBd + ") and inspection checklist (" + refCk + ")." : "Generated from the published case\u2019s material and support type only; detailed damage and processes are not in the published text and are left blank. — compiled from the environment standards by material (\u201c" + envName + "\u201d).") + "</li>");
+    g.push("<li>Measured values, signatures and photograph numbers are not filled automatically; the officer who checks the actual condition writes them.</li>");
+    g.push("<li>This document was generated in the browser and no data was transmitted. It is saved as UTF-8 (BOM) so that Korean text is not corrupted.</li>");
+    g.push("<li>If Word shows a file-format confirmation, choose ‘Yes’ to open it.</li>");
+    g.push("</ul>");
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">The above is how the record is managed.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(t.date) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">Managing institution : ______________________________  (seal)</p>');
+    g.push('<div class="sig"><b>Archives Restoration Korea</b><br><span class="stamp">Generated ' + esc(t.date) + " " + esc(t.time) + " · " + esc(envName) + " · " + esc(ctx.source === "dx" ? "diagnosis inputs" : (ctx.source === "case" ? "published case" : "material standards")) + "</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
   function downloadManualDoc(ctx, btn) {
     if (!ctx) return;
     var html = buildManualDoc(ctx);
     if (!html) return;
     var t = nowParts();
     var nm = String(ctx.name || "기록물").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "").slice(0, 24) || "기록물";
-    var fname = "복원-사후-보존관리-매뉴얼_" + nm + "_" + t.stamp + ".doc";
+    var fname = LANG === "en" ? "post-treatment-preservation-manual_" + t.stamp + ".doc" : "복원-사후-보존관리-매뉴얼_" + nm + "_" + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -5007,13 +6297,14 @@
     var viewN = currentList().length;
     return [
       { no: "01", code: "ARC-RS", stage: L("사례", "Cases"), t: L("사례 보고서 (공문서)", "Case report (Word)"), d: L("개요·훼손 통계·사례별 상세표 — 현재 필터 " + viewN + "건", "Overview, damage statistics and per-case table — " + viewN + " filtered cases"), st: stText("always") + " · " + L("현재 조건", "current view"), cls: "always", act: "report" },
-      { no: "02", code: "ARC-SM", stage: L("요약", "Summary"), t: L("사례 요약 보고서", "Case summary report"), d: L("시대·재질·기법 분포·핵심 기법·보존 의의 — 현재 " + viewN + "건", "Period, material and treatment distributions, key techniques and significance — " + viewN + " cases"), st: stText("always") + " · " + L("현재 조건", "current view"), cls: "always", act: "summary" },
-      { no: "03", code: "ARC-DX", stage: L("진단", "Diagnosis"), t: L("복원 처리 시방서·사전 진단서", "Treatment specification & diagnosis"), d: L("권장 공정·주의사항·환경 기준·확인란", "Recommended steps, cautions, environment standards and sign-off"), st: stText(ok), cls: ok, act: "spec" },
-      { no: "04", code: "ARC-BD", stage: L("예산", "Budget"), t: L("발주용 예산 산출 내역서", "Procurement budget breakdown"), d: L("공수·품목 단가·합계·부대비", "Man-days, item prices, totals and overheads"), st: stText(ok), cls: ok, act: "budget" },
-      { no: "05", code: "ARC-TM", stage: L("견적", "Quotation"), t: L("복원 공법 비교·발주 Q&A", "Method comparison & procurement Q&A"), d: L("6개 재질 36개 공법·Q&A 14문·견적 비교표", "36 methods across 6 materials, 14 Q&As and a quotation comparison"), st: stText("always") + " · " + L("선택 재질", "selected material"), cls: "always", act: "method" },
-      { no: "06", code: "ARC-CK", stage: L("착수·준공", "Start & completion"), t: L("복원 착수·준공 검수 체크리스트", "Start & completion inspection checklist"), d: L("보존과학 10항목·재료·환경·촬영·결재란", "10 conservation checks, materials, environment, photography and sign-off"), st: stText(ok), cls: ok, act: "check" },
-      { no: "07", code: "ARC-PM", stage: L("사후관리", "Aftercare"), t: L("복원 후 사후 보존관리 매뉴얼", "Post-treatment preservation manual"), d: L("환경 기준표·30일 안정화·분기 점검표·결재란", "Environment table, 30-day stabilisation, quarterly checks and sign-off"), st: stText("always") + " · " + d.envName, cls: "always", act: "manual" },
-      { no: "08", code: "ARC-PK", stage: L("총괄", "Overview"), t: L("통합 패키지 요약서", "Package summary"), d: L("문서 목록·발주 순서·확인 10항·결재란", "Document list, order, 10 checks and sign-off"), st: d.has ? stText("ok") : L("진단 전 초안", "Draft before diagnosis"), cls: d.has ? "ok" : "always", act: "package" }
+      { no: "02", code: "ARC-BRF", stage: L("브리핑", "Brief"), t: L("보존처치 요약 브리핑 (A4 1장)", "Preservation brief (A4, 1 page)"), d: L("핵심 처치 기준·발주 체크 포인트 — 현재 필터·사전 진단", "Key treatment criteria and procurement checkpoints — current filter and diagnosis"), st: stText("always") + " · " + L("A4 1장", "one A4 page"), cls: "always", act: "brief" },
+      { no: "03", code: "ARC-SM", stage: L("요약", "Summary"), t: L("사례 요약 보고서", "Case summary report"), d: L("시대·재질·기법 분포·핵심 기법·보존 의의 — 현재 " + viewN + "건", "Period, material and treatment distributions, key techniques and significance — " + viewN + " cases"), st: stText("always") + " · " + L("현재 조건", "current view"), cls: "always", act: "summary" },
+      { no: "04", code: "ARC-DX", stage: L("진단", "Diagnosis"), t: L("복원 처리 시방서·사전 진단서", "Treatment specification & diagnosis"), d: L("권장 공정·주의사항·환경 기준·확인란", "Recommended steps, cautions, environment standards and sign-off"), st: stText(ok), cls: ok, act: "spec" },
+      { no: "05", code: "ARC-BD", stage: L("예산", "Budget"), t: L("발주용 예산 산출 내역서", "Procurement budget breakdown"), d: L("공수·품목 단가·합계·부대비", "Man-days, item prices, totals and overheads"), st: stText(ok), cls: ok, act: "budget" },
+      { no: "06", code: "ARC-TM", stage: L("견적", "Quotation"), t: L("복원 공법 비교·발주 Q&A", "Method comparison & procurement Q&A"), d: L("6개 재질 36개 공법·Q&A 14문·견적 비교표", "36 methods across 6 materials, 14 Q&As and a quotation comparison"), st: stText("always") + " · " + L("선택 재질", "selected material"), cls: "always", act: "method" },
+      { no: "07", code: "ARC-CK", stage: L("착수·준공", "Start & completion"), t: L("복원 착수·준공 검수 체크리스트", "Start & completion inspection checklist"), d: L("보존과학 10항목·재료·환경·촬영·결재란", "10 conservation checks, materials, environment, photography and sign-off"), st: stText(ok), cls: ok, act: "check" },
+      { no: "08", code: "ARC-PM", stage: L("사후관리", "Aftercare"), t: L("복원 후 사후 보존관리 매뉴얼", "Post-treatment preservation manual"), d: L("환경 기준표·30일 안정화·분기 점검표·결재란", "Environment table, 30-day stabilisation, quarterly checks and sign-off"), st: stText("always") + " · " + d.envName, cls: "always", act: "manual" },
+      { no: "09", code: "ARC-PK", stage: L("총괄", "Overview"), t: L("통합 패키지 요약서", "Package summary"), d: L("문서 목록·발주 순서·확인 10항·결재란", "Document list, order, 10 checks and sign-off"), st: d.has ? stText("ok") : L("진단 전 초안", "Draft before diagnosis"), cls: d.has ? "ok" : "always", act: "package" }
     ];
   }
 
@@ -5049,7 +6340,7 @@
       var disabled = (x.cls === "need") ? " disabled" : "";
       var btn = '<button class="btn btn-solid btn-sm pkg-go" type="button" data-pkgact="' + x.act + '"' + disabled + ' title="' + (x.cls === "need" ? L("사전 진단을 먼저 입력하세요", "Enter a diagnosis first") : L("이 브라우저에서 .doc를 만들어 내려받습니다", "Generate and download the .doc in this browser")) + '">' + L("내려받기", "Download") + '</button>';
       return '<div class="pkg-row"><span class="no">' + x.no + '</span>' +
-        '<div class="pd"><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><small>' + x.code + ' · ' + L("문서 ", "document ") + x.no + '/08</small></div>' +
+        '<div class="pd"><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><small>' + x.code + ' · ' + L("문서 ", "document ") + x.no + '/09</small></div>' +
         '<div class="pkg-act"><span class="pkg-st ' + x.cls + '">' + esc(x.st) + '</span>' + btn + '</div></div>';
     }).join("");
   }
@@ -5080,6 +6371,7 @@
   }
 
   function buildPackageDoc() {
+    if (LANG === "en") return buildPackageDocEN();
     var info = pkgInfoRows("ko");
     var d = info.d;
     var t = info.t, code = info.code;
@@ -5110,17 +6402,18 @@
     g.push('</tbody></table>');
     g.push('<p class="muted">종합 판정은 입력한 긴급도·훼손 유형 수·형태 난이도를 합산한 화면 기준 값이며, 실제 발주 규모는 현장 상태 조사와 2곳 이상 견적으로 확정합니다.</p>');
 
-    g.push('<h2 class="sec">제2장 발주 문서 8종</h2>');
+    g.push('<h2 class="sec">제2장 발주 문서 9종</h2>');
     g.push('<table class="t"><thead><tr><th class="c" style="width:6%">연번</th><th style="width:16%">문서번호</th><th style="width:22%">문서명</th><th>담는 내용</th><th style="width:13%">발주 단계</th><th style="width:14%">생성 조건</th></tr></thead><tbody>');
     var docs = [
       ["1", "ARC-RS", "사례 보고서(공문서)", "개요·훼손 통계·사례별 상세표(현재 필터)", "사례", "언제든 생성"],
-      ["2", "ARC-SM", "사례 요약 보고서", "시대·재질·기법 분포·핵심 기법·보존 의의", "요약", "언제든 생성"],
-      ["3", "ARC-DX", "복원 처리 시방서·사전 진단서", "권장 공정·주의사항·환경 기준·확인란", "진단", d.has ? "생성 가능" : "진단 입력 후"],
-      ["4", "ARC-BD", "발주용 예산 산출 내역서", "공수·품목 단가·합계·부대비·확인란", "예산", d.has ? "생성 가능" : "진단 입력 후"],
-      ["5", "ARC-TM", "복원 공법 비교·발주 Q&A", "선택 재질 비교표·6개 재질 요약·Q&A 14문·견적 비교표", "견적", "언제든 생성"],
-      ["6", "ARC-CK", "복원 착수·준공 검수 체크리스트", "보존과학 10항목·재료·환경·촬영 검수·결재란", "착수·준공", d.has ? "생성 가능" : "진단 입력 후"],
-      ["7", "ARC-PM", "복원 후 사후 보존관리 매뉴얼", "환경 기준표·30일 안정화·분기 점검표·결재란", "사후관리", "언제든 생성"],
-      ["8", "ARC-PK", "통합 패키지 요약서(이 문서)", "문서 목록·발주 순서·확인 10항·결재란", "총괄", "언제든 생성"]
+      ["2", "ARC-BRF", "보존처치 요약 브리핑(A4 1장)", "핵심 처치 기준·발주 체크 포인트·근거 사례", "브리핑", "언제든 생성"],
+      ["3", "ARC-SM", "사례 요약 보고서", "시대·재질·기법 분포·핵심 기법·보존 의의", "요약", "언제든 생성"],
+      ["4", "ARC-DX", "복원 처리 시방서·사전 진단서", "권장 공정·주의사항·환경 기준·확인란", "진단", d.has ? "생성 가능" : "진단 입력 후"],
+      ["5", "ARC-BD", "발주용 예산 산출 내역서", "공수·품목 단가·합계·부대비·확인란", "예산", d.has ? "생성 가능" : "진단 입력 후"],
+      ["6", "ARC-TM", "복원 공법 비교·발주 Q&A", "선택 재질 비교표·6개 재질 요약·Q&A 14문·견적 비교표", "견적", "언제든 생성"],
+      ["7", "ARC-CK", "복원 착수·준공 검수 체크리스트", "보존과학 10항목·재료·환경·촬영 검수·결재란", "착수·준공", d.has ? "생성 가능" : "진단 입력 후"],
+      ["8", "ARC-PM", "복원 후 사후 보존관리 매뉴얼", "환경 기준표·30일 안정화·분기 점검표·결재란", "사후관리", "언제든 생성"],
+      ["9", "ARC-PK", "통합 패키지 요약서(이 문서)", "문서 목록·발주 순서·확인 10항·결재란", "총괄", "언제든 생성"]
     ];
     docs.forEach(function (x) {
       g.push('<tr><td class="c">' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td class="c">' + x[4] + '</td><td class="c">' + x[5] + '</td></tr>');
@@ -5128,7 +6421,7 @@
     g.push('</tbody></table>');
 
     g.push('<h2 class="sec">제3장 발주 순서</h2>');
-    g.push('<p class="body">문서들은 같은 입력에서 나오므로, 아래 순서로 만들면 수치와 범위가 서로 어긋나지 않습니다. 사례 보고서(ARC-RS·ARC-SM)는 타임라인의 현재 필터를 기준으로 만들고, 발주 문서(ARC-DX·BD·TM·CK·PM)는 사전 진단과 선택 재질을 기준으로 만듭니다.</p>');
+    g.push('<p class="body">문서들은 같은 입력에서 나오므로, 아래 순서로 만들면 수치와 범위가 서로 어긋나지 않습니다. 사례 보고서(ARC-RS)·보존처치 브리핑(ARC-BRF)·요약 보고서(ARC-SM)는 타임라인의 현재 필터를 기준으로 만들고, 발주 문서(ARC-DX·BD·TM·CK·PM)는 사전 진단과 선택 재질을 기준으로 만듭니다.</p>');
     g.push('<table class="t"><thead><tr><th class="c" style="width:7%">순서</th><th style="width:24%">단계</th><th>할 일과 남길 기록</th></tr></thead><tbody>' +
       '<tr><td class="c">1</td><td>사전 진단·시방서</td><td>형태·훼손 유형·수량·긴급도를 입력하고 시방서(ARC-DX)를 내려받아 권장 공정과 주의사항을 현장 조사로 확인합니다.</td></tr>' +
       '<tr><td class="c">2</td><td>예산 산출</td><td>같은 입력으로 예산 내역서(ARC-BD)를 만들어 공수·품목·합계를 확인하고, 기관 계약 기준에 맞게 노임·재료 단가를 조정합니다.</td></tr>' +
@@ -5145,7 +6438,7 @@
     g.push('</tbody></table>');
 
     g.push('<h2 class="sec">제5장 근거와 한계</h2>');
-    g.push('<p class="body">이 요약서와 다섯 문서는 국내 종이·사진 기록물 보존처리의 일반 절차와 공개 단가 구간을 참고한 사전 검토 자료입니다. 실제 처리 범위·순서·금액은 보존처리 전문가의 현장 상태 조사, 시료 시험, 2곳 이상 견적과 기관 계약 규정으로 확정해야 합니다. 예산은 공정별 인일(1인 1일 6시간)과 재료·장비의 참고 단가를 곱한 추정 범위이며, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니고 부가세는 별도입니다.</p>');
+    g.push('<p class="body">이 요약서와 여덟 문서는 국내 종이·사진 기록물 보존처리의 일반 절차와 공개 단가 구간을 참고한 사전 검토 자료입니다. 실제 처리 범위·순서·금액은 보존처리 전문가의 현장 상태 조사, 시료 시험, 2곳 이상 견적과 기관 계약 규정으로 확정해야 합니다. 예산은 공정별 인일(1인 1일 6시간)과 재료·장비의 참고 단가를 곱한 추정 범위이며, 공식 원가계산(예정가격 작성기준)이나 품셈이 아니고 부가세는 별도입니다.</p>');
     g.push('<p class="body">개인정보·기록물 정보는 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. 생성된 문서는 UTF-8(BOM) HTML 기반 .doc로, 워드에서 형식 확인 창이 뜨면 ‘예’를 누르면 열립니다.</p>');
     g.push('<table class="t appr" style="margin-top:18pt"><thead><tr><th style="width:20%">구분</th><th>담당</th><th>검토</th><th>승인</th></tr></thead><tbody>' +
       '<tr><th>소속·직위</th><td></td><td></td><td></td></tr>' +
@@ -5158,11 +6451,90 @@
     return g.join("\n");
   }
 
+  function buildPackageDocEN() {
+    var info = pkgInfoRows("en");
+    var d = info.d;
+    var t = info.t, code = info.code;
+    var docNo = "ARC-PK-" + code;
+    var refs = "ARC-BRF-" + code + " · ARC-DX-" + code + " · ARC-BD-" + code + " · ARC-TM-" + code + " · ARC-CK-" + code + " · ARC-PM-" + code;
+    var g = [];
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push('<title>Restoration procurement package summary · ' + esc(t.date) + '</title>');
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push('<style>' + DOC_CSS + '</style></head><body lang="EN"><div class="WordSection1">');
+    g.push('<div class="doc-top"><p class="agency">ARCHIVES RESTORATION KOREA · PROCUREMENT PACKAGE</p>' +
+      '<p class="doc-title">Restoration procurement package summary</p>' +
+      '<p class="doc-sub">Diagnosis, specification, budget, methods, inspection and aftercare in one set</p></div>');
+    g.push('<table class="t info"><tbody>' +
+      '<tr><th>Document no.</th><td class="c">' + docNo + '</td><th>Created</th><td class="c">' + esc(t.date) + ' ' + esc(t.time) + ' (KST)</td></tr>' +
+      '<tr><th>Reference documents</th><td colspan="3">' + refs + '</td></tr>' +
+      '<tr><th>Method</th><td colspan="3">Generated automatically in the browser from the diagnosis values entered on screen and the selected material. No data leaves the browser.</td></tr>' +
+      '</tbody></table>');
+    g.push('<h2 class="sec">1. Procurement overview</h2>');
+    if (!d.has) {
+      g.push('<p class="body" style="color:#8f2c22">No diagnosis has been entered yet. This summary is a draft containing only the document list, order and checks; download it again after entering the diagnosis to fill in the overview, budget and duration.</p>');
+    }
+    g.push('<table class="t info"><tbody>');
+    info.rows.forEach(function (r) { g.push(pkgRow(r[0], r[1])); });
+    g.push('</tbody></table>');
+    g.push('<p class="muted">The overall assessment combines the urgency, number of damage types and format difficulty entered on screen; the actual procurement scale is fixed by an on-site survey and at least two quotations.</p>');
+
+    g.push('<h2 class="sec">2. The nine procurement documents</h2>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:6%">No.</th><th style="width:16%">Code</th><th style="width:24%">Document</th><th>Contents</th><th style="width:13%">Stage</th><th style="width:14%">Availability</th></tr></thead><tbody>');
+    var docs = [
+      ["1", "ARC-RS", "Case report (Word)", "Overview, damage statistics and per-case table (current filter)", "Cases", "Always"],
+      ["2", "ARC-BRF", "Preservation brief (A4, 1 page)", "Key treatment criteria, procurement checkpoints and reference cases", "Brief", "Always"],
+      ["3", "ARC-SM", "Case summary report", "Period, material and technique distributions, key methods and significance", "Summary", "Always"],
+      ["4", "ARC-DX", "Treatment specification & diagnosis", "Recommended steps, cautions, environment standards and sign-off", "Diagnosis", d.has ? "Ready" : "After diagnosis"],
+      ["5", "ARC-BD", "Procurement budget breakdown", "Man-days, item prices, totals, overheads and sign-off", "Budget", d.has ? "Ready" : "After diagnosis"],
+      ["6", "ARC-TM", "Method comparison & procurement Q&A", "Selected material, six-material summary, 14 Q&As and quotation comparison", "Quotation", "Always"],
+      ["7", "ARC-CK", "Start & completion inspection checklist", "10 conservation checks, materials, environment, photography and sign-off", "Start & completion", d.has ? "Ready" : "After diagnosis"],
+      ["8", "ARC-PM", "Post-treatment preservation manual", "Environment table, 30-day stabilisation, quarterly sheet and sign-off", "Aftercare", "Always"],
+      ["9", "ARC-PK", "Package summary (this document)", "Document list, order, 10 checks and sign-off", "Overview", "Always"]
+    ];
+    docs.forEach(function (x) {
+      g.push('<tr><td class="c">' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td class="c">' + x[4] + '</td><td class="c">' + x[5] + '</td></tr>');
+    });
+    g.push('</tbody></table>');
+
+    g.push('<h2 class="sec">3. Order of issue</h2>');
+    g.push('<p class="body">All documents come from the same inputs, so issuing them in the order below keeps figures and scope consistent. The case report (ARC-RS), preservation brief (ARC-BRF) and summary (ARC-SM) use the current filter in the timeline; the procurement documents (ARC-DX, BD, TM, CK, PM) use the diagnosis and the selected material.</p>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:7%">Step</th><th style="width:24%">Stage</th><th>Task and record</th></tr></thead><tbody>' +
+      '<tr><td class="c">1</td><td>Diagnosis and specification</td><td>Enter format, damage types, quantity and urgency; download the specification (ARC-DX) and confirm the recommended steps by on-site survey.</td></tr>' +
+      '<tr><td class="c">2</td><td>Budget</td><td>Produce the budget (ARC-BD) from the same inputs, check man-days, items and totals, and adjust rates to the institution\u2019s contract basis.</td></tr>' +
+      '<tr><td class="c">3</td><td>Methods and quotations</td><td>Obtain at least two quotations on the same items using the material tables and comparison sheet in ARC-TM.</td></tr>' +
+      '<tr><td class="c">4</td><td>Start and completion inspection</td><td>Record the condition before start with the ten items of ARC-CK, and check the same items at completion.</td></tr>' +
+      '<tr><td class="c">5</td><td>Aftercare</td><td>Record the environment table, 30-day stabilisation and quarterly checks in the manual (ARC-PM).</td></tr>' +
+      '</tbody></table>');
+
+    g.push('<h2 class="sec">4. Ten checks before ordering</h2>');
+    g.push('<table class="t"><thead><tr><th class="c" style="width:8%">Check</th><th>Item</th><th class="c" style="width:8%">Check</th><th>Item</th></tr></thead><tbody>');
+    var cks = EN.checklist || CMP_CHECK;
+    for (var i = 0; i < cks.length; i += 2) {
+      g.push('<tr><td class="c">☐</td><td>' + esc(cks[i]) + '</td><td class="c">' + (cks[i + 1] ? "☐" : "") + '</td><td>' + esc(cks[i + 1] || "") + '</td></tr>');
+    }
+    g.push('</tbody></table>');
+
+    g.push('<h2 class="sec">5. Basis and limits</h2>');
+    g.push('<p class="body">This summary and the eight other documents are pre-review material based on general conservation practice for paper and photographic records in Korea and published price ranges. Actual scope, order and amount must be fixed by an on-site survey, sample tests, at least two quotations and the institution\u2019s contract rules. The budget is an estimate from man-days (one person, six hours a day) and reference prices, not an official cost calculation, and VAT is separate.</p>');
+    g.push('<p class="body">Personal and record information is not sent to a server and is processed only in this browser. Documents are UTF-8 (BOM) HTML-based .doc files; if Word shows a format confirmation, choose ‘Yes’ to open one.</p>');
+    g.push('<table class="t appr" style="margin-top:18pt"><thead><tr><th style="width:20%">Role</th><th>Prepared</th><th>Reviewed</th><th>Approved</th></tr></thead><tbody>' +
+      '<tr><th>Department · post</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Name</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>Signature</th><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>Date</th><td class="c">' + esc(t.date) + '</td><td class="c"></td><td class="c"></td></tr>' +
+      '</tbody></table>');
+    g.push('<p class="muted" style="margin-top:10pt">Document no. ' + docNo + ' · reference documents ' + refs + ' · generated on screen.</p>');
+    g.push('</div></body></html>');
+    return g.join("\n");
+  }
+
   function downloadPackageDoc(btn) {
     var html = buildPackageDoc();
     if (!html) return;
     var t = nowParts();
-    var fname = "기록물-복원-발주-패키지-요약서_" + t.stamp + ".doc";
+    var fname = (LANG === "en" ? "restoration-procurement-package-summary_" : "기록물-복원-발주-패키지-요약서_") + t.stamp + ".doc";
     var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -5199,7 +6571,7 @@
       '</article>');
     pages.push('<article class="pkg-page">' +
       '<p class="pp-agency">ARC-PK-' + info.code + '</p>' +
-      '<h5 style="margin-top:0">' + (en ? "2. The eight procurement documents" : "2. 발주 문서 8종") + '</h5>' +
+      '<h5 style="margin-top:0">' + (en ? "2. The nine procurement documents" : "2. 발주 문서 9종") + '</h5>' +
       '<table><thead><tr><th class="c">' + (en ? "No." : "연번") + '</th><th>' + (en ? "Code" : "문서번호") + '</th><th>' + (en ? "Document" : "문서명") + '</th><th>' + (en ? "Contents" : "담는 내용") + '</th><th>' + (en ? "Stage" : "단계") + '</th></tr></thead><tbody>' +
       docs.map(function (x) { return '<tr><td class="c">' + x.no + '</td><td>' + x.code + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.d) + '</td><td class="c">' + esc(x.stage) + '</td></tr>'; }).join("") +
       '</tbody></table>' +
@@ -5215,7 +6587,7 @@
       '<p class="pp-agency">ARC-PK-' + info.code + '</p>' +
       '<h5 style="margin-top:0">' + (en ? "4. Ten checks before ordering" : "4. 발주 전 확인 10항") + '</h5>' +
       '<table><tbody>' + (en && EN.checklist ? EN.checklist : CMP_CHECK).map(function (c, i) { return '<tr><td class="c" style="width:8%">☐</td><td>' + (i + 1) + '. ' + esc(c) + '</td></tr>'; }).join("") + '</tbody></table>' +
-      '<p class="pp-note">' + (en ? "These checks follow the method comparison & procurement Q&A (.doc). The Word documents themselves are issued in Korean for domestic approval." : "확인 항목은 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」와 같은 기준입니다.") + '</p>' +
+      '<p class="pp-note">' + (en ? "These checks follow the method comparison & procurement Q&A (.doc). Every Word document is generated in the language of the screen." : "확인 항목은 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」와 같은 기준이며, 생성되는 .doc는 화면 언어를 따릅니다.") + '</p>' +
       '<h5>' + (en ? "5. Basis and limits" : "5. 근거와 한계") + '</h5>' +
       '<p class="pp-note">' + (en ? "This package is pre-review material based on general conservation practice in Korea and published price ranges. Actual scope, order and amount must be fixed by on-site survey, sample tests, at least two quotations and the institution's contract rules. The budget is an estimate from man-days (one person, six hours a day) and reference prices; it is not an official cost calculation, and VAT is separate." : "이 패키지는 국내 보존처리의 일반 절차와 공개 단가 구간을 참고한 사전 검토 자료입니다. 실제 처리 범위·순서·금액은 현장 상태 조사, 시료 시험, 2곳 이상 견적과 기관 계약 규정으로 확정해야 하며, 예산은 공정별 인일(1인 1일 6시간)과 참고 단가를 곱한 추정 범위로 공식 원가계산이 아니고 부가세는 별도입니다.") + '</p>' +
       '<div class="pp-sign">' + (en ? "Approval — department / name / signature / date" : "결재 — 소속·직위 / 성명 / 서명 / 일자") + '</div>' +
@@ -5265,6 +6637,10 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-en-aria]"), function (el) {
       if (!el.hasAttribute("data-ko-aria")) el.setAttribute("data-ko-aria", el.getAttribute("aria-label") || "");
       el.setAttribute("aria-label", LANG === "en" ? el.getAttribute("data-en-aria") : el.getAttribute("data-ko-aria"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en-title]"), function (el) {
+      if (!el.hasAttribute("data-ko-title")) el.setAttribute("data-ko-title", el.getAttribute("title") || "");
+      el.setAttribute("title", LANG === "en" ? el.getAttribute("data-en-title") : el.getAttribute("data-ko-title"));
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-en-ph]"), function (el) {
       if (!el.hasAttribute("data-ko-ph")) el.setAttribute("data-ko-ph", el.getAttribute("placeholder") || "");
@@ -5333,7 +6709,13 @@
       docBtn.disabled = !list.length;
       docBtn.title = list.length ? L("현재 조건에 맞는 " + list.length + "건을 개요·훼손 유형별 통계·사례별 상세표를 갖춘 워드(.doc) 보고서로 내려받습니다", "Download the " + list.length + " filtered cases as a Word (.doc) report with an overview, damage statistics and a per-case table (Korean document)") : L("조건에 맞는 사례가 없어 보고서를 만들 수 없습니다", "No cases match, so no report can be made");
     }
-    if (docLabel) docLabel.textContent = L("📄 공문서 보고서 (" + list.length + "건)", "📄 Official report (.doc, KO) (" + list.length + ")");
+    if (docLabel) docLabel.textContent = L("📄 공문서 보고서 (" + list.length + "건)", "📄 Official report (.doc, " + list.length + ")");
+    var briefBtn = $("briefBtn"), briefLabel = $("briefLabel");
+    if (briefBtn) {
+      briefBtn.disabled = false;
+      briefBtn.title = L("현재 조회 조건(" + list.length + "건)과 사전 진단을 반영한 핵심 처치 기준·발주 체크 포인트를 A4 1장 워드(.doc) 브리핑으로 내려받습니다", "Download the key treatment criteria and procurement checkpoints for the current filter (" + list.length + " cases) and diagnosis as a one-page A4 Word (.doc) brief");
+    }
+    if (briefLabel) briefLabel.textContent = L("🧭 보존처치 브리핑 (A4 1장)", "🧭 Preservation brief (A4, 1 page)");
 
     renderDist(list);
 
@@ -5399,6 +6781,7 @@
       if (!b || b.disabled) return;
       var act = b.dataset.pkgact;
       if (act === "report") downloadDoc();
+      else if (act === "brief") downloadBrief(b);
       else if (act === "summary") downloadSummary();
       else if (act === "spec") downloadSpecDoc(b);
       else if (act === "budget") downloadBudgetDoc(b);
