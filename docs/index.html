@@ -4980,7 +4980,7 @@
       dmgCount: dmgNames.length,
       qty: dxNum(Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1))),
       urgency: en ? ({ "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency) : dxState.urgency,
-      procText: procNames.length ? procNames.join(" → ") : "—",
+      procText: has && procNames.length ? procNames.join(" → ") : "—",
       periodText: perText,
       budgetText: money,
       grade: grade(c.grade), diff: grade(c.diff),
