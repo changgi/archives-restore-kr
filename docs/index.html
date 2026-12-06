@@ -1626,7 +1626,8 @@
   var hit = function (c) {
     if (!state.q) return true;
     var q = norm(state.q);
-    return norm(c.t).indexOf(q) > -1 || norm(c.o).indexOf(q) > -1;
+    var e = cEn(c) || {};
+    return norm([c.t, c.o, c.s, c.d, c.q, e.t, e.o, e.d, e.q].join(" ")).indexOf(q) > -1;
   };
   function baseList() {
     return CASES.filter(function (c) {
@@ -1760,10 +1761,12 @@
   /* CSV — 엑셀에서 바로 열리도록 UTF-8(BOM) + CRLF */
   function csvCell(v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }
   function buildCSV(list) {
-    var head = ["연도", "제목", "기관", "매체", "지원유형", "수량", "설명", "상세 링크"];
+    var head = LANG === "en"
+      ? ["Year", "Title", "Institution", "Medium", "Support type", "Quantity", "Description", "Detail link"]
+      : ["연도", "제목", "기관", "매체", "지원유형", "수량", "설명", "상세 링크"];
     var lines = [head.map(csvCell).join(",")];
     list.forEach(function (c) {
-      lines.push([c.y, c.t, c.o, c.c, c.s, c.q || "", c.d || "", c.id ? caseUrl(c.id) : ""].map(csvCell).join(","));
+      lines.push([c.y, cF(c, "t"), cF(c, "o"), catN(c.c), svcN(c.s), cF(c, "q") || "", cF(c, "d") || "", c.id ? caseUrl(c.id) : ""].map(csvCell).join(","));
     });
     return lines.join("\r\n") + "\r\n";
   }
