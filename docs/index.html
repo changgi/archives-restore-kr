@@ -1152,10 +1152,10 @@
       <div class="part-head reveal">
         <div>
           <p class="kicker">Procurement Package</p>
-          <h2 style="margin-top:10px" data-en="🧾 Procurement dashboard — five documents in one place">🧾 발주 준비 대시보드 — 다섯 문서를 한 번에</h2>
+          <h2 style="margin-top:10px" data-en="🧾 Procurement dashboard — every document generator on one screen">🧾 발주 준비 대시보드 — 문서 생성기를 한 화면에</h2>
           <p data-en="Based on the record entered in the diagnosis and the material you selected, see the readiness and order of the five procurement documents on one screen. Every document is generated in this browser, and the package summary (.doc) or the A4 print preview binds them into one set.">사전 진단에서 입력한 기록물과 선택한 재질을 기준으로, 발주에 필요한 다섯 문서의 준비 상태와 순서를 한 화면에서 확인합니다. 각 문서는 이 브라우저에서 바로 만들어지고, 통합 패키지 요약서(.doc)와 A4 인쇄 미리보기로 한 부에 묶어 볼 수 있습니다.</p>
         </div>
-        <span class="side" data-en="5 documents + summary · print preview">5개 문서 + 통합 요약서 · 인쇄 미리보기</span>
+        <span class="side" data-en="7 document generators + package summary · print preview">7개 문서 생성기 + 통합 요약서 · 인쇄 미리보기</span>
       </div>
 
       <div class="pkg-grid">
@@ -4998,13 +4998,16 @@
     var stText = function (k) {
       return k === "ok" ? L("준비됨", "Ready") : k === "need" ? L("진단 입력 필요", "Needs diagnosis") : L("언제든 생성", "Available now");
     };
+    var viewN = currentList().length;
     return [
-      { no: "01", code: "ARC-DX", stage: L("진단", "Diagnosis"), t: L("복원 처리 시방서·사전 진단서", "Treatment specification & diagnosis"), d: L("권장 공정·주의사항·환경 기준·확인란", "Recommended steps, cautions, environment standards and sign-off"), st: stText(ok), cls: ok, act: "spec" },
-      { no: "02", code: "ARC-BD", stage: L("예산", "Budget"), t: L("발주용 예산 산출 내역서", "Procurement budget breakdown"), d: L("공수·품목 단가·합계·부대비", "Man-days, item prices, totals and overheads"), st: stText(ok), cls: ok, act: "budget" },
-      { no: "03", code: "ARC-TM", stage: L("견적", "Quotation"), t: L("복원 공법 비교·발주 Q&A", "Method comparison & procurement Q&A"), d: L("6개 재질 36개 공법·Q&A 14문·견적 비교표", "36 methods across 6 materials, 14 Q&As and a quotation comparison"), st: stText("always") + " · " + L("선택 재질", "selected material"), cls: "always", act: "method" },
-      { no: "04", code: "ARC-CK", stage: L("착수·준공", "Start & completion"), t: L("복원 착수·준공 검수 체크리스트", "Start & completion inspection checklist"), d: L("보존과학 10항목·재료·환경·촬영·결재란", "10 conservation checks, materials, environment, photography and sign-off"), st: stText(ok), cls: ok, act: "check" },
-      { no: "05", code: "ARC-PM", stage: L("사후관리", "Aftercare"), t: L("복원 후 사후 보존관리 매뉴얼", "Post-treatment preservation manual"), d: L("환경 기준표·30일 안정화·분기 점검표·결재란", "Environment table, 30-day stabilisation, quarterly checks and sign-off"), st: stText("always") + " · " + d.envName, cls: "always", act: "manual" },
-      { no: "06", code: "ARC-PK", stage: L("총괄", "Overview"), t: L("통합 패키지 요약서", "Package summary"), d: L("문서 목록·발주 순서·확인 10항·결재란", "Document list, order, 10 checks and sign-off"), st: d.has ? stText("ok") : L("진단 전 초안", "Draft before diagnosis"), cls: d.has ? "ok" : "always", act: "package" }
+      { no: "01", code: "ARC-RS", stage: L("사례", "Cases"), t: L("사례 보고서 (공문서)", "Case report (Word)"), d: L("개요·훼손 통계·사례별 상세표 — 현재 필터 " + viewN + "건", "Overview, damage statistics and per-case table — " + viewN + " filtered cases"), st: stText("always") + " · " + L("현재 조건", "current view"), cls: "always", act: "report" },
+      { no: "02", code: "ARC-SM", stage: L("요약", "Summary"), t: L("사례 요약 보고서", "Case summary report"), d: L("시대·재질·기법 분포·핵심 기법·보존 의의 — 현재 " + viewN + "건", "Period, material and treatment distributions, key techniques and significance — " + viewN + " cases"), st: stText("always") + " · " + L("현재 조건", "current view"), cls: "always", act: "summary" },
+      { no: "03", code: "ARC-DX", stage: L("진단", "Diagnosis"), t: L("복원 처리 시방서·사전 진단서", "Treatment specification & diagnosis"), d: L("권장 공정·주의사항·환경 기준·확인란", "Recommended steps, cautions, environment standards and sign-off"), st: stText(ok), cls: ok, act: "spec" },
+      { no: "04", code: "ARC-BD", stage: L("예산", "Budget"), t: L("발주용 예산 산출 내역서", "Procurement budget breakdown"), d: L("공수·품목 단가·합계·부대비", "Man-days, item prices, totals and overheads"), st: stText(ok), cls: ok, act: "budget" },
+      { no: "05", code: "ARC-TM", stage: L("견적", "Quotation"), t: L("복원 공법 비교·발주 Q&A", "Method comparison & procurement Q&A"), d: L("6개 재질 36개 공법·Q&A 14문·견적 비교표", "36 methods across 6 materials, 14 Q&As and a quotation comparison"), st: stText("always") + " · " + L("선택 재질", "selected material"), cls: "always", act: "method" },
+      { no: "06", code: "ARC-CK", stage: L("착수·준공", "Start & completion"), t: L("복원 착수·준공 검수 체크리스트", "Start & completion inspection checklist"), d: L("보존과학 10항목·재료·환경·촬영·결재란", "10 conservation checks, materials, environment, photography and sign-off"), st: stText(ok), cls: ok, act: "check" },
+      { no: "07", code: "ARC-PM", stage: L("사후관리", "Aftercare"), t: L("복원 후 사후 보존관리 매뉴얼", "Post-treatment preservation manual"), d: L("환경 기준표·30일 안정화·분기 점검표·결재란", "Environment table, 30-day stabilisation, quarterly checks and sign-off"), st: stText("always") + " · " + d.envName, cls: "always", act: "manual" },
+      { no: "08", code: "ARC-PK", stage: L("총괄", "Overview"), t: L("통합 패키지 요약서", "Package summary"), d: L("문서 목록·발주 순서·확인 10항·결재란", "Document list, order, 10 checks and sign-off"), st: d.has ? stText("ok") : L("진단 전 초안", "Draft before diagnosis"), cls: d.has ? "ok" : "always", act: "package" }
     ];
   }
 
@@ -5040,7 +5043,7 @@
       var disabled = (x.cls === "need") ? " disabled" : "";
       var btn = '<button class="btn btn-solid btn-sm pkg-go" type="button" data-pkgact="' + x.act + '"' + disabled + ' title="' + (x.cls === "need" ? L("사전 진단을 먼저 입력하세요", "Enter a diagnosis first") : L("이 브라우저에서 .doc를 만들어 내려받습니다", "Generate and download the .doc in this browser")) + '">' + L("내려받기", "Download") + '</button>';
       return '<div class="pkg-row"><span class="no">' + x.no + '</span>' +
-        '<div class="pd"><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><small>' + x.code + ' · ' + L("발주 단계 ", "stage ") + x.no + '/06</small></div>' +
+        '<div class="pd"><b>' + esc(x.t) + '</b><p>' + esc(x.d) + '</p><small>' + x.code + ' · ' + L("문서 ", "document ") + x.no + '/08</small></div>' +
         '<div class="pkg-act"><span class="pkg-st ' + x.cls + '">' + esc(x.st) + '</span>' + btn + '</div></div>';
     }).join("");
   }
@@ -5101,15 +5104,17 @@
     g.push('</tbody></table>');
     g.push('<p class="muted">종합 판정은 입력한 긴급도·훼손 유형 수·형태 난이도를 합산한 화면 기준 값이며, 실제 발주 규모는 현장 상태 조사와 2곳 이상 견적으로 확정합니다.</p>');
 
-    g.push('<h2 class="sec">제2장 발주 문서 6종</h2>');
+    g.push('<h2 class="sec">제2장 발주 문서 8종</h2>');
     g.push('<table class="t"><thead><tr><th class="c" style="width:6%">연번</th><th style="width:16%">문서번호</th><th style="width:22%">문서명</th><th>담는 내용</th><th style="width:13%">발주 단계</th><th style="width:14%">생성 조건</th></tr></thead><tbody>');
     var docs = [
-      ["1", "ARC-DX", "복원 처리 시방서·사전 진단서", "권장 공정·주의사항·환경 기준·확인란", "진단", d.has ? "생성 가능" : "진단 입력 후"],
-      ["2", "ARC-BD", "발주용 예산 산출 내역서", "공수·품목 단가·합계·부대비·확인란", "예산", d.has ? "생성 가능" : "진단 입력 후"],
-      ["3", "ARC-TM", "복원 공법 비교·발주 Q&A", "선택 재질 비교표·6개 재질 요약·Q&A 14문·견적 비교표", "견적", "언제든 생성"],
-      ["4", "ARC-CK", "복원 착수·준공 검수 체크리스트", "보존과학 10항목·재료·환경·촬영 검수·결재란", "착수·준공", d.has ? "생성 가능" : "진단 입력 후"],
-      ["5", "ARC-PM", "복원 후 사후 보존관리 매뉴얼", "환경 기준표·30일 안정화·분기 점검표·결재란", "사후관리", "언제든 생성"],
-      ["6", "ARC-PK", "통합 패키지 요약서(이 문서)", "문서 목록·발주 순서·확인 10항·결재란", "총괄", "언제든 생성"]
+      ["1", "ARC-RS", "사례 보고서(공문서)", "개요·훼손 통계·사례별 상세표(현재 필터)", "사례", "언제든 생성"],
+      ["2", "ARC-SM", "사례 요약 보고서", "시대·재질·기법 분포·핵심 기법·보존 의의", "요약", "언제든 생성"],
+      ["3", "ARC-DX", "복원 처리 시방서·사전 진단서", "권장 공정·주의사항·환경 기준·확인란", "진단", d.has ? "생성 가능" : "진단 입력 후"],
+      ["4", "ARC-BD", "발주용 예산 산출 내역서", "공수·품목 단가·합계·부대비·확인란", "예산", d.has ? "생성 가능" : "진단 입력 후"],
+      ["5", "ARC-TM", "복원 공법 비교·발주 Q&A", "선택 재질 비교표·6개 재질 요약·Q&A 14문·견적 비교표", "견적", "언제든 생성"],
+      ["6", "ARC-CK", "복원 착수·준공 검수 체크리스트", "보존과학 10항목·재료·환경·촬영 검수·결재란", "착수·준공", d.has ? "생성 가능" : "진단 입력 후"],
+      ["7", "ARC-PM", "복원 후 사후 보존관리 매뉴얼", "환경 기준표·30일 안정화·분기 점검표·결재란", "사후관리", "언제든 생성"],
+      ["8", "ARC-PK", "통합 패키지 요약서(이 문서)", "문서 목록·발주 순서·확인 10항·결재란", "총괄", "언제든 생성"]
     ];
     docs.forEach(function (x) {
       g.push('<tr><td class="c">' + x[0] + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td><td class="c">' + x[4] + '</td><td class="c">' + x[5] + '</td></tr>');
@@ -5117,7 +5122,7 @@
     g.push('</tbody></table>');
 
     g.push('<h2 class="sec">제3장 발주 순서</h2>');
-    g.push('<p class="body">다섯 문서는 같은 입력에서 나오므로, 아래 순서로 만들면 수치와 범위가 서로 어긋나지 않습니다.</p>');
+    g.push('<p class="body">문서들은 같은 입력에서 나오므로, 아래 순서로 만들면 수치와 범위가 서로 어긋나지 않습니다. 사례 보고서(ARC-RS·ARC-SM)는 타임라인의 현재 필터를 기준으로 만들고, 발주 문서(ARC-DX·BD·TM·CK·PM)는 사전 진단과 선택 재질을 기준으로 만듭니다.</p>');
     g.push('<table class="t"><thead><tr><th class="c" style="width:7%">순서</th><th style="width:24%">단계</th><th>할 일과 남길 기록</th></tr></thead><tbody>' +
       '<tr><td class="c">1</td><td>사전 진단·시방서</td><td>형태·훼손 유형·수량·긴급도를 입력하고 시방서(ARC-DX)를 내려받아 권장 공정과 주의사항을 현장 조사로 확인합니다.</td></tr>' +
       '<tr><td class="c">2</td><td>예산 산출</td><td>같은 입력으로 예산 내역서(ARC-BD)를 만들어 공수·품목·합계를 확인하고, 기관 계약 기준에 맞게 노임·재료 단가를 조정합니다.</td></tr>' +
@@ -5188,7 +5193,7 @@
       '</article>');
     pages.push('<article class="pkg-page">' +
       '<p class="pp-agency">ARC-PK-' + info.code + '</p>' +
-      '<h5 style="margin-top:0">' + (en ? "2. The six procurement documents" : "2. 발주 문서 6종") + '</h5>' +
+      '<h5 style="margin-top:0">' + (en ? "2. The eight procurement documents" : "2. 발주 문서 8종") + '</h5>' +
       '<table><thead><tr><th class="c">' + (en ? "No." : "연번") + '</th><th>' + (en ? "Code" : "문서번호") + '</th><th>' + (en ? "Document" : "문서명") + '</th><th>' + (en ? "Contents" : "담는 내용") + '</th><th>' + (en ? "Stage" : "단계") + '</th></tr></thead><tbody>' +
       docs.map(function (x) { return '<tr><td class="c">' + x.no + '</td><td>' + x.code + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.d) + '</td><td class="c">' + esc(x.stage) + '</td></tr>'; }).join("") +
       '</tbody></table>' +
@@ -5387,7 +5392,9 @@
       var b = e.target.closest("[data-pkgact]");
       if (!b || b.disabled) return;
       var act = b.dataset.pkgact;
-      if (act === "spec") downloadSpecDoc(b);
+      if (act === "report") downloadDoc();
+      else if (act === "summary") downloadSummary();
+      else if (act === "spec") downloadSpecDoc(b);
       else if (act === "budget") downloadBudgetDoc(b);
       else if (act === "method") downloadMethodDoc(b);
       else if (act === "check") { var ctx = dxChecklistCtx(); if (ctx) downloadChecklistDoc(ctx, b); }
