@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add("js")</script>
-<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 착수·검수 · 사후 보존관리</title>
-<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc), 재질별 온·습도·조도·보관용기·점검주기 기준표와 복원 후 사후 보존관리 매뉴얼(.doc) 생성.">
+<title>기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인 · 복원 공정 · 사전 진단 · 예산 산출 · 공법 비교·발주 Q&amp;A · 착수·검수 · 사후 보존관리</title>
+<meta name="description" content="국가기록원 복원 사업 44건을 복원 전후 비교 슬라이더와 2009–2025 타임라인으로 탐색하는 인터랙티브 아카이브. 시대·재질·기법 분포 요약 바, 2.6배 돋보기·나란히 보기·다중 필터·CSV·공문서 보고서(.doc)·사례 요약 보고서(.doc) 내려받기, 훼손 유형별 복원 공정 비교, 6개 재질×6개 훼손 유형의 공법·점당 단가·소요 기간 비교표와 복원 공법 비교 및 발주 실무 Q&amp;A(.doc), 훼손 사전 진단과 복원 처리 시방서(.doc), 공정별 예상 인일·물량·참고 단가 기반 예산 산출 내역서(.doc), 보존과학 10항목·재료·환경·촬영 검수·결재란을 담은 착수·준공 검수 체크리스트(.doc), 재질별 온·습도·조도·보관용기·점검주기 기준표와 복원 후 사후 보존관리 매뉴얼(.doc) 생성.">
 <meta name="theme-color" content="#14110d">
 <meta property="og:title" content="기록유산 복원 아카이브 — 복원 전후 비교 · 타임라인">
-<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트 · 재질별 보존환경 기준표 · 사후 보존관리 매뉴얼">
+<meta property="og:description" content="복원 전후 슬라이더 · 2.6배 돋보기 · 나란히 보기 · 2009–2025 타임라인 · 시대·재질·기법 분포 요약 · 다중 필터 · CSV · 공문서 보고서(.doc) · 사례 요약 보고서(.doc) · 복원 공정 비교 · 재질별 공법·단가·기간 비교표 · 발주 실무 Q&amp;A(.doc) · 훼손 사전 진단·시방서 · 복원 공수·예산 산출 내역서 · 착수·준공 검수 체크리스트 · 재질별 보존환경 기준표 · 사후 보존관리 매뉴얼">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -525,6 +525,45 @@
   .dx-envbtn{margin-top:9px}
   .dx-env .envnow{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em}
 
+  /* 훼손 유형별 복원 공법 비교 패널 */
+  .cmp{scroll-margin-top:88px}
+  .cmp-main{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,.48fr);gap:clamp(14px,2vw,22px);align-items:start}
+  .cmp-card{min-width:0}
+  .cmp-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:3px}
+  .cmp-title h4{font-family:var(--serif);font-size:16.5px;color:var(--ink);letter-spacing:-.01em}
+  .cmp-title span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--dim)}
+  .cmp-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--hair);border-radius:9px;background:#fffdf8}
+  table.cmpt{width:100%;min-width:660px;table-layout:fixed;border-collapse:collapse}
+  .cmpt thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);font-weight:700;background:rgba(239,232,218,.6);border-bottom:1px solid var(--hair);padding:8px 10px;text-align:left;white-space:nowrap}
+  .cmpt thead th span{font-size:9px;letter-spacing:0;text-transform:none;opacity:.8}
+  .cmpt td{border-bottom:1px solid var(--hair);padding:9px 10px;vertical-align:top;line-height:1.55;color:var(--body)}
+  .cmpt tbody tr:last-child td{border-bottom:0}
+  .cmpt tbody tr:hover{background:rgba(247,242,231,.7)}
+  .cmpt .dg b{display:block;color:var(--ink);font-weight:700;font-size:13px;line-height:1.35}
+  .cmpt .dg .di{font-size:12px;margin-right:4px}
+  .cmpt .dg small{display:block;font-size:10.5px;color:var(--dim);font-weight:400;line-height:1.45;margin-top:2px}
+  .cmpt .mn b{display:block;color:var(--ink);font-weight:650;font-size:13px;line-height:1.4}
+  .cmpt .mn small{display:block;font-size:11px;color:var(--dim);font-weight:400;line-height:1.5;margin-top:3px}
+  .cmpt .pc span{font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:700;white-space:nowrap}
+  .cmpt .du span{font-family:var(--mono);font-size:12px;color:var(--body);white-space:nowrap}
+  .cmpt .ns span{font-size:11px;color:var(--dim);line-height:1.55}
+  .cmp-hint{display:none;font-size:10.5px;color:var(--dim);margin-top:7px}
+  .cmp-all{margin-top:16px;border-top:1px solid var(--hair);padding-top:8px}
+  .cmp-all summary{display:flex;align-items:center;gap:8px;min-height:44px;list-style:none;cursor:pointer;font-family:var(--sans);font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .cmp-all summary::-webkit-details-marker{display:none}
+  .cmp-all summary::before{content:"＋";font-family:var(--mono);color:var(--red);font-size:13px;line-height:1}
+  .cmp-all[open] summary::before{content:"－"}
+  .cmp-all summary:hover{color:var(--red)}
+  .cmp-all .cmp-tw{margin-top:8px}
+  table.cmpm{width:100%;min-width:880px;table-layout:fixed;border-collapse:collapse}
+  .cmpm th,.cmpm td{border:.5px solid var(--hair);padding:7px 8px;vertical-align:top;line-height:1.5;text-align:left}
+  .cmpm thead th{background:rgba(239,232,218,.6);font-family:var(--mono);font-size:9px;letter-spacing:.03em;color:var(--dim);white-space:nowrap}
+  .cmpm tbody th{background:rgba(247,242,231,.7);white-space:nowrap;font-size:11px;color:var(--ink)}
+  .cmpm td b{display:block;color:var(--ink);font-weight:650;font-size:10.5px}
+  .cmpm td span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:2px}
+  .cmpm td.on{background:rgba(217,176,97,.14)}
+  .cmp .envp-act .btn{white-space:normal;line-height:1.3;text-align:center}
+
   /* method */
   .method{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);align-items:start}
   .stack{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
@@ -645,6 +684,11 @@
     .envt th{width:auto;white-space:normal;background:transparent;padding-right:0}
     .envt td{padding-left:0}
 
+    .cmp-main{grid-template-columns:minmax(0,1fr)}
+    .cmp-hint{display:block}
+    table.cmpt{min-width:620px}
+    .part-head .side{white-space:normal;text-align:left}
+
     /* 44px 터치 타겟 (BeUI · Mobbin) — 모바일 전용 */
     .brand{min-height:44px}
     .menu{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
@@ -687,6 +731,7 @@
       <a href="#timeline">타임라인</a>
       <a href="#types">복원 유형</a>
       <a href="#process">복원 공정</a>
+      <a href="#cmpPanel">공법 비교</a>
       <a href="#diagnose">사전 진단</a>
       <a href="#method">소개</a>
     </nav>
@@ -864,9 +909,9 @@
         <div>
           <p class="kicker">Pre-Treatment Diagnosis</p>
           <h2 style="margin-top:10px">🩺 훼손 사전 진단 · 복원 시방서 · 예산 산출</h2>
-          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다. 복원 후에는 재질별 보존환경 기준표에서 온도·상대습도·조도·보관용기·점검주기를 확인하고, 「복원 기록물 사후 보존관리 매뉴얼(.doc)」로 환경 기준표·복원 직후 30일 안정화·분기별 점검표·결재란을 내려받습니다.</p>
+          <p>기록물 담당자가 형태와 훼손 유형, 긴급도와 수량을 고르면 권장 복원 공정 조합과 예상 작업 기간, 주의사항을 바로 산출합니다. 이어서 공정별 예상 인일(Man-Day)과 소요 물량, 참고 단가 구간으로 복원 예산을 계산해 「복원 처리 시방서·사전 진단서(.doc)」와 「발주용 예산 산출 내역서(.doc)」로 내려받을 수 있습니다. 재질과 훼손 유형에 따른 공법·단가·기간을 한눈에 비교하려면 아래 「훼손 유형별 복원 공법 비교표」에서 재질을 고르고, 「복원 공법 비교 및 발주 실무 Q&amp;A(.doc)」로 재질별 비교표·수량 환산·견적 비교표·결재란을 한 부에 받습니다. 실제 착수와 준공은 「복원 착수·준공 검수 체크리스트(.doc)」로 이어집니다 — 보존과학 점검 10항목, 공정별 착수·완료 확인, 재료·보존 환경·촬영 검수, 준공 판정과 결재란을 A4 한 부에 담았습니다. 복원 후에는 재질별 보존환경 기준표에서 온도·상대습도·조도·보관용기·점검주기를 확인하고, 「복원 기록물 사후 보존관리 매뉴얼(.doc)」로 환경 기준표·복원 직후 30일 안정화·분기별 점검표·결재란을 내려받습니다.</p>
         </div>
-        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정 · 8개 재질 환경 기준</span>
+        <span class="side">6개 훼손 유형 · 4개 형태 · 5개 공정 · 6개 재질 공법 비교 · 8개 재질 환경 기준</span>
       </div>
 
       <div class="dx-grid">
@@ -909,6 +954,50 @@
         </div>
 
         <aside class="dx-result reveal" id="dxResult" aria-label="진단 결과"></aside>
+      </div>
+
+
+      <div class="envp cmp" id="cmpPanel">
+        <div class="envp-head">
+          <div>
+            <p class="kicker">Treatment × Cost × Lead Time</p>
+            <h3 style="margin-top:8px">🏛️ 훼손 유형별 복원 공법 비교표</h3>
+            <p>재질을 고르면 충해·곰팡이·산성화·찢어짐·변색·결손 여섯 유형의 권장 공법과 점당 예상 단가, 소요 기간, 발주 때 확인할 점을 같은 기준으로 나란히 봅니다. 아래 「복원 공법 비교 및 발주 실무 Q&A(.doc)」에는 선택한 재질의 비교표, 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표와 결재란이 A4 한 부로 담깁니다.</p>
+          </div>
+          <span class="side">6개 재질 · 6개 훼손 유형 · 36개 공법</span>
+        </div>
+
+        <div class="envp-chips" id="cmpChips" role="radiogroup" aria-label="공법을 비교할 재질 선택"></div>
+
+        <div class="cmp-main">
+          <div class="cmp-card">
+            <div class="cmp-title"><h4 id="cmpTitle">📜 종이·한지</h4><span id="cmpSub">고문서 · 도서 · 신문</span></div>
+            <p class="envp-lede" id="cmpLede"></p>
+            <div class="cmp-tw">
+              <table class="cmpt" id="cmpTable"></table>
+            </div>
+            <p class="cmp-hint">표를 좌우로 밀면 공정과 발주 확인 사항까지 볼 수 있습니다.</p>
+          </div>
+          <aside class="envp-side">
+            <p class="k">Before You Order</p>
+            <h4>이 재질, 발주 전 3가지</h4>
+            <ul class="envp-steps" id="cmpFirst"></ul>
+            <p id="cmpNote"></p>
+            <div class="envp-act">
+              <button class="btn btn-solid btn-sm" type="button" id="cmpDocBtn" title="선택한 재질의 공법 비교표와 6개 재질 전체 요약, 발주 Q&amp;A 14문, 견적 비교표, 결재란을 담은 A4 워드(.doc)를 이 브라우저에서 만듭니다. 외부 전송은 없습니다.">🏛️ 공법 비교·발주 Q&amp;A (.doc)</button>
+            </div>
+          </aside>
+        </div>
+
+        <details class="cmp-all" id="cmpAll">
+          <summary>6개 재질 전체 공법 매트릭스 펼치기 — 같은 훼손, 재질별 공법과 단가</summary>
+          <div class="cmp-tw">
+            <table class="cmpm" id="cmpMatrix"></table>
+          </div>
+          <p class="cmp-hint" style="display:block">표를 좌우로 밀면 6개 재질을 모두 볼 수 있습니다. 현재 선택한 재질의 열이 강조됩니다.</p>
+        </details>
+
+        <p class="note-strip" style="margin-top:14px"><b>근거와 한계</b> 단가는 공정별 인일(1인 1일 6시간)과 재료·약품의 시장 참고 단가를 곱해 낸 점당(매·점 1개) 추정 범위로, 상태 조사·건조·최소 착수 공수와 부가세는 별도입니다. 공식 예정가격(원가계산·품셈)이 아니며, 실제 금액은 유물 상태 조사와 2곳 이상 견적으로 확정해야 합니다. 금속의 ‘충해’처럼 재질에 따라 같은 이름의 훼손도 실제 양상이 다르므로, 표의 공법은 해당 재질에서 그 손상이 나타날 때의 일반 처리를 정리한 것입니다.</p>
       </div>
 
       <div class="envp reveal" id="envPanel">
@@ -3065,6 +3154,606 @@
   });
   if ($("envManualBtn")) $("envManualBtn").addEventListener("click", function () {
     downloadManualDoc(envManualCtx(), $("envManualBtn"));
+  });
+
+  /* ---------- 훼손 유형별 복원 공법 비교표 & 발주 실무 Q&amp;A(.doc) ----------
+     공법·단가·기간은 공정별 인일(1인 1일 6시간)과 재료·약품 참고 단가를 기준으로 한
+     점당 추정 범위다. 공식 예정가격이 아니며, 실제 금액은 상태 조사와 견적으로 확정한다. */
+  var CMP_DMG = [
+    { k: "충해", icon: "🐛", sign: "충구 · 배설물 · 갉아먹은 흔적" },
+    { k: "곰팡이", icon: "🦠", sign: "반점 · 포자 · 곰팡이 냄새" },
+    { k: "산성화", icon: "🍂", sign: "황변 · 취화 · 부식" },
+    { k: "찢어짐", icon: "✂️", sign: "열상 · 균열 · 파단" },
+    { k: "변색", icon: "🎨", sign: "색바램 · 얼룩 · 광택 변화" },
+    { k: "결손", icon: "🕳️", sign: "결실 · 탈락 · 빈 자리" }
+  ];
+
+  var CMP_MATS = [
+    {
+      id: "paper", icon: "📜", k: "종이·한지", sub: "고문서 · 도서 · 신문",
+      lede: "닥섬유 한지와 근대 양지는 같은 ‘종이’라도 산성과 습도에 대한 반응이 다릅니다. 손상 원인을 먼저 나누고, 세척·탈산·보강·배접 가운데 필요한 공정만 골라 발주합니다.",
+      first: [
+        { t: "즉시", s: "물·테이프·직사광선을 피해 평면으로 옮깁니다." },
+        { t: "격리", s: "곰팡이·충해는 다른 기록물과 분리해 봉합니다." },
+        { t: "기록", s: "처리 전 전면·이면·손상부를 촬영해 남깁니다." }
+      ],
+      note: "탈산·배접은 원지의 취화 정도에 따라 범위가 크게 달라집니다. 견적 전에 상태 조사(유료)를 포함할지 먼저 정하세요.",
+      cells: {
+        "충해": {
+          m: "건식 청소 · 충해부 보강", p: "격리 → HEPA 건식 청소 → 충구·배설물 제거 → 닥 펄프 국소 보강 → 살충·훈증은 방제 전문가",
+          lo: 70000, hi: 140000, dl: 1, dh: 2,
+          n: "살충·훈증은 보존처리 범위 밖입니다. 방제 자격과 사용 약제·환기 기록을 따로 확인하세요."
+        },
+        "곰팡이": {
+          m: "격리 · 건식 제거 · 국소 세척", p: "즉시 격리·봉인 → 습도 50% 이하 건조 → HEPA 진공·연질 브러시 → 국소 세척 → 재발 확인",
+          lo: 60000, hi: 130000, dl: 1, dh: 2,
+          n: "포자가 퍼지므로 작업 전 격리가 먼저입니다. 재발 시 약제보다 보관 습도 원인을 먼저 잡아야 합니다."
+        },
+        "산성화": {
+          m: "흡인 세척 · 탈산 · 완충 보관", p: "pH·색차 측정 → 표면 건식 세척 → 흡인 세척 → 탈산(수산화칼슘·중탄산마그네슘) → 잔류 알칼리 확인 → 무산성 상자",
+          lo: 90000, hi: 190000, dl: 2, dh: 3,
+          n: "탈산은 진행을 늦추는 처리이지 색·강도를 되돌리지 않습니다. 처리 전후 pH·색차 기록을 요구하세요."
+        },
+        "찢어짐": {
+          m: "섬유 접합 · 배접", p: "찢긴 조각 수습·촬영 → 섬유 방향 접합 → 결실부 메움 → 원지보다 얇은 닥 한지 배접 → 건조·압착",
+          lo: 80000, hi: 180000, dl: 1, dh: 3,
+          n: "임시 테이프를 붙이지 않습니다. 조각 보관 상태와 접합부 촬영본을 견적에 포함하세요."
+        },
+        "변색": {
+          m: "국소 세척 · 최소 표백 · 색차 기록", p: "원인 판별(빛·산화·오염) → 여백 용해도 시험 → 국소 세척·최소 표백 → 건조 → 색차(ΔE) 기록",
+          lo: 60000, hi: 140000, dl: 1, dh: 2,
+          n: "먹·수용성 잉크는 표백 전 용해도 시험이 필수입니다. 시험 결과를 견적서에 적게 하세요."
+        },
+        "결손": {
+          m: "닥 섬유 보충 · 전면 배접", p: "결실 위치·겹침 촬영 → 닥 섬유 펄프 보충 → 색·질감 맞춤 → 전면 배접 → 건조판 압착",
+          lo: 100000, hi: 220000, dl: 2, dh: 3,
+          n: "없는 부분의 추정 복원은 원형과 다른 부분을 기록으로 남기게 해야 합니다."
+        }
+      }
+    },
+    {
+      id: "leather", icon: "🧳", k: "가죽", sub: "장정 표지 · 전적 · 가죽 유물",
+      lede: "가죽은 유지분(기름)과 수분의 균형이 핵심입니다. 물세척보다 건식 청소와 표면 처리, 이면 지지를 먼저 두고, 탈산 대신 산도 조절과 재유지를 씁니다.",
+      first: [
+        { t: "건조", s: "물기를 블로터로 빼고 그늘에서 천천히 말립니다." },
+        { t: "분리", s: "금속 장식·끈은 따로 보관해 부식·염색 전이를 막습니다." },
+        { t: "기록", s: "표면 균열·충구·곰팡이를 접사로 남깁니다." }
+      ],
+      note: "가죽은 물에 무르고 기름이 빠지면 갈라집니다. 세척 여부와 재유지 공정이 견적에 있는지 확인하세요.",
+      cells: {
+        "충해": {
+          m: "건식 청소 · 충구 충전 · 표면 처리", p: "격리 → 솔·진공 건식 청소 → 충구·배설물 제거 → 가죽 메움재 충전 → 표면 유지유 → 살충은 방제 전문가",
+          lo: 90000, hi: 200000, dl: 2, dh: 3,
+          n: "충구 충전재의 가역성(떼어낼 수 있는지)을 확인하세요. 물세척은 가죽을 더 무르게 합니다."
+        },
+        "곰팡이": {
+          m: "건식 제거 · 살균 · 재유지", p: "격리·건조 → 건식 곰팡이 제거 → 국소 살균(전문가 판단) → 재유지(re-fatting) → 환기 보관",
+          lo: 80000, hi: 180000, dl: 2, dh: 3,
+          n: "곰팡이를 문지르면 얼룩이 남습니다. 제거 범위와 살균제 성분을 견적서에 적게 하세요."
+        },
+        "산성화": {
+          m: "산도 측정 · 중화 · 재유지", p: "산도(pH) 측정 → 완충액 중화 → 건조 → 재유지·표면 마감 → 이면 지지",
+          lo: 100000, hi: 220000, dl: 2, dh: 3,
+          n: "종이식 탈산과 다릅니다. 산도 조절과 재유지가 공정에 들어 있는지 확인하세요."
+        },
+        "찢어짐": {
+          m: "가죽 접합 · 이면 리닝", p: "파손부 정렬·촬영 → 가역 접착 → 이면 리닝(가죽·무산성 지지) → 색 맞춤",
+          lo: 110000, hi: 240000, dl: 2, dh: 4,
+          n: "접착제 종류와 이면 지지 방식이 결과를 좌우합니다. 사용 접착제를 기록으로 받으세요."
+        },
+        "변색": {
+          m: "표면 세척 · 색 재조정", p: "원인 판별(산화·광택·오염) → 건식·국소 세척 → 색 재조정(안료) → 마감",
+          lo: 70000, hi: 160000, dl: 2, dh: 3,
+          n: "색 재조정은 원본과 구분되게 표시해야 합니다. 도포 범위를 사진으로 남기게 하세요."
+        },
+        "결손": {
+          m: "가죽 메움 · 색 맞춤 보수", p: "결실부 가장자리 정리 → 메움재·가죽편 충전 → 질감·색 맞춤 → 이면 지지 → 표면 마감",
+          lo: 120000, hi: 280000, dl: 2, dh: 4,
+          n: "원래와 다른 재질을 쓰면 그 사실을 기록해야 합니다. 보수 부위 표시를 요구하세요."
+        }
+      }
+    },
+    {
+      id: "metal", icon: "🔔", k: "금속", sub: "인장 · 훈장 · 철제 기록물",
+      lede: "금속은 부식과 손자국의 염분이 가장 큰 적입니다. 세척보다 건조·제습과 부식 억제가 먼저이고, 연마는 각인·문양을 지울 수 있어 신중해야 합니다.",
+      first: [
+        { t: "장갑", s: "맨손 접촉을 피합니다. 손자국 염분이 부식을 부릅니다." },
+        { t: "건조", s: "제습제와 함께 밀봉해 보관하고 물세척은 하지 않습니다." },
+        { t: "분리", s: "녹·백청이 번질 수 있어 다른 금속과 떼어 둡니다." }
+      ],
+      note: "‘충해’는 금속 자체 손상이 아니라 부착 유기물·배설물 제거를 뜻합니다. 범위를 그렇게 한정해 발주하세요.",
+      cells: {
+        "충해": {
+          m: "부착 유기물 · 배설물 제거", p: "건식 브러시·진공 → 곤충 배설물·유기물 제거 → 건조 → 부식 재확인 → 제습 보관",
+          lo: 50000, hi: 120000, dl: 1, dh: 2,
+          n: "금속 자체는 충해가 없습니다. 부착물 제거로 범위를 한정하고, 금속 손상 여부를 따로 봅니다."
+        },
+        "곰팡이": {
+          m: "생물막 · 부식 생성물 제거", p: "격리·건조 → 생물막 건식 제거 → 부식 생성물 국소 제거 → 제습제 교체",
+          lo: 60000, hi: 140000, dl: 1, dh: 3,
+          n: "원인은 습도입니다. 제습·환기 조치가 견적에 포함되는지 확인하세요."
+        },
+        "산성화": {
+          m: "부식 제거 · 억제 · 무광 코팅", p: "상태 조사·촬영 → 녹·백청 건식·화학적 제거(시험 후) → 부식 억제제 → 무광 코팅(전문가 판단) → 건조 보관",
+          lo: 80000, hi: 200000, dl: 2, dh: 4,
+          n: "코팅의 가역성과 재처리 가능성을 확인하세요. 연마는 각인·문양 손실 위험이 있습니다."
+        },
+        "찢어짐": {
+          m: "균열 · 파단 접합 · 지지대", p: "파단면 정렬 → 가역 접착 → 지지대·받침 제작 → 안정화",
+          lo: 100000, hi: 250000, dl: 2, dh: 4,
+          n: "접합부에 하중이 걸립니다. 지지대·전시 받침 제작이 포함되는지 명시하세요."
+        },
+        "변색": {
+          m: "클리닝 · 안정화 · 표면 처리", p: "오염·변색 원인 조사 → 건식·국소 습식 클리닝 → 안정화 → 무광 마감",
+          lo: 60000, hi: 150000, dl: 2, dh: 3,
+          n: "‘광택 복원’은 표면을 깎습니다. 요구하기 전에 문양·각인 손실 여부를 상담하세요."
+        },
+        "결손": {
+          m: "가역 합성수지 복원 · 색 맞춤", p: "결실부 조사·촬영 → 가역 합성수지·충전재 복원 → 색·질감 맞춤 → 제거 가능성 기록",
+          lo: 90000, hi: 240000, dl: 2, dh: 4,
+          n: "복원 부위는 원본과 구분할 수 있어야 합니다. 사용 수지와 제거 방법을 기록으로 받으세요."
+        }
+      }
+    },
+    {
+      id: "photo", icon: "🖼️", k: "사진", sub: "인화지 · 유리건판 · 마운트",
+      lede: "사진은 유제층이 물에 팽윤하고 긁히기 쉽습니다. 원본에 손대는 범위를 최소로 하고, 판독은 고해상 촬영과 디지털 보정으로 보완합니다.",
+      first: [
+        { t: "비접촉", s: "유제면을 만지지 않고 모서리·마운트로 듭니다." },
+        { t: "분리", s: "산성 앨범·비닐 봉투에서 꺼내 무산성 봉투로 옮깁니다." },
+        { t: "기록", s: "유제 손상·변색을 접사로 남기고 원판은 그대로 둡니다." }
+      ],
+      note: "사진 유제에는 탈산·습식 세척을 적용하지 않습니다. 견적서에 ‘탈산’이 있으면 범위를 먼저 확인하세요.",
+      cells: {
+        "충해": {
+          m: "건식 청소 · 마운트 분리", p: "건식 브러시·미세 진공 → 마운트·앨범 분리 → 접착제 잔여 시험 → 무산성 재장착",
+          lo: 40000, hi: 100000, dl: 1, dh: 2,
+          n: "유제면에 직접 접촉하지 않습니다. 분리 전 유제 상태 조사 여부를 확인하세요."
+        },
+        "곰팡이": {
+          m: "유제면 건식 제거 · 재촬영", p: "격리·건조 → 유제면 건식 제거(전문가) → 재촬영 → 습도 관리",
+          lo: 50000, hi: 120000, dl: 1, dh: 2,
+          n: "습식 세척은 유제를 팽윤시킵니다. 물을 쓰지 않는 범위인지 확인하세요."
+        },
+        "산성화": {
+          m: "마운트 교체 · 중성 보관 · 재촬영", p: "산성 마운트·봉투 분리 → 무산성 봉투·상자 교체 → 600dpi 이상 재촬영 → 색차 기록",
+          lo: 50000, hi: 120000, dl: 1, dh: 2,
+          n: "유제 탈산은 하지 않습니다. 마운트·보관용기 교체로 범위를 잡으세요."
+        },
+        "찢어짐": {
+          m: "유제 접합 · 이면 지지", p: "파손부 정렬 → 유제 접합(전문가) → 이면 지지 → 재촬영",
+          lo: 80000, hi: 180000, dl: 2, dh: 3,
+          n: "유제 접합은 전문 영역입니다. 사진 보존 경력과 시험 결과를 확인하세요."
+        },
+        "변색": {
+          m: "안정화 · 디지털 색복원", p: "은거울화·색바램 조사 → 안정화·건조 보관 → 고해상 스캔 → 색보정·이력 기록",
+          lo: 50000, hi: 130000, dl: 1, dh: 2,
+          n: "디지털 색복원은 원본을 대체하지 않습니다. 보정 파일과 원본을 함께 보관하세요."
+        },
+        "결손": {
+          m: "디지털 보정 · 복제본 제작", p: "결실부 촬영·기록 → 디지털 보정(추정 표시) → 복제본 인화 → 원판 무산성 보관",
+          lo: 80000, hi: 160000, dl: 2, dh: 3,
+          n: "추정 복원 부분을 표시하고, 복제본과 원본을 구분해 납품받으세요."
+        }
+      }
+    },
+    {
+      id: "textile", icon: "🧵", k: "직물", sub: "의복 · 기 · 포장 직물",
+      lede: "직물은 섬유가 약해지면 세척만으로 손실이 커집니다. 지지포로 버티는 일이 먼저이고, 습식 세척은 염료 시험을 거쳐 범위를 정합니다.",
+      first: [
+        { t: "평면", s: "접힌 채 두지 말고 평면·완충 보관으로 바꿉니다." },
+        { t: "건조", s: "곰팡이·습기는 그늘에서 말리고 세탁은 전문가 판단에 맡깁니다." },
+        { t: "기록", s: "염료·자수·금속사 손상을 부위별로 촬영합니다." }
+      ],
+      note: "전체 세척은 수축·변색 위험이 큽니다. 부분 세척으로 충분한지, 지지포 공정이 포함되는지 확인하세요.",
+      cells: {
+        "충해": {
+          m: "건식 청소 · 충해부 지지", p: "격리 → 건식 청소 → 충해부·결실부 지지(오갠디) → 살충은 방제 전문가 → 평면 보관",
+          lo: 80000, hi: 180000, dl: 2, dh: 3,
+          n: "충해부는 만지면 부서집니다. 이동·보관 방법을 함께 견적에 넣으세요."
+        },
+        "곰팡이": {
+          m: "건식 제거 · 건조 · 환기", p: "격리·건조 → 건식 곰팡이 제거 → 환기·제습 → 상태 재확인",
+          lo: 70000, hi: 160000, dl: 2, dh: 3,
+          n: "물세척은 곰팡이를 옮깁니다. 건식 우선인지 확인하세요."
+        },
+        "산성화": {
+          m: "습식 세척 · pH 조절 · 건조", p: "섬유·염료 시험 → 습식 세척(탈이온수) → pH 조절 → 평면 건조 → 지지",
+          lo: 100000, hi: 220000, dl: 2, dh: 4,
+          n: "염료 번짐 시험이 필수입니다. 시험 조각과 세척액 기록을 요구하세요."
+        },
+        "찢어짐": {
+          m: "스티치 지지 · 지지포 보강", p: "파손부 정렬 → 오갠디·무산성 지지포 → 느슨한 스티치 → 평면 보관",
+          lo: 110000, hi: 240000, dl: 2, dh: 4,
+          n: "스티치가 촘촘하면 새 손상이 생깁니다. 시범 부위를 먼저 확인하세요."
+        },
+        "변색": {
+          m: "부분 세척 · 얼룩 제거", p: "얼룩 성분 판별 → 국소·부분 세척 → 헹굼·건조 → 색 변화 기록",
+          lo: 90000, hi: 200000, dl: 2, dh: 4,
+          n: "전체 세척보다 부분 세척이 안전한 경우가 많습니다. 범위를 좁혀 발주하세요."
+        },
+        "결손": {
+          m: "지지포 · 보색사 보수", p: "결실부 조사 → 지지포(톤 맞춤) → 보색사 스티치 → 평면 보관",
+          lo: 120000, hi: 260000, dl: 3, dh: 5,
+          n: "보수 부위가 눈에 띄게 표시되는지, 원본과 구분되는지 확인하세요."
+        }
+      }
+    },
+    {
+      id: "media", icon: "🎞️", k: "필름·시청각", sub: "필름 · 테이프 · LP",
+      lede: "필름·테이프는 재생 장비와 디지털 이관이 함께 필요합니다. 원판 안정화와 디지털 복원을 나눠 발주해야 원판 손상을 줄일 수 있습니다.",
+      first: [
+        { t: "재생 금지", s: "손상 필름·테이프는 반복 재생을 멈춥니다." },
+        { t: "분리", s: "산성화 필름은 따로 격리해 환기합니다." },
+        { t: "기록", s: "라벨·케이스·매체 상태를 촬영하고 재생 가능 여부를 확인합니다." }
+      ],
+      note: "산성화된 필름은 옆 매체로 번집니다. 분리 보관과 냉장 여부를 함께 상담하고, 이관 파일 규격을 정하세요.",
+      cells: {
+        "충해": {
+          m: "케이스 청소 · 격리 · 충해부 제거", p: "케이스·라벨 청소 → 충해·곰팡이 격리 → 필름 클리닝 → 재생 테스트",
+          lo: 40000, hi: 90000, dl: 1, dh: 2,
+          n: "필름 자체 손상과 케이스 오염을 나눠 봅니다. 재생 가능 여부를 먼저 확인하세요."
+        },
+        "곰팡이": {
+          m: "필름 클리닝 · 재생 · 이관", p: "건식 클리닝 → 곰팡이 제거(전문 용제) → 재생기 세척 → 재생·디지털 이관",
+          lo: 60000, hi: 140000, dl: 2, dh: 3,
+          n: "곰팡이 필름은 재생기를 오염시킵니다. 장비 세척 포함 여부를 확인하세요."
+        },
+        "산성화": {
+          m: "증기 배출 관리 · 냉장 · 이관", p: "상태 조사(비네가·아세테이트) → 격리·환기·흡착재 → 냉장·건조 보관 → 디지털 이관",
+          lo: 50000, hi: 120000, dl: 1, dh: 2,
+          n: "산성화는 전염됩니다. 분리 보관과 냉장 보관 여부를 함께 정하세요."
+        },
+        "찢어짐": {
+          m: "스플라이스 · 재생", p: "파손부 정렬 → 스플라이스(전문 테이프) → 재생 테스트 → 이관",
+          lo: 70000, hi: 160000, dl: 2, dh: 3,
+          n: "스플라이스는 프레임이 손실됩니다. 손실 프레임 수를 기록으로 받으세요."
+        },
+        "변색": {
+          m: "색보정 · 스캔 복원", p: "고해상 스캔 → 색 페이드 보정 → 복원 파일·원본 대조 → 보관",
+          lo: 40000, hi: 100000, dl: 1, dh: 2,
+          n: "색보정은 해석입니다. 보정 전 원본 스캔을 함께 받아 두세요."
+        },
+        "결손": {
+          m: "디지털 복원 · 재구성", p: "결실 구간 확인 → 인접 프레임 기반 복원(추정 표시) → 복원 파일 납품 → 원판 보관",
+          lo: 60000, hi: 140000, dl: 2, dh: 3,
+          n: "없는 화면은 추정입니다. 복원·추정 구간을 표시해 납품받으세요."
+        }
+      }
+    }
+  ];
+
+  /* 발주 실무 Q&A — 요약 7행 + 문답 14문 */
+  var CMP_QSUM = [
+    ["견적 요청", "기록물명·수량·재질·손상 사진·포함 범위를 적어 보낸다"],
+    ["단가 비교", "공정·물량·재료·인일을 항목별로 받아 비교한다"],
+    ["소량 발주", "조사·건조의 최소 공수 때문에 점당 단가가 올라간다"],
+    ["계약 방법", "금액과 기관 계약 규정에 따라 수의계약 또는 2곳 이상 견적"],
+    ["검수", "전후 촬영·처리 일지·재료 기록·디지털 규격을 확인한다"],
+    ["하자", "처리 결과에 기인한 문제는 무상 재처리 기간을 정한다"],
+    ["보관", "무산성 용기와 환경 기준, 30일 안정화·분기 점검으로 이어진다"]
+  ];
+  var CMP_QN = [
+    ["견적을 요청할 때 무엇을 적어 보내야 하나요?",
+      "기록물명, 수량(매·점), 재질, 훼손 유형, 현재 보관 상태, 전면·이면·손상부 접사 사진, 희망 완료일, 예산 범위, 디지털화·보관용기 포함 여부를 적습니다. 사진 없이 ‘복원이 가능한가’만 묻는 견적은 업체가 범위를 넓게 잡아 금액 차이가 크게 벌어집니다. 이 문서 제2장의 유형 이름을 그대로 쓰면 견적 항목을 맞추기 쉽습니다."],
+    ["같은 재질인데 업체마다 단가가 두 배씩 차이 나는 이유는 무엇인가요?",
+      "처리 범위(부분 배접인지 전면 배접인지), 재료(닥 한지의 종류·두께), 상태 조사·시료 시험 포함 여부, 디지털화·보관용기 포함 여부, 1인일 노임 기준이 다르면 같은 유물도 크게 차이 납니다. 견적서에 공정·물량·재료·인일을 항목별로 적게 하고, 포함·별도 항목을 표시하게 한 뒤 비교하세요."],
+    ["표에 있는 단가는 공식 단가인가요?",
+      "아닙니다. 공개된 복원 사업과 시장 참고 단가를 공정 단위로 나눈 추정 범위입니다. 예정가격은 기관의 계약 규정에 따라 노임단가와 원가계산(품셈)으로 작성하며, 이 표는 그 전에 사업 규모를 가늠하는 용도입니다."],
+    ["한 점만 맡겨도 되나요? 최소 공수가 붙는 이유는요?",
+      "가능하지만 조사, 재료 준비, 건조·압착 기간이 점수와 상관없이 필요해 최소 공수가 붙습니다. 그래서 소량 발주는 점당 단가가 표보다 높게 나옵니다. 수량이 적으면 응급 안정화만 먼저 하고, 본처리는 다른 건과 묶어 발주하는 편이 낫습니다."],
+    ["수량이 많으면 점당 단가가 내려가나요?",
+      "조사·건조·재료 준비는 수량에 정확히 비례하지 않으므로 100점 이상에서는 점당 단가가 내려가는 경우가 많습니다. 다만 같은 유형이라도 손상 정도가 다르면 다시 올라가므로, 수량 구간별 단가를 견적서에 적게 하세요."],
+    ["곰팡이·수침처럼 급한 건은 어떻게 발주하나요?",
+      "격리와 건조가 먼저이고, 그다음에 범위를 줄인 ‘응급 안정화’를 따로 발주합니다. 본처리는 상태가 안정된 뒤로 미루고, 긴급 할증은 계약 전에 협의해 견적서에 명시합니다. 응급 단계에서는 약제 살포보다 환경 관리가 우선입니다."],
+    ["부가세와 운반비는 포함인가요?",
+      "표의 단가는 부가세 별도이고 운반·보험·보관용기도 별도입니다. 견적서에 부가세 포함·별도, 왕복 운송비, 보험료, 보관 상자비를 각각 적게 해야 총액을 비교할 수 있습니다."],
+    ["수의계약으로 해도 되나요, 여러 곳 견적을 받아야 하나요?",
+      "금액과 기관의 계약 규정에 따릅니다. 소액 수의계약이 가능한 범위도 국가계약과 지방계약이 달라 계약 담당 부서의 확인이 필요합니다. 어느 쪽이든 이 문서 제6장 견적 비교표로 2곳 이상의 범위와 금액을 나란히 받아 두면 심사와 검수에 도움이 됩니다."],
+    ["검수에서는 무엇을 확인해야 하나요?",
+      "처리 전후 촬영, 처리 일지, 사용 재료·약품 기록, 원본에 새 손상이 생기지 않았는지, 색·치수·강도의 변화, 디지털 파일 규격(600dpi 이상·색차 기록)을 확인합니다. 착수·준공 검수 체크리스트(ARC-CK)의 항목을 그대로 쓰면 누락이 줄어듭니다."],
+    ["하자나 재처리 조건은 어떻게 정하나요?",
+      "재배접 들뜸, 색 번짐, 곰팡이 재발처럼 처리 결과에 기인한 문제는 준공 후 일정 기간(예: 6개월) 무상 재처리로 정합니다. 다만 보관 환경이 원인인 생물 피해·변색은 책임 범위를 나눠 계약서에 적어야 분쟁이 없습니다."],
+    ["작업 중 원본이 손상되거나 분실되면 누가 책임지나요?",
+      "원본의 이동·작업 중 위험은 계약에서 정합니다. 업체 작업실로 반출할 때는 기록물 종합보험 가입 여부, 인수인계 확인서, 촬영 기록, 반출·반입 일자를 남기게 하고, 가능하면 기관 내 작업을 원칙으로 합니다."],
+    ["디지털화를 함께 맡기는 게 좋을까요?",
+      "복원 전 촬영은 견적에 포함하고, 복원 후 600dpi 이상 촬영·색보정·원문 대체 열람본 제작을 함께 발주하는 편이 좋습니다. 파일 형식(TIFF·JPEG), 색공간, 체크섬, 납품 매체를 견적서에 적게 하세요."],
+    ["곰팡이·충해 방제는 어디까지 업체가 하나요?",
+      "훈증·살충은 방제 전문 영역입니다. 보존처리 업체에 맡길 때는 방제 자격과 사용 약제·농도·환기 기록을 확인하고, 기관이 별도 방제 계약을 하는 편이 안전합니다. 처리 후 유물에 잔류 약제가 남지 않았는지도 확인하세요."],
+    ["복원 후 보관·전시를 위해 무엇을 요구해야 하나요?",
+      "재질별 보존환경 기준표의 온·습도·조도에 맞춰 무산성 상자·봉투에 보관하고, 첫 30일 안정화와 분기 점검을 기록합니다. 발주서에 보관용기 규격과 납품 시 환경 기록을 요구하면 이후 관리가 이어집니다." ]
+  ];
+  var CMP_CHECK = [
+    "기록물명·수량(매·점)·재질을 확인했다",
+    "훼손 유형을 여섯 기준으로 나눠 사진으로 남겼다",
+    "전면·이면·손상부 접사 사진을 첨부했다",
+    "응급 조치(격리·건조·테이프 제거)를 먼저 했다",
+    "발주 범위(부분·전면, 디지털화·보관용기 포함)를 정했다",
+    "예산 상한과 희망 완료일을 정했다",
+    "2곳 이상 견적을 같은 항목으로 받았다",
+    "계약서에 하자·재처리·보험·반출 조건을 적었다",
+    "검수 기준(전후 촬영·일지·재료 기록)을 정했다",
+    "납품 후 보관 장소와 담당자를 정했다"
+  ];
+  var CMP_APPROVE = [
+    ["공정 범위(부분·전면, 포함 공정)", "", "", ""],
+    ["재료·약품(닥 한지·접착제·용제)", "", "", ""],
+    ["인일 · 1인일 노임", "", "", ""],
+    ["금액(부가세·운반·보험 포함 여부)", "", "", ""],
+    ["작업 기간 · 납품일", "", "", ""],
+    ["하자 · 재처리 · 디지털화 포함 여부", "", "", ""]
+  ];
+
+  var cmpState = { mat: 0 };
+  function cmpMat() { return CMP_MATS[cmpState.mat] || CMP_MATS[0]; }
+  function cmpRange(lo, hi) {
+    if (lo % 10000 === 0 && hi % 10000 === 0) return (lo / 10000) + "–" + (hi / 10000) + "만원";
+    return dxNum(lo) + "–" + dxNum(hi) + "원";
+  }
+  function cmpShort(lo, hi) {
+    if (lo % 10000 === 0 && hi % 10000 === 0) return (lo / 10000) + "–" + (hi / 10000) + "만";
+    return dxNum(lo) + "–" + dxNum(hi) + "원";
+  }
+  function cmpDays(c) { return c.dl + "–" + c.dh + "일"; }
+
+  function cmpChipsHtml() {
+    var wrap = $("cmpChips");
+    if (!wrap) return;
+    wrap.innerHTML = CMP_MATS.map(function (m, i) {
+      return '<button type="button" class="envp-chip" role="radio" data-cmp="' + i + '" aria-checked="' + (i === cmpState.mat ? "true" : "false") + '">' +
+        '<span class="ic" aria-hidden="true">' + m.icon + '</span><span>' + esc(m.k) + '</span></button>';
+    }).join("");
+  }
+  function cmpTableHtml(m) {
+    var h = '<colgroup><col style="width:15%"><col style="width:30%"><col style="width:16%"><col style="width:11%"><col style="width:28%"></colgroup>' +
+      '<thead><tr><th scope="col">훼손 유형</th><th scope="col">권장 복원 공법</th><th scope="col">예상 단가 <span>(1점)</span></th><th scope="col">소요 기간 <span>(1점)</span></th><th scope="col">발주 시 확인</th></tr></thead><tbody>';
+    CMP_DMG.forEach(function (d) {
+      var c = m.cells[d.k];
+      if (!c) return;
+      h += '<tr><td class="dg"><b><span class="di" aria-hidden="true">' + d.icon + '</span>' + esc(d.k) + '</b><small>' + esc(d.sign) + '</small></td>' +
+        '<td class="mn"><b>' + esc(c.m) + '</b><small>' + esc(c.p) + '</small></td>' +
+        '<td class="pc"><span>' + cmpRange(c.lo, c.hi) + '</span></td>' +
+        '<td class="du"><span>' + cmpDays(c) + '</span></td>' +
+        '<td class="ns"><span>' + esc(c.n) + '</span></td></tr>';
+    });
+    return h + '</tbody>';
+  }
+  function cmpMatrixHtml() {
+    var h = '<colgroup><col style="width:9%">' + CMP_MATS.map(function () { return '<col style="width:15.1%">'; }).join("") + '</colgroup>' +
+      '<thead><tr><th scope="col">훼손 유형</th>' + CMP_MATS.map(function (m) {
+        return '<th scope="col">' + m.icon + ' ' + esc(m.k) + '</th>';
+      }).join("") + '</tr></thead><tbody>';
+    CMP_DMG.forEach(function (d) {
+      h += '<tr><th scope="row">' + esc(d.k) + '</th>';
+      CMP_MATS.forEach(function (m, i) {
+        var c = m.cells[d.k];
+        h += '<td' + (i === cmpState.mat ? ' class="on"' : '') + '><b>' + esc(c.m) + '</b><span>' + cmpShort(c.lo, c.hi) + ' · ' + cmpDays(c) + '</span></td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</tbody>';
+  }
+  function renderCmp() {
+    var m = cmpMat();
+    var title = $("cmpTitle"), sub = $("cmpSub"), lede = $("cmpLede"), table = $("cmpTable");
+    var first = $("cmpFirst"), note = $("cmpNote"), matrix = $("cmpMatrix");
+    if (title) title.innerHTML = m.icon + ' ' + esc(m.k);
+    if (sub) sub.textContent = m.sub;
+    if (lede) lede.textContent = m.lede;
+    if (table) table.innerHTML = cmpTableHtml(m);
+    if (first) first.innerHTML = m.first.map(function (f) {
+      return '<li><b>' + esc(f.t) + '</b><span>' + esc(f.s) + '</span></li>';
+    }).join("");
+    if (note) note.textContent = m.note;
+    if (matrix) matrix.innerHTML = cmpMatrixHtml();
+    if ($("cmpChips")) Array.prototype.forEach.call(document.querySelectorAll("#cmpChips [data-cmp]"), function (b) {
+      b.setAttribute("aria-checked", Number(b.dataset.cmp) === cmpState.mat ? "true" : "false");
+    });
+  }
+  function selectCmp(i) {
+    cmpState.mat = Math.max(0, Math.min(CMP_MATS.length - 1, Number(i) || 0));
+    renderCmp();
+  }
+
+  /* ---------- 「복원 공법 비교 및 발주 실무 Q&amp;A」(.doc) — 로컬 생성 ---------- */
+  var CMP_CSS = [
+    ".tag{font-size:7pt;letter-spacing:.14em;border:.75pt solid #8f2c22;color:#8f2c22;padding:1.5pt 5pt;}",
+    "table.t.cmp2{font-size:7.2pt;table-layout:fixed;}",
+    "table.t.cmp2 th,table.t.cmp2 td{padding:3pt 3.4pt;}",
+    "table.t.cmp2 td.pc{font-family:'D2Coding','Consolas',monospace;font-size:7pt;white-space:nowrap;}",
+    "table.t.qs td{text-align:left;font-size:8pt;line-height:1.6;}",
+    "table.t.qs td.k{font-weight:700;white-space:nowrap;}",
+    "table.t.appr th{background:#f1ebe0;}",
+    "table.t.appr td.signcell{height:40pt;}",
+    ".writebox{min-height:52pt;border:.5pt solid #999;margin:0 0 10pt;page-break-inside:avoid;}",
+    "table.t td.chkcell{text-align:center;font-size:11pt;line-height:1.3;}",
+    "table.t td.blank{height:24pt;}",
+    ".qa{margin:9pt 0 0;font-size:8.8pt;line-height:1.7;page-break-after:avoid;}",
+    ".qa b{color:#8f2c22;}",
+    ".qa-a{margin:2pt 0 0 10pt;font-size:8.3pt;line-height:1.75;color:#332c23;}",
+    ".qwrap{page-break-inside:avoid;margin-bottom:9pt;}",
+    ".lead{font-size:9.2pt;line-height:1.75;margin:0 0 6pt;}",
+    ".box{margin:6pt 0 10pt;padding:7pt 9pt;background:#f7f2e7;border-left:2.25pt solid #a8372a;font-size:8.2pt;line-height:1.65;}",
+    "table.t thead{display:table-header-group;}",
+    "table.t tr{page-break-inside:avoid;}",
+    "table.t.keep{page-break-inside:avoid;}",
+    "h2.sec{page-break-after:avoid;}",
+    "h3.sub{page-break-after:avoid;}"
+  ].join("\n");
+
+  function buildMethodDoc() {
+    var t = nowParts();
+    var code = t.stamp + "-" + t.time.replace(":", "");
+    var docNo = "ARC-TM-" + code;
+    var refDx = "ARC-DX-" + code, refBd = "ARC-BD-" + code, refCk = "ARC-CK-" + code, refPm = "ARC-PM-" + code;
+    var m = cmpMat();
+    var qty = Math.max(1, Math.min(9999, parseInt(dxState.qty, 10) || 1));
+    var dp = t.date.split("-");
+    var dateKr = dp[0] + "년 " + Number(dp[1]) + "월 " + Number(dp[2]) + "일";
+    var picked = dxPicked().map(function (d) { return d.k; }).join(", ");
+    var g = [];
+
+    g.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">');
+    g.push('<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    g.push("<title>복원 공법 비교 및 발주 실무 Q&amp;A · " + esc(t.date) + "</title>");
+    g.push('<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->');
+    g.push("<style>" + DOC_CSS + "\n" + CMP_CSS + "</style></head><body lang=\"KO\">");
+    g.push('<div class="WordSection1">');
+
+    g.push('<div class="doc-top">');
+    g.push('<p class="agency">기록유산 복원 아카이브 · ARCHIVES RESTORATION KOREA</p>');
+    g.push('<p class="doc-title">복원 공법 비교 및<br>발주 실무 Q&amp;A</p>');
+    g.push('<p class="doc-sub">문서번호 ' + docNo + " · 작성일 " + esc(t.date) + " " + esc(t.time) + ' (KST) · <span class="tag">발주 참고서</span></p>');
+    g.push("</div>");
+
+    g.push('<table class="t info">');
+    g.push('<tr><th>대상 재질</th><td class="c"><b>' + esc(m.k) + '</b></td><th>매체·형태</th><td>' + esc(m.sub) + "</td></tr>");
+    g.push('<tr><th>비교 범위</th><td colspan="3">충해 · 곰팡이 · 산성화 · 찢어짐 · 변색 · 결손 — 6개 훼손 유형</td></tr>');
+    g.push('<tr><th>발주 수량(참고)</th><td class="c">' + dxNum(qty) + '점</td><th>발주 예정일</th><td></td></tr>');
+    g.push('<tr><th>사전 진단 선택</th><td colspan="3">' + (picked ? esc(picked) : "미선택 — 제2장 표에서 유형을 확인해 적는다") + "</td></tr>");
+    g.push('<tr><th>연동 문서</th><td colspan="3">시방서 ' + refDx + " · 예산 내역서 " + refBd + " · 검수 체크리스트 " + refCk + " · 사후관리 매뉴얼 " + refPm + " <span class=\"muted\">(같은 회차 문서번호)</span></td></tr>");
+    g.push("</table>");
+
+    /* 1 */
+    g.push('<h2 class="sec">1. 이 문서의 쓰임</h2>');
+    g.push('<p class="lead">재질과 훼손 유형에 따라 어떤 공법을 골라야 하는지, 그때 드는 비용과 기간이 어느 정도인지, 발주할 때 무엇을 확인해야 하는지를 한 부에 묶은 참고서다. 제2장은 선택한 재질(‘' + esc(m.k) + "’)의 여섯 유형을 발주 관점에서 비교하고, 제3장은 같은 기준을 여섯 재질 전체로 넓혀 요약한다. 제4장의 Q&amp;A와 제5장 체크리스트, 제6장 견적 비교표는 실제 발주 공문과 계약에 그대로 옮겨 쓸 수 있게 만들었다.</p>");
+    g.push('<div class="box"><b>사용 순서</b> · ① 손상을 여섯 유형으로 나눠 사진으로 남긴다 → ② 제2장에서 공법·단가·기간을 확인한다 → ③ 제4장 Q&amp;A로 범위와 계약 조건을 정리한다 → ④ 제6장 견적 비교표로 2곳 이상을 같은 항목으로 비교한다 → ⑤ 제5장 체크리스트로 검수한다. 복원을 마친 뒤의 보관·전시 기준은 사후 보존관리 매뉴얼(' + refPm + ")로 이어진다.</div>");
+
+    /* 2 */
+    g.push('<h2 class="sec">2. ' + esc(m.k) + ' — 훼손 유형별 공법·단가·기간</h2>');
+    g.push('<p class="body">' + esc(m.lede) + "</p>");
+    g.push('<p class="muted">' + esc(m.k) + ' 여섯 유형 비교 · 단가는 1점 기준 재료·작업비 추정 범위이며 조사·건조·부가세는 별도다.</p>');
+    g.push('<table class="t cmp2">' +
+      '<colgroup><col style="width:8%"><col style="width:17%"><col style="width:31%"><col style="width:13%"><col style="width:8%"><col style="width:23%"></colgroup><thead>' +
+      '<tr><th>훼손 유형</th><th>권장 공법</th><th>공정 순서</th><th class="c">점당 단가</th><th class="c">기간</th><th>발주 시 확인</th></tr></thead><tbody>');
+    CMP_DMG.forEach(function (d) {
+      var c = m.cells[d.k];
+      g.push('<tr><td><b>' + esc(d.k) + '</b></td><td>' + esc(c.m) + '</td><td class="muted">' + esc(c.p) + '</td><td class="pc c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpDays(c)) + '</td><td class="muted">' + esc(c.n) + "</td></tr>");
+    });
+    g.push("</tbody></table>");
+    g.push('<h3 class="sub">2.1 수량별 환산 예 — 재료·작업비 기준</h3>');
+    g.push('<table class="t"><colgroup><col style="width:22%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"><col style="width:19.5%"></colgroup><thead>' +
+      '<tr><th>훼손 유형</th><th class="c">1점</th><th class="c">10점</th><th class="c">50점</th><th class="c">입력 수량(' + dxNum(qty) + '점)</th></tr></thead><tbody>');
+    CMP_DMG.forEach(function (d) {
+      var c = m.cells[d.k];
+      g.push('<tr><td><b>' + esc(d.k) + '</b></td><td class="c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpRange(c.lo * 10, c.hi * 10)) + '</td><td class="c">' + esc(cmpRange(c.lo * 50, c.hi * 50)) + '</td><td class="c">' + esc(cmpRange(c.lo * qty, c.hi * qty)) + "</td></tr>");
+    });
+    g.push("</tbody></table>");
+    g.push('<p class="muted">※ 수량을 곱한 값은 재료·작업비의 단순 환산이다. 실제 발주에서는 상태 조사, 건조·압착, 최소 착수 공수와 부가세가 더 붙고, 100점 이상에서는 점당 단가가 낮아지는 경우가 많다. 정확한 금액은 현장 조사와 견적으로 확정한다.</p>');
+
+    /* 3 */
+    g.push('<h2 class="sec">3. 여섯 재질 공법 요약 — 같은 훼손, 다른 공법</h2>');
+    g.push('<p class="body">재질이 바뀌면 같은 이름의 훼손도 실제 처리와 단가가 달라진다. 아래 표는 제2장과 같은 기준으로 여섯 재질을 나란히 정리한 것으로, 발주 대상 재질을 먼저 찾고 해당 행만 보면 된다.</p>');
+    CMP_MATS.forEach(function (x, i) {
+      var sel = x.id === m.id;
+      g.push('<h3 class="sub">3.' + (i + 1) + " " + esc(x.k) + " — " + esc(x.sub) + (sel ? " <span class=\"muted\">— 이번 발주 대상</span>" : "") + "</h3>");
+      g.push('<table class="t cmp2"><colgroup><col style="width:12%"><col style="width:34%"><col style="width:16%"><col style="width:10%"><col style="width:28%"></colgroup><thead>' +
+        '<tr><th>훼손 유형</th><th>권장 공법</th><th class="c">점당 단가</th><th class="c">기간</th><th>발주 시 확인</th></tr></thead><tbody>');
+      CMP_DMG.forEach(function (d) {
+        var c = x.cells[d.k];
+        g.push('<tr><td><b>' + esc(d.k) + '</b></td><td>' + esc(c.m) + '</td><td class="pc c">' + esc(cmpRange(c.lo, c.hi)) + '</td><td class="c">' + esc(cmpDays(c)) + '</td><td class="muted">' + esc(c.n) + "</td></tr>");
+      });
+      g.push("</tbody></table>");
+    });
+
+    /* 4 */
+    g.push('<h2 class="sec">4. 발주 실무 Q&amp;A</h2>');
+    g.push('<p class="body">현장에서 되풀이되는 질문을 요약과 문답으로 나눴다. 요약표로 결론을 먼저 보고, 필요한 문항의 답을 발주 공문·계약서에 옮겨 적는다.</p>');
+    g.push('<table class="t qs"><colgroup><col style="width:20%"><col style="width:80%"></colgroup><thead><tr><th>주제</th><th>한 줄 결론</th></tr></thead><tbody>');
+    CMP_QSUM.forEach(function (r) {
+      g.push('<tr><td class="k">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>");
+    });
+    g.push("</tbody></table>");
+    CMP_QN.forEach(function (q, i) {
+      g.push('<div class="qwrap"><p class="qa"><b>Q' + (i + 1) + ".</b> " + esc(q[0]) + '</p><p class="qa-a"><b>A.</b> ' + esc(q[1]) + "</p></div>");
+    });
+
+    /* 5 */
+    g.push('<h2 class="sec">5. 발주 전 체크리스트</h2>');
+    g.push('<p class="body">아래 항목을 모두 확인한 뒤 발주 공문을 작성한다. 확인하지 못한 항목은 그 사실을 공문에 적고, 상태 조사 후 확정하는 조건으로 발주한다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:6%"><col style="width:76%"><col style="width:9%"><col style="width:9%"></colgroup><thead><tr><th class="c">연번</th><th>확인 항목</th><th class="c">확인</th><th class="c">담당</th></tr></thead><tbody>');
+    CMP_CHECK.forEach(function (s, i) {
+      g.push('<tr><td class="c">' + (i + 1) + "</td><td>" + esc(s) + '</td><td class="chkcell">☐</td><td></td></tr>');
+    });
+    g.push('<tr><th colspan="4">보완·특기 사항</th></tr><tr><td colspan="4" class="blank">&nbsp;</td></tr>');
+    g.push("</tbody></table>");
+
+    /* 6 */
+    g.push('<h2 class="sec">6. 견적 비교표 (업체 3곳)</h2>');
+    g.push('<p class="body">같은 항목으로 받은 견적을 나란히 적는다. 금액만 비교하지 말고 공정 범위·재료·인일이 같은 조건인지 먼저 확인한다. 조건이 다르면 금액 차이는 의미가 없다.</p>');
+    g.push('<table class="t"><colgroup><col style="width:26%"><col style="width:24.6%"><col style="width:24.6%"><col style="width:24.8%"></colgroup><thead>' +
+      '<tr><th>비교 항목</th><th class="c">업체 A</th><th class="c">업체 B</th><th class="c">업체 C</th></tr></thead><tbody>');
+    g.push('<tr><td><b>업체명</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>');
+    CMP_APPROVE.forEach(function (r) {
+      g.push('<tr><td><b>' + esc(r[0]) + '</b></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>');
+    });
+    g.push("</tbody></table>");
+    g.push('<div class="qwrap"><p class="body" style="margin-top:7pt"><b>종합 의견 · 선정 사유</b></p><div class="writebox">&nbsp;</div></div>');
+
+    /* 7 */
+    g.push('<h2 class="sec">7. 결재란</h2>');
+    g.push('<table class="t appr keep"><colgroup><col style="width:13%"><col style="width:29%"><col style="width:29%"><col style="width:29%"></colgroup>' +
+      '<tr><th class="c" rowspan="2">결<br>재</th><th class="c">담당</th><th class="c">검토</th><th class="c">승인</th></tr>' +
+      '<tr><td class="signcell"></td><td class="signcell"></td><td class="signcell"></td></tr>' +
+      '<tr><th>소속·직위</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>성명</th><td></td><td></td><td></td></tr>' +
+      '<tr><th>일자</th><td></td><td></td><td></td></tr></table>');
+    g.push('<p class="muted">※ 이 문서는 발주 참고용이며 계약 문서가 아니다. 확정 금액·기간은 계약서와 과업지시서에 적는다.</p>');
+
+    /* 부록 */
+    g.push('<h2 class="sec">부록. 근거와 한계</h2>');
+    g.push('<ul class="lim">');
+    g.push("<li>공법 서술은 국내 종이·가죽·금속·사진·직물·시청각 기록물 보존처리의 일반 절차를 정리한 것이다. 같은 재질이라도 손상 원인과 정도에 따라 공정과 순서가 달라진다.</li>");
+    g.push("<li>단가는 공정별 인일(1인 1일 6시간)과 재료·약품의 시장 참고 단가를 곱한 점당 추정 범위다. 공식 원가계산(예정가격 작성기준)·품셈이 아니며, 부가세·운반·보험·보관용기는 별도다.</li>");
+    g.push("<li>상태 조사, 시료 시험, 건조·압착, 최소 착수 공수는 수량과 무관하게 붙는 경우가 많아 소량 발주에서는 점당 단가가 표보다 높아진다.</li>");
+    g.push("<li>금속의 ‘충해’처럼 재질에 따라 같은 이름의 훼손도 실제 양상이 다르다. 표의 공법은 해당 재질에서 그 손상이 나타날 때의 일반 처리를 뜻하며, 유물 상태에 따른 전문가 판단이 우선한다.</li>");
+    g.push("<li>사진 유제에는 탈산·습식 세척을 적용하지 않고, 직물은 염료 시험 없이 전체 세척하지 않는다. 견적서에 이런 공정이 보이면 범위를 먼저 확인한다.</li>");
+    g.push("<li>계약 방법과 금액 기준은 기관의 계약 규정, 국가계약·지방계약 관련 법령에 따른다. 이 문서는 그 판단을 대신하지 않는다.</li>");
+    g.push("<li>이 문서는 브라우저 안에서 생성되었으며 어떤 데이터도 외부로 전송되지 않았다. 한글 깨짐을 막기 위해 UTF-8(BOM)으로 저장했다.</li>");
+    g.push("<li>워드에서 파일 형식 확인 창이 나타나면 ‘예’를 선택하면 열린다. 한글에서는 ‘파일 → 불러오기’로 연다.</li>");
+    g.push("</ul>");
+
+    g.push('<p style="margin-top:18pt;text-align:center;font-size:9.5pt">위와 같이 발주를 검토한다.</p>');
+    g.push('<p style="margin-top:8pt;text-align:center;font-size:9.5pt">' + esc(dateKr) + "</p>");
+    g.push('<p style="margin-top:6pt;text-align:center;font-size:9pt">발주 기관 : ______________________________  (직인)</p>');
+    g.push('<div class="sig"><b>기록유산 복원 아카이브</b><br><span class="stamp">' + esc(t.date) + " " + esc(t.time) + " 생성 · " + esc(m.k) + " · 6개 재질 36개 공법 기준</span></div>");
+    g.push("</div></body></html>");
+    return g.join("\n");
+  }
+
+  function downloadMethodDoc(btn) {
+    var html = buildMethodDoc();
+    if (!html) return;
+    var t = nowParts();
+    var m = cmpMat();
+    var nm = String(m.k).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "");
+    var fname = "복원-공법비교-발주QnA_" + nm + "_" + t.stamp + ".doc";
+    var blob = new Blob(["\uFEFF" + html], { type: "application/msword;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    if (btn) {
+      var old = btn.innerHTML;
+      btn.innerHTML = "🏛️ 내려받음 ✓";
+      window.setTimeout(function () { btn.innerHTML = old; }, 1800);
+    }
+  }
+
+  cmpChipsHtml();
+  renderCmp();
+  if ($("cmpChips")) $("cmpChips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-cmp]");
+    if (!b) return;
+    selectCmp(b.dataset.cmp);
+  });
+  if ($("cmpDocBtn")) $("cmpDocBtn").addEventListener("click", function () {
+    downloadMethodDoc($("cmpDocBtn"));
   });
 
   /* ---------- 복원 처리 시방서·사전 진단서(.doc) ---------- */
