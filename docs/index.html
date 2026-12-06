@@ -2924,7 +2924,7 @@
       ? (en ? "approx. " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + " years" : "약 " + (per.lo / 365).toFixed(1) + "–" + (per.hi / 365).toFixed(1) + "년")
       : (en ? "approx. " + dxNum(per.lo) + "–" + dxNum(per.hi) + " days" : "약 " + dxNum(per.lo) + "–" + dxNum(per.hi) + "일"));
     var moneyTxt = b ? (en ? "₩" + dxNum(b.totLo) + "–" + dxNum(b.totHi) : dxNum(b.totLo) + "–" + dxNum(b.totHi) + "원") : "—";
-    var lvN = function (v) { return en ? dxLv(v) : v; };
+    var lvN = function (v) { return en ? dxLv(v) : v.t; };
     var gradeN = function (v) { return en ? ({ "상": "High", "중": "Medium", "하": "Low" }[v] || v) : v; };
     var urgN = en ? ({ "긴급": "Urgent", "보통": "Normal", "여유": "Relaxed" }[dxState.urgency] || dxState.urgency) : dxState.urgency;
     var schedT = en ? ({ "D+0~1일": "within 1 day", "D+14일 이내": "within 14 days", "D+90일 이내": "within 90 days" }[c.sched.t] || c.sched.t) : c.sched.t;
@@ -2964,7 +2964,7 @@
       var base = pe ? pe.base : r.p.base;
       var caut = pe ? pe.caution : r.p.caution;
       var off = r.score <= 0;
-      g.push('<tr' + (off ? ' style="color:#8d8272"' : '') + '><td><b>' + esc(en ? r.p.en : r.p.k) + '</b></td><td class="lv">' + esc(lvN(r.lv.t)) + '</td><td>' + esc(off ? L("이번 조합에서는 적용하지 않습니다.", "Not applied to this combination.") : base) + '</td><td class="b-note">' + esc(off ? "—" : caut) + '</td></tr>');
+      g.push('<tr' + (off ? ' style="color:#8d8272"' : '') + '><td><b>' + esc(en ? r.p.en : r.p.k) + '</b></td><td class="lv">' + esc(lvN(r.lv)) + '</td><td>' + esc(off ? L("이번 조합에서는 적용하지 않습니다.", "Not applied to this combination.") : base) + '</td><td class="b-note">' + esc(off ? "—" : caut) + '</td></tr>');
     });
     g.push("</table>");
     g.push('<p class="b-note">' + L("※ 판정은 형태·훼손 유형·긴급도·수량을 합산한 사전 검토값입니다. 실제 범위와 순서는 보존처리 전문가의 현장 조사와 시료 시험으로 확정합니다." + (has ? "" : " 훼손 유형을 선택하지 않아 형태 기준의 기본 판정만 표시합니다 — 유형을 고르면 처치 기준과 공정이 채워집니다."), "※ Levels are a pre-review value combining format, damage, urgency and quantity. Actual scope and order must be fixed by an on-site survey and sample tests." + (has ? "" : " No damage type is selected, so only the format-based default levels are shown — choose damage types to fill the criteria and processes.")) + '</p>');
