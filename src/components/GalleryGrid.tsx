@@ -84,14 +84,14 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
               onClick={() => openLightbox(idx)}
             >
               <div
-                className="relative rounded-xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 group-hover:shadow-[0_16px_40px_-16px_rgba(212,168,83,0.35)]"
+                className="relative rounded-xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:shadow-[0_16px_40px_-16px_rgba(212,168,83,0.35)]"
                 style={{ borderColor: 'var(--color-border)' }}
               >
                 {/* Masonry layout needs intrinsic aspect ratios — keep native <img> for variable heights */}
                 <img
                   src={img.image_url}
                   alt={img.alt_text || img.caseTitle || '복원 이미지'}
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                   loading="lazy"
                   decoding="async"
                 />
@@ -114,7 +114,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
                 </div>
 
                 {/* Gradient overlay on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   {img.caseTitle && (
                     <div className="absolute bottom-3 left-3 right-3">
                       <p className="text-xs text-white/95 font-medium line-clamp-2 leading-relaxed">

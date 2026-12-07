@@ -102,7 +102,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           >
             <RefreshCw
               size={16}
-              className="transition-transform duration-500 group-hover:rotate-180"
+              className="transition-transform duration-300 group-hover:rotate-180"
             />
             <span>{t.error.retry}</span>
           </button>

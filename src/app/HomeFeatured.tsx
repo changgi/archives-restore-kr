@@ -98,7 +98,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
             <Link
               key={story.id}
               href={`/stories/${story.slug}`}
-              className="group relative flex-shrink-0 w-[320px] md:w-[400px] rounded-2xl overflow-hidden border snap-start transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)] animate-fade-in"
+              className="group relative flex-shrink-0 w-[320px] md:w-[400px] rounded-2xl overflow-hidden border snap-start transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)] animate-fade-in"
               style={{
                 backgroundColor: 'var(--color-bg-card)',
                 borderColor: 'var(--color-border)',
@@ -116,7 +116,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
                     alt={`${story.title} 복원 전`}
                     fill
                     sizes="(max-width: 768px) 320px, 400px"
-                    className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-700"
+                    className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{
                       opacity: isHovered ? 0 : 1,
                       transform: isHovered ? 'scale(1.05)' : 'scale(1)',
@@ -130,7 +130,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
                     alt={`${story.title} 복원 후`}
                     fill
                     sizes="(max-width: 768px) 320px, 400px"
-                    className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-700"
+                    className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{
                       opacity: isHovered ? 1 : 0,
                       transform: isHovered ? 'scale(1.05)' : 'scale(1)',
@@ -146,11 +146,11 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
 
                 {/* Corner accents */}
                 <div
-                  className="absolute top-4 left-4 w-5 h-px opacity-60 group-hover:w-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                  className="absolute top-4 left-4 w-5 h-px opacity-60 group-hover:w-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{ backgroundColor: 'var(--color-gold)' }}
                 />
                 <div
-                  className="absolute top-4 left-4 w-px h-5 opacity-60 group-hover:h-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                  className="absolute top-4 left-4 w-px h-5 opacity-60 group-hover:h-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{ backgroundColor: 'var(--color-gold)' }}
                 />
 
@@ -164,7 +164,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
 
                 {/* Before/After indicator (appears on hover) */}
                 <div
-                  className="absolute top-4 right-4 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-bold tracking-[0.12em] uppercase backdrop-blur-md border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                  className="absolute top-4 right-4 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-bold tracking-[0.12em] uppercase backdrop-blur-md border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{
                     backgroundColor: 'rgba(0, 0, 0, 0.7)',
                     borderColor: 'rgba(212, 168, 83, 0.4)',
@@ -186,7 +186,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
                     </div>
                   )}
                   <div
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{
                       backgroundColor: 'rgba(212, 168, 83, 0.9)',
                       color: '#000',

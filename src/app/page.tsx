@@ -91,7 +91,7 @@ export default async function HomePage() {
                 <Link
                   key={v.id}
                   href="/learn"
-                  className="group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                  className="group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{ backgroundColor: 'var(--color-bg-card)' }}
                 >
                   <div className="relative aspect-video overflow-hidden">
@@ -101,7 +101,7 @@ export default async function HomePage() {
                         alt={v.title}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[var(--color-gold)]/20 to-[var(--color-bg)] flex items-center justify-center">

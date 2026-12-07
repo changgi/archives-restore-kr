@@ -25,7 +25,7 @@ function ExhibitionCard({
   return (
     <Link
       href={`/stories/${story.slug}`}
-      className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 h-64"
+      className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 h-64"
       style={{ backgroundColor: 'var(--color-bg-card)' }}
     >
       {/* Background image with parallax zoom */}
@@ -36,7 +36,7 @@ function ExhibitionCard({
             alt={story.title}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/30" />
           <div
@@ -49,7 +49,7 @@ function ExhibitionCard({
       <div
         className={`absolute top-5 ${
           isPrev ? 'left-5' : 'right-5'
-        } w-10 h-10 rounded-full flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500`}
+        } w-10 h-10 rounded-full flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300`}
         style={{
           backgroundColor: 'rgba(212, 168, 83, 0.15)',
           backdropFilter: 'blur(8px)',
@@ -59,12 +59,12 @@ function ExhibitionCard({
         {isPrev ? (
           <ChevronLeft
             size={20}
-            className="text-[var(--color-gold)] transition-transform duration-500 group-hover:-translate-x-0.5"
+            className="text-[var(--color-gold)] transition-transform duration-300 group-hover:-translate-x-0.5"
           />
         ) : (
           <ChevronRight
             size={20}
-            className="text-[var(--color-gold)] transition-transform duration-500 group-hover:translate-x-0.5"
+            className="text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5"
           />
         )}
       </div>

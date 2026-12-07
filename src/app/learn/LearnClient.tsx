@@ -689,7 +689,7 @@ export default function LearnClient({ videos }: LearnClientProps) {
                     <img
                       src={video.thumbnail_url}
                       alt={video.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-amber-900/40 to-neutral-900 flex items-center justify-center">

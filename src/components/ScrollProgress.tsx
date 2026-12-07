@@ -53,7 +53,7 @@ export default function ScrollProgress({ sections }: ScrollProgressProps) {
   return (
     <nav
       aria-label="섹션 탐색"
-      className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 ${
+      className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ${
         visible
           ? 'opacity-100 translate-x-0'
           : 'opacity-0 translate-x-4 pointer-events-none'

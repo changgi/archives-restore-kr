@@ -273,7 +273,7 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
                     <Link
                       key={doc.id}
                       href={`/stories/${story.slug}/documents`}
-                      className="group relative rounded-xl border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:-translate-y-1"
+                      className="group relative rounded-xl border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-1"
                       style={{
                         backgroundColor: 'var(--color-bg-card)',
                         borderColor: 'var(--color-border)',
@@ -291,12 +291,12 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
                           <img
                             src={firstPage.image_url}
                             alt=""
-                            className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 transition-opacity duration-500"
+                            className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-50 transition-opacity duration-300"
                           />
                         ) : null}
                         <div className="absolute inset-0 flex items-center justify-center">
                           <div
-                            className="w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-sm transition-transform duration-500 group-hover:scale-110"
+                            className="w-14 h-14 rounded-xl flex items-center justify-center backdrop-blur-sm transition-transform duration-300 group-hover:scale-110"
                             style={{
                               backgroundColor: 'rgba(212,168,83,0.15)',
                               border: '1px solid rgba(212,168,83,0.3)',

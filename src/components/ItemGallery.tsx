@@ -75,7 +75,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
             >
               <button
                 onClick={() => openItem(item)}
-                className="group relative w-full h-full text-left flex flex-col rounded-2xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
+                className="group relative w-full h-full text-left flex flex-col rounded-2xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
                 style={{
                   backgroundColor: 'var(--color-bg-card)',
                   borderColor: 'var(--color-border)',
@@ -89,7 +89,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
                       alt={item.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.08]"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.08]"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
@@ -105,11 +105,11 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
 
                   {/* Corner accents */}
                   <div
-                    className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                    className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{ backgroundColor: 'var(--color-gold)' }}
                   />
                   <div
-                    className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
+                    className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{ backgroundColor: 'var(--color-gold)' }}
                   />
 
