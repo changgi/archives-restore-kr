@@ -56,7 +56,7 @@ export default function AppFooter() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 mb-12">
           {/* Brand */}
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3 group mb-5">
+            <Link href="/" className="inline-flex items-center gap-3 group mb-5 min-h-[44px]">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center border transition-colors"
                 style={{
@@ -86,7 +86,7 @@ export default function AppFooter() {
               </div>
             </Link>
             <p
-              className="text-sm leading-relaxed max-w-md mb-6"
+              className="text-[15px] leading-relaxed max-w-md mb-6"
               style={{ color: 'var(--color-text-secondary)' }}
             >
               {t.footer.description}
@@ -96,7 +96,7 @@ export default function AppFooter() {
                 href="https://github.com/changgi/archives-restore-kr"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border transition-colors hover:bg-[var(--color-bg-hover)]"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] rounded-lg text-xs font-medium border transition-colors hover:bg-[var(--color-bg-hover)]"
                 style={{
                   borderColor: 'var(--color-border)',
                   color: 'var(--color-text-secondary)',
@@ -118,7 +118,7 @@ export default function AppFooter() {
                 href="https://www.archives.go.kr"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium border transition-colors hover:bg-[var(--color-bg-hover)]"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] rounded-lg text-xs font-medium border transition-colors hover:bg-[var(--color-bg-hover)]"
                 style={{
                   borderColor: 'var(--color-border)',
                   color: 'var(--color-text-secondary)',
@@ -145,7 +145,7 @@ export default function AppFooter() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm transition-colors hover:text-[var(--color-gold)]"
+                        className="inline-flex items-center min-h-[44px] min-w-[44px] text-sm transition-colors hover:text-[var(--color-gold)]"
                         style={{ color: 'var(--color-text-secondary)' }}
                       >
                         {link.label}
@@ -168,7 +168,7 @@ export default function AppFooter() {
                     href="https://www.archives.go.kr/next/newmanager/archivesRestoreData.do"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm transition-colors hover:text-[var(--color-gold)]"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm transition-colors hover:text-[var(--color-gold)]"
                     style={{ color: 'var(--color-text-secondary)' }}
                   >
                     <span>{t.footer.sourceData}</span>
@@ -180,7 +180,7 @@ export default function AppFooter() {
                     href="https://www.archives.go.kr/next/newmanager/archivesRestoreSupports.do"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm transition-colors hover:text-[var(--color-gold)]"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-sm transition-colors hover:text-[var(--color-gold)]"
                     style={{ color: 'var(--color-text-secondary)' }}
                   >
                     <span>{t.footer.sourceSupport}</span>

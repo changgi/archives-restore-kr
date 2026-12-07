@@ -64,7 +64,7 @@ export default function GalleryTabs({
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className="relative group flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-all"
+              className="relative group flex items-center gap-2.5 px-4 py-2.5 rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               style={{
                 backgroundColor: isActive
                   ? isRed

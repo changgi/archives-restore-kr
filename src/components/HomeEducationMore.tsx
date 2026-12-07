@@ -14,7 +14,7 @@ export function HomeMobileSeeAll({ href }: HomeMobileSeeAllProps) {
     <div className="mt-8 text-center sm:hidden">
       <Link
         href={href}
-        className="inline-flex items-center gap-1.5 text-sm font-bold"
+        className="inline-flex items-center min-h-[44px] min-w-[44px] justify-center gap-1.5 px-3 text-sm font-bold"
         style={{ color: 'var(--color-gold)' }}
       >
         {t.sections.viewAll}

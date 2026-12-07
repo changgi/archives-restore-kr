@@ -54,7 +54,7 @@ export default function NavigationBar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
           ? 'py-2 backdrop-blur-xl bg-[var(--color-bg)]/85 border-b border-[var(--color-border)] shadow-sm'
           : 'py-3 bg-transparent'
@@ -62,7 +62,7 @@ export default function NavigationBar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-3">
+        <Link href="/" className="group flex items-center gap-3 min-h-[44px]">
           <div
             className="w-9 h-9 rounded-lg flex items-center justify-center border transition-colors"
             style={{
@@ -101,7 +101,7 @@ export default function NavigationBar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="relative px-3.5 lg:px-4 py-2 text-sm font-medium transition-colors"
+                className="relative inline-flex items-center min-h-[44px] px-3.5 lg:px-4 py-2 text-sm font-medium transition-colors"
                 style={{
                   color: isActive
                     ? 'var(--color-gold)'
@@ -127,7 +127,7 @@ export default function NavigationBar() {
           <LanguageSwitcher />
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] hover:bg-[var(--color-bg-hover)] transition-colors"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] hover:bg-[var(--color-bg-hover)] transition-colors"
             aria-label={t.nav.theme}
           >
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
@@ -139,14 +139,14 @@ export default function NavigationBar() {
           <LanguageSwitcher compact />
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
             aria-label={t.nav.theme}
           >
             {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-gold)] transition-colors"
             aria-label={t.nav.menu}
             aria-expanded={isOpen}
           >

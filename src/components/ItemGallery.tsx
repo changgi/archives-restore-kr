@@ -75,7 +75,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
             >
               <button
                 onClick={() => openItem(item)}
-                className="group relative w-full h-full text-left flex flex-col rounded-2xl overflow-hidden border transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
+                className="group relative w-full h-full text-left flex flex-col rounded-2xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
                 style={{
                   backgroundColor: 'var(--color-bg-card)',
                   borderColor: 'var(--color-border)',
@@ -105,11 +105,11 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
 
                   {/* Corner accents */}
                   <div
-                    className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-all duration-500"
+                    className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
                     style={{ backgroundColor: 'var(--color-gold)' }}
                   />
                   <div
-                    className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-all duration-500"
+                    className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
                     style={{ backgroundColor: 'var(--color-gold)' }}
                   />
 
@@ -165,7 +165,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
                       Click to Explore
                     </span>
                     <div
-                      className="flex items-center gap-1 text-xs font-bold transition-all duration-300 group-hover:gap-2"
+                      className="flex items-center gap-1 text-xs font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 group-hover:gap-2"
                       style={{ color: 'var(--color-gold)' }}
                     >
                       <span>자세히</span>
@@ -335,7 +335,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
                     <button
                       key={img.id}
                       onClick={() => setGalleryIndex(i)}
-                      className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                      className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
                         i === galleryIndex
                           ? 'ring-2 ring-[var(--color-gold)]/40'
                           : 'hover:border-white/30'
@@ -363,7 +363,7 @@ export default function ItemGallery({ items }: ItemGalleryProps) {
                   href={selected.detail_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-black transition-all duration-300 hover:shadow-[0_10px_25px_-5px_rgba(212,168,83,0.5)]"
+                  className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold text-black transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:shadow-[0_10px_25px_-5px_rgba(212,168,83,0.5)]"
                   style={{ backgroundColor: 'var(--color-gold)' }}
                 >
                   <ExternalLink size={14} />

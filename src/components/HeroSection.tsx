@@ -107,7 +107,7 @@ export default function HeroSection() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/cases"
-            className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
+            className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-[background-color,box-shadow,border-color,color] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
             style={{ backgroundColor: 'var(--color-gold)' }}
           >
             <span>{t.hero.ctaCases}</span>
@@ -118,7 +118,7 @@ export default function HeroSection() {
           </Link>
           <Link
             href="/stories"
-            className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-all duration-300 hover:bg-[var(--color-gold)]/5"
+            className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-[background-color,box-shadow,border-color,color] duration-300 hover:bg-[var(--color-gold)]/5"
             style={{
               borderColor: 'var(--color-gold)',
               color: 'var(--color-gold)',

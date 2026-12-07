@@ -78,7 +78,7 @@ export default function HomeSectionHeader({
         </h2>
         {subtitle && (
           <p
-            className="mt-2 text-sm"
+            className="mt-2 text-[15px]"
             style={{ color: 'var(--color-text-secondary)' }}
           >
             {subtitle}
@@ -88,7 +88,7 @@ export default function HomeSectionHeader({
       {href && (
         <Link
           href={href}
-          className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold whitespace-nowrap pb-1 transition-all hover:gap-2.5"
+          className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold whitespace-nowrap pb-1 transition-colors"
           style={{ color: 'var(--color-gold)' }}
         >
           {s.viewAll}

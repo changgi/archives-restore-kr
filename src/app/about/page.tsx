@@ -101,7 +101,7 @@ export default async function AboutPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="group relative rounded-2xl border p-6 md:p-8 transition-all duration-500 hover:border-[var(--color-gold)]/40"
+              className="group relative rounded-2xl border p-6 md:p-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:border-[var(--color-gold)]/40"
               style={{
                 backgroundColor: 'var(--color-bg-card)',
                 borderColor: 'var(--color-border)',
@@ -193,14 +193,14 @@ export default async function AboutPage() {
             return (
               <div
                 key={feature.title}
-                className="group rounded-2xl border p-6 md:p-8 transition-all duration-500 hover:border-[var(--color-gold)]/40"
+                className="group rounded-2xl border p-6 md:p-8 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:border-[var(--color-gold)]/40"
                 style={{
                   backgroundColor: 'var(--color-bg-card)',
                   borderColor: 'var(--color-border)',
                 }}
               >
                 <div
-                  className="inline-flex items-center justify-center w-14 h-14 rounded-xl mb-5 transition-all duration-500 group-hover:scale-110"
+                  className="inline-flex items-center justify-center w-14 h-14 rounded-xl mb-5 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 group-hover:scale-110"
                   style={{
                     backgroundColor: 'rgba(212, 168, 83, 0.12)',
                     border: '1px solid rgba(212, 168, 83, 0.3)',
@@ -369,7 +369,7 @@ export default async function AboutPage() {
             return (
               <div
                 key={tech.name}
-                className="group flex items-start gap-4 p-5 rounded-xl border transition-all duration-300 hover:border-[var(--color-gold)]/40"
+                className="group flex items-start gap-4 p-5 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:border-[var(--color-gold)]/40"
                 style={{
                   backgroundColor: 'var(--color-bg-card)',
                   borderColor: 'var(--color-border)',
@@ -436,7 +436,7 @@ export default async function AboutPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 href="/cases"
-                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
+                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
                 style={{ backgroundColor: 'var(--color-gold)' }}
               >
                 <span>복원 사례 보기</span>
@@ -447,7 +447,7 @@ export default async function AboutPage() {
               </Link>
               <Link
                 href="/stories"
-                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-all duration-300 hover:bg-[var(--color-gold)]/5"
+                className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:bg-[var(--color-gold)]/5"
                 style={{
                   borderColor: 'var(--color-gold)',
                   color: 'var(--color-gold)',

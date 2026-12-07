@@ -27,7 +27,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
     >
       <Link
         href={`/stories/${story.slug}`}
-        className="group block relative overflow-hidden rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/40 transition-all duration-500"
+        className="group block relative overflow-hidden rounded-3xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/40 transition-[border-color,box-shadow,transform] duration-300"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -40,7 +40,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
               alt={`${story.title} 복원 전`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-all duration-[900ms] ease-out"
+              className="object-cover transition-transform duration-300 ease-out"
               style={{
                 opacity: hovered ? 0 : 1,
                 transform: hovered ? 'scale(1.05)' : 'scale(1)',
@@ -55,7 +55,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
               alt={`${story.title} 복원 후`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-all duration-[900ms] ease-out"
+              className="object-cover transition-transform duration-300 ease-out"
               style={{
                 opacity: hovered ? 1 : 0,
                 transform: hovered ? 'scale(1.05)' : 'scale(1.1)',
@@ -97,7 +97,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
 
           {/* Top-right: before/after toggle indicator */}
           <div
-            className="absolute top-5 right-5 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-wider backdrop-blur-md transition-all duration-500"
+            className="absolute top-5 right-5 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-wider backdrop-blur-md transition-[border-color,box-shadow,transform] duration-300"
             style={{
               backgroundColor: hovered
                 ? 'rgba(212, 168, 83, 0.9)'
@@ -129,7 +129,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
               {story.title}
             </h3>
             {story.subtitle && (
-              <p className="text-sm md:text-base text-white/75 line-clamp-2 leading-relaxed">
+              <p className="text-[15px] md:text-base text-white/75 line-clamp-2 leading-relaxed">
                 {story.subtitle}
               </p>
             )}
@@ -172,13 +172,13 @@ export default function StoryCard({ story, index }: StoryCardProps) {
           </div>
 
           <div
-            className="flex items-center gap-2 text-sm font-bold transition-all duration-300 group-hover:gap-3"
+            className="flex items-center gap-2 text-sm font-bold transition-colors duration-300"
             style={{ color: 'var(--color-gold)' }}
           >
             <span className="tracking-wide">{t.card.viewExhibition}</span>
             <ArrowUpRight
               size={16}
-              className="transition-transform duration-500 group-hover:rotate-45"
+              className="transition-transform duration-300 group-hover:rotate-45"
             />
           </div>
         </div>

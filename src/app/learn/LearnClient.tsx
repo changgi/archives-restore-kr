@@ -681,7 +681,7 @@ export default function LearnClient({ videos }: LearnClientProps) {
                   setActiveVideo(video)
                   setShowPlayer(true)
                 }}
-                className="w-full text-left group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-all h-full flex flex-col"
+                className="w-full text-left group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] h-full flex flex-col"
                 style={{ backgroundColor: 'var(--color-bg-card)' }}
               >
                 <div className="relative aspect-video overflow-hidden">

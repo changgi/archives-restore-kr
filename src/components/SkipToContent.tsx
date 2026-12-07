@@ -7,8 +7,8 @@ export default function SkipToContent() {
   return (
     <a
       href="#main-content"
-      className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:font-bold focus:text-black"
-      style={{ backgroundColor: 'var(--color-gold)' }}
+      className="absolute left-4 -top-24 z-[100] inline-flex items-center min-h-[44px] px-4 rounded-lg font-bold focus:top-4"
+      style={{ backgroundColor: 'var(--color-gold)', color: '#141414' }}
     >
       {t.skipToContent}
     </a>

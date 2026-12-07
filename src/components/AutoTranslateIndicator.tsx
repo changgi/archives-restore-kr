@@ -89,7 +89,7 @@ export default function AutoTranslateIndicator() {
                 }}
               >
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full transition-all duration-300"
+                  className="absolute inset-y-0 left-0 rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{
                     width: pct + '%',
                     backgroundColor: 'var(--color-gold)',

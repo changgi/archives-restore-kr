@@ -97,7 +97,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={reset}
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
+            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
             style={{ backgroundColor: 'var(--color-gold)' }}
           >
             <RefreshCw
@@ -108,7 +108,7 @@ export default function GlobalError({ error, reset }: ErrorProps) {
           </button>
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-all duration-300 hover:bg-[var(--color-gold)]/5"
+            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:bg-[var(--color-gold)]/5"
             style={{
               borderColor: 'var(--color-gold)',
               color: 'var(--color-gold)',

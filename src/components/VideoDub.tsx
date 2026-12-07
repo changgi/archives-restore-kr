@@ -856,7 +856,7 @@ export default function VideoDub({ videoRef, transcripts }: VideoDubProps) {
             <button
               onClick={handleEnable}
               disabled={status === 'priming' || status === 'unsupported'}
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold backdrop-blur-md border transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-5px_rgba(212,168,83,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold backdrop-blur-md border transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:-translate-y-0.5 hover:shadow-[0_10px_25px_-5px_rgba(212,168,83,0.5)] disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 backgroundColor: 'rgba(212, 168, 83, 0.95)',
                 borderColor: '#fff3',
@@ -1137,7 +1137,7 @@ function SettingRow({
         }}
       >
         <div
-          className="absolute top-0.5 w-3.5 h-3.5 rounded-full transition-all"
+          className="absolute top-0.5 w-3.5 h-3.5 rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           style={{
             backgroundColor: checked ? '#000' : 'var(--color-text-muted)',
             left: checked ? 'calc(100% - 16px)' : '2px',

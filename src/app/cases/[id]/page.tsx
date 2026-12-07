@@ -510,7 +510,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
               {prevCase ? (
                 <Link
                   href={`/cases/${prevCase.id}`}
-                  className="group flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40"
+                  className="group flex items-center gap-4 p-5 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40"
                   style={{
                     backgroundColor: 'var(--color-bg-card)',
                     borderColor: 'var(--color-border)',
@@ -548,7 +548,7 @@ export default async function CaseDetailPage({ params }: PageProps) {
               {nextCase ? (
                 <Link
                   href={`/cases/${nextCase.id}`}
-                  className="group flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40 md:text-right"
+                  className="group flex items-center gap-4 p-5 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40 md:text-right"
                   style={{
                     backgroundColor: 'var(--color-bg-card)',
                     borderColor: 'var(--color-border)',

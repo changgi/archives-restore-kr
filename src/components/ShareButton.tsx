@@ -145,7 +145,7 @@ export default function ShareButton({ title, text, className = '' }: ShareButton
     <div className={`relative inline-block ${className}`}>
       <button
         onClick={handleMainClick}
-        className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border transition-all duration-300 hover:bg-[var(--color-gold)]/5"
+        className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:bg-[var(--color-gold)]/5"
         style={{
           borderColor: 'var(--color-border)',
           color: 'var(--color-text-secondary)',
@@ -268,7 +268,7 @@ export default function ShareButton({ title, text, className = '' }: ShareButton
                 href={target.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center gap-2 p-3 rounded-xl border transition-all hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40"
+                className="group flex flex-col items-center gap-2 p-3 rounded-xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:-translate-y-0.5 hover:border-[var(--color-gold)]/40"
                 style={{
                   backgroundColor: 'var(--color-bg-card)',
                   borderColor: 'var(--color-border)',

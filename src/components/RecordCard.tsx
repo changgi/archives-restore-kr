@@ -33,7 +33,7 @@ export default function RecordCard({ record, index = 0 }: RecordCardProps) {
     >
       <Link
         href={`/cases/${record.id}`}
-        className="group relative flex flex-col h-full rounded-2xl overflow-hidden border transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
+        className="group relative flex flex-col h-full rounded-2xl overflow-hidden border transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-20px_rgba(212,168,83,0.35)]"
         style={{
           backgroundColor: 'var(--color-bg-card)',
           borderColor: 'var(--color-border)',
@@ -47,7 +47,7 @@ export default function RecordCard({ record, index = 0 }: RecordCardProps) {
               alt={displayImage.alt_text || record.title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.08]"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.08]"
               unoptimized={false}
             />
           ) : (
@@ -62,11 +62,11 @@ export default function RecordCard({ record, index = 0 }: RecordCardProps) {
 
           {/* Corner accents (top-left) */}
           <div
-            className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-all duration-500"
+            className="absolute top-3 left-3 w-4 h-px opacity-60 group-hover:w-6 transition-colors duration-300"
             style={{ backgroundColor: 'var(--color-gold)' }}
           />
           <div
-            className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-all duration-500"
+            className="absolute top-3 left-3 w-px h-4 opacity-60 group-hover:h-6 transition-colors duration-300"
             style={{ backgroundColor: 'var(--color-gold)' }}
           />
 
@@ -142,7 +142,7 @@ export default function RecordCard({ record, index = 0 }: RecordCardProps) {
               {record.support_type || ''}
             </span>
             <div
-              className="flex items-center gap-1 text-xs font-bold transition-all duration-300 group-hover:gap-2"
+              className="flex items-center gap-1 text-xs font-bold transition-colors duration-300"
               style={{ color: 'var(--color-gold)' }}
             >
               <span>{t.card.details}</span>

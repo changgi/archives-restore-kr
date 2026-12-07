@@ -25,7 +25,7 @@ function ExhibitionCard({
   return (
     <Link
       href={`/stories/${story.slug}`}
-      className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/60 transition-all duration-500 h-64"
+      className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] hover:border-[var(--color-gold)]/60 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 h-64"
       style={{ backgroundColor: 'var(--color-bg-card)' }}
     >
       {/* Background image with parallax zoom */}
@@ -49,7 +49,7 @@ function ExhibitionCard({
       <div
         className={`absolute top-5 ${
           isPrev ? 'left-5' : 'right-5'
-        } w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500`}
+        } w-10 h-10 rounded-full flex items-center justify-center transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500`}
         style={{
           backgroundColor: 'rgba(212, 168, 83, 0.15)',
           backdropFilter: 'blur(8px)',

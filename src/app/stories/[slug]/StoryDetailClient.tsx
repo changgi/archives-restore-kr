@@ -273,7 +273,7 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
                     <Link
                       key={doc.id}
                       href={`/stories/${story.slug}/documents`}
-                      className="group relative rounded-xl border overflow-hidden transition-all duration-500 hover:-translate-y-1"
+                      className="group relative rounded-xl border overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 hover:-translate-y-1"
                       style={{
                         backgroundColor: 'var(--color-bg-card)',
                         borderColor: 'var(--color-border)',
@@ -362,7 +362,7 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
               {hasOriginalDocs && (
                 <Link
                   href={`/stories/${story.slug}/documents`}
-                  className="group relative flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-black transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
+                  className="group relative flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold text-black transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
                   style={{ backgroundColor: 'var(--color-gold)' }}
                 >
                   <BookOpen size={20} />
@@ -379,7 +379,7 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
                   href={story.external_link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold transition-all duration-300 ${
+                  className={`group flex-1 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-bold transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ${
                     hasOriginalDocs
                       ? 'border-2 text-[var(--color-gold)] hover:bg-[var(--color-gold)]/5 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.2)]'
                       : 'text-black hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]'
@@ -467,7 +467,7 @@ export default function StoryDetailClient({ story, prevStory, nextStory, origina
           <motion.div {...fadeInUp} className="mt-14 flex justify-center">
             <Link
               href="/stories"
-              className="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-sm font-bold border-2 transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.3)]"
+              className="group relative inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-sm font-bold border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.3)]"
               style={{
                 borderColor: 'var(--color-gold)',
                 color: 'var(--color-gold)',

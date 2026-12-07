@@ -53,7 +53,7 @@ export default function ScrollProgress({ sections }: ScrollProgressProps) {
   return (
     <nav
       aria-label="섹션 탐색"
-      className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end transition-all duration-500 ${
+      className={`fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 ${
         visible
           ? 'opacity-100 translate-x-0'
           : 'opacity-0 translate-x-4 pointer-events-none'
@@ -79,7 +79,7 @@ export default function ScrollProgress({ sections }: ScrollProgressProps) {
             >
               {/* Label tooltip */}
               <span
-                className={`absolute right-full mr-3 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full border backdrop-blur-md transition-all duration-300 ${
+                className={`absolute right-full mr-3 whitespace-nowrap text-xs font-medium px-2.5 py-1 rounded-full border backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ${
                   isActive
                     ? 'opacity-100 -translate-x-0'
                     : 'opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'
@@ -101,7 +101,7 @@ export default function ScrollProgress({ sections }: ScrollProgressProps) {
                 aria-hidden
               >
                 <span
-                  className="block rounded-full transition-all duration-300"
+                  className="block rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                   style={{
                     width: isActive ? '10px' : '6px',
                     height: isActive ? '10px' : '6px',

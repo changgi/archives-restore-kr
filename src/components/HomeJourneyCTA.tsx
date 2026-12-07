@@ -50,7 +50,7 @@ export default function HomeJourneyCTA({ minYear, maxYear, totalCases }: HomeJou
           </span>
         </h2>
         <p
-          className="mb-10 text-sm md:text-base leading-relaxed"
+          className="mb-10 text-[15px] md:text-base leading-relaxed"
           style={{ color: 'var(--color-text-secondary)' }}
         >
           {s.beginJourneyDescPre}
@@ -71,7 +71,7 @@ export default function HomeJourneyCTA({ minYear, maxYear, totalCases }: HomeJou
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/cases"
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-all duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
+            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-black transition-[background-color,box-shadow,border-color,color] duration-300 hover:shadow-[0_10px_30px_-5px_rgba(212,168,83,0.5)]"
             style={{ backgroundColor: 'var(--color-gold)' }}
           >
             <span>{s.beginJourneyCtaAll}</span>
@@ -82,7 +82,7 @@ export default function HomeJourneyCTA({ minYear, maxYear, totalCases }: HomeJou
           </Link>
           <Link
             href="/about"
-            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-all duration-300 hover:bg-[var(--color-gold)]/5"
+            className="group inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold border-2 transition-[background-color,box-shadow,border-color,color] duration-300 hover:bg-[var(--color-gold)]/5"
             style={{
               borderColor: 'var(--color-gold)',
               color: 'var(--color-gold)',

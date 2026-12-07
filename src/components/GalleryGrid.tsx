@@ -84,7 +84,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
               onClick={() => openLightbox(idx)}
             >
               <div
-                className="relative rounded-xl overflow-hidden border transition-all duration-500 group-hover:shadow-[0_16px_40px_-16px_rgba(212,168,83,0.35)]"
+                className="relative rounded-xl overflow-hidden border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500 group-hover:shadow-[0_16px_40px_-16px_rgba(212,168,83,0.35)]"
                 style={{ borderColor: 'var(--color-border)' }}
               >
                 {/* Masonry layout needs intrinsic aspect ratios — keep native <img> for variable heights */}

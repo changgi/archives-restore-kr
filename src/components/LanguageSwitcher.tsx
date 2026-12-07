@@ -47,7 +47,7 @@ export default function LanguageSwitcher({ compact = false }: LanguageSwitcherPr
       <button
         onClick={() => setOpen((v) => !v)}
         className={`group inline-flex items-center gap-1.5 rounded-lg transition-colors hover:bg-[var(--color-bg-hover)] ${
-          compact ? 'p-2' : 'px-2.5 py-2'
+          compact ? 'p-2 min-w-[44px] min-h-[44px] justify-center' : 'px-2.5 py-2 min-h-[44px]'
         }`}
         style={{ color: 'var(--color-text-secondary)' }}
         aria-label={t.language.switchLanguage}

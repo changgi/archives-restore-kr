@@ -91,7 +91,7 @@ export default async function HomePage() {
                 <Link
                   key={v.id}
                   href="/learn"
-                  className="group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-all duration-500"
+                  className="group rounded-xl overflow-hidden border border-[var(--color-border)] hover:border-[var(--color-gold)]/50 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-500"
                   style={{ backgroundColor: 'var(--color-bg-card)' }}
                 >
                   <div className="relative aspect-video overflow-hidden">

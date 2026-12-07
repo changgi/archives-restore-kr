@@ -1,6 +1,4 @@
-import type { Metadata } from 'next'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import NavigationBar from '@/components/NavigationBar'
 import ScrollToTop from '@/components/ScrollToTop'
@@ -9,6 +7,10 @@ import KeyboardShortcuts from '@/components/KeyboardShortcuts'
 import LanguageProvider from '@/i18n/LanguageProvider'
 import AppFooter from '@/components/AppFooter'
 import SkipToContent from '@/components/SkipToContent'
+
+export const viewport: Viewport = {
+  themeColor: '#0F0F0F',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://projectrestore.vercel.app'),
@@ -105,8 +107,6 @@ export default function RootLayout({
           <AppFooter />
         </LanguageProvider>
 
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )

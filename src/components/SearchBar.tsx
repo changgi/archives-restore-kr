@@ -46,7 +46,7 @@ export default function SearchBar() {
 
   return (
     <label
-      className={`group relative flex items-center rounded-xl border transition-all duration-300 ${
+      className={`group relative flex items-center rounded-xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 ${
         isFocused
           ? 'shadow-[0_0_0_3px_rgba(212,168,83,0.12)]'
           : 'hover:border-[var(--color-border-hover)]'

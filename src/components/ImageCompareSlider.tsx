@@ -172,7 +172,7 @@ export default function ImageCompareSlider({
         >
           {/* Handle ring */}
           <div
-            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full flex items-center justify-center border-2 backdrop-blur-md transition-all ${
+            className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full flex items-center justify-center border-2 backdrop-blur-md transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
               !hasInteracted ? 'animate-pulse' : ''
             }`}
             style={{

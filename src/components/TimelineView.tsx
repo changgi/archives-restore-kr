@@ -57,7 +57,7 @@ export default function TimelineView({ casesByYear }: TimelineViewProps) {
         <button
           onClick={() => scroll('left')}
           disabled={!canScrollLeft}
-          className="w-9 h-9 rounded-full flex items-center justify-center border transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-9 h-9 rounded-full flex items-center justify-center border transition-[color,background-color,border-color,box-shadow,transform,opacity] disabled:opacity-30 disabled:cursor-not-allowed"
           style={{
             backgroundColor: 'var(--color-bg-card)',
             borderColor: canScrollLeft
@@ -74,7 +74,7 @@ export default function TimelineView({ casesByYear }: TimelineViewProps) {
         <button
           onClick={() => scroll('right')}
           disabled={!canScrollRight}
-          className="w-9 h-9 rounded-full flex items-center justify-center border transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-9 h-9 rounded-full flex items-center justify-center border transition-[color,background-color,border-color,box-shadow,transform,opacity] disabled:opacity-30 disabled:cursor-not-allowed"
           style={{
             backgroundColor: 'var(--color-bg-card)',
             borderColor: canScrollRight
@@ -140,7 +140,7 @@ export default function TimelineView({ casesByYear }: TimelineViewProps) {
                     style={{ backgroundColor: 'var(--color-border)' }}
                   >
                     <div
-                      className="h-full rounded-full transition-all"
+                      className="h-full rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       style={{
                         width: `${heightPct}%`,
                         backgroundColor: 'var(--color-gold)',
@@ -163,7 +163,7 @@ export default function TimelineView({ casesByYear }: TimelineViewProps) {
                     <Link
                       key={c.id}
                       href={`/cases/${c.id}`}
-                      className="group block p-3 rounded-lg border transition-all hover:border-[var(--color-gold)]/40 hover:-translate-y-0.5"
+                      className="group block p-3 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:border-[var(--color-gold)]/40 hover:-translate-y-0.5"
                       style={{
                         backgroundColor: 'var(--color-bg-card)',
                         borderColor: 'var(--color-border)',
@@ -268,7 +268,7 @@ export default function TimelineView({ casesByYear }: TimelineViewProps) {
                     <Link
                       key={c.id}
                       href={`/cases/${c.id}`}
-                      className="group block p-3 rounded-lg border transition-all"
+                      className="group block p-3 rounded-lg border transition-[color,background-color,border-color,box-shadow,transform,opacity]"
                       style={{
                         backgroundColor: 'var(--color-bg-card)',
                         borderColor: 'var(--color-border)',

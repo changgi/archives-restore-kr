@@ -150,7 +150,7 @@ export default function DocumentViewer({
         {/* Close button */}
         <Link
           href={storySlug ? `/stories/${storySlug}` : '/stories'}
-          className="absolute top-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 border border-white/20 hover:bg-black/80 hover:border-white/40 transition-all"
+          className="absolute top-4 right-4 z-50 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/60 border border-white/20 hover:bg-black/80 hover:border-white/40 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
           title="전시로 돌아가기"
         >
           <X size={18} />
@@ -173,7 +173,7 @@ export default function DocumentViewer({
       <div
         className={`
           ${sidebarOpen ? 'w-72' : 'w-0'}
-          transition-all duration-300 flex-shrink-0 overflow-hidden
+          transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300 flex-shrink-0 overflow-hidden
           border-r border-white/10 bg-neutral-900
           ${sidebarOpen ? 'md:w-72' : 'md:w-0'}
         `}
@@ -196,7 +196,7 @@ export default function DocumentViewer({
                 key={doc.id}
                 onClick={() => selectDocument(i)}
                 className={`
-                  w-full text-left p-3 rounded-lg mb-1 transition-all
+                  w-full text-left p-3 rounded-lg mb-1 transition-[color,background-color,border-color,box-shadow,transform,opacity]
                   ${i === selectedDocIndex
                     ? 'bg-white/10 border border-white/20'
                     : 'hover:bg-white/5 border border-transparent'
@@ -289,7 +289,7 @@ export default function DocumentViewer({
                 href={externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-all hover:bg-[var(--color-gold)]/10"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] hover:bg-[var(--color-gold)]/10"
                 style={{
                   borderColor: 'var(--color-gold)',
                   color: 'var(--color-gold)',
@@ -315,7 +315,7 @@ export default function DocumentViewer({
             {/* Close button */}
             <Link
               href={storySlug ? `/stories/${storySlug}` : '/stories'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               title="전시로 돌아가기"
             >
               <X size={14} />
@@ -343,7 +343,7 @@ export default function DocumentViewer({
           {currentPage > 0 && (
             <button
               onClick={prevPage}
-              className="absolute left-2 md:left-4 z-10 p-2 md:p-3 rounded-full bg-black/50 hover:bg-black/70 border border-white/20 transition-all group"
+              className="absolute left-2 md:left-4 z-10 p-2 md:p-3 rounded-full bg-black/50 hover:bg-black/70 border border-white/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
               title="이전 페이지"
             >
               <ChevronLeft size={24} className="text-white/70 group-hover:text-white" />
@@ -354,7 +354,7 @@ export default function DocumentViewer({
           {currentPage < totalPages - 1 && (
             <button
               onClick={nextPage}
-              className="absolute right-2 md:right-4 z-10 p-2 md:p-3 rounded-full bg-black/50 hover:bg-black/70 border border-white/20 transition-all group"
+              className="absolute right-2 md:right-4 z-10 p-2 md:p-3 rounded-full bg-black/50 hover:bg-black/70 border border-white/20 transition-[color,background-color,border-color,box-shadow,transform,opacity] group"
               title="다음 페이지"
             >
               <ChevronRight size={24} className="text-white/70 group-hover:text-white" />
@@ -404,7 +404,7 @@ export default function DocumentViewer({
                   onClick={() => goToPage(i)}
                   className={`
                     flex-shrink-0 w-14 h-18 md:w-16 md:h-20 rounded overflow-hidden
-                    border-2 transition-all relative group
+                    border-2 transition-[color,background-color,border-color,box-shadow,transform,opacity] relative group
                     ${i === currentPage
                       ? 'border-[var(--color-gold)] ring-1 ring-[var(--color-gold)]/50'
                       : 'border-white/10 hover:border-white/30'

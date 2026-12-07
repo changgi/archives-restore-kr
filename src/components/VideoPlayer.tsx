@@ -389,7 +389,7 @@ const VideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(function Vid
           />
           {/* Playback progress */}
           <div
-            className="absolute top-0 left-0 h-full rounded-full transition-all"
+            className="absolute top-0 left-0 h-full rounded-full transition-[color,background-color,border-color,box-shadow,transform,opacity]"
             style={{ width: `${progress}%`, backgroundColor: 'var(--color-gold)' }}
           />
         </div>
