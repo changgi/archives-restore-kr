@@ -62,6 +62,7 @@ html,body{touch-action:manipulation}
   p{margin:0}
   ::selection{background:rgba(168,55,42,.18)}
   :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+  mark{background:#ffe08a;color:#2a1d00;border-radius:2px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
   .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:100}
   .skip:focus{left:12px;top:12px}
   .wrap{width:min(var(--max),100% - 48px);margin-inline:auto;position:relative;z-index:1}
@@ -345,6 +346,11 @@ html,body{touch-action:manipulation}
   .tf-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .tf-row + .tf-row{margin-top:11px;padding-top:11px;border-top:1px dashed var(--hair)}
   .tf-search{position:relative;flex:1 1 300px;min-width:0;display:flex;align-items:center}
+  .tf-samples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}
+  .tf-samples .lab{font-size:11px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em;margin-right:2px}
+  .tf-samples button{font:inherit;font-size:12.5px;padding:8px 12px;min-height:38px;border:1px solid var(--hair-2);border-radius:999px;background:#fffdf8;color:var(--ink-2);cursor:pointer;transition:border-color .18s,color .18s}
+  .tf-samples button:hover{border-color:var(--red);color:var(--red)}
+  @media (max-width:520px){ .tf-samples button{min-height:44px} .foot a{min-height:44px} .brand{min-width:44px} }
   .tf-search input{
     width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink);padding:9px 36px 9px 33px;
     border:1px solid var(--hair-2);border-radius:8px;background:#fffdf8;letter-spacing:-.01em
@@ -828,6 +834,12 @@ html,body{touch-action:manipulation}
     body.pkg-lock .pkg-page:last-child{break-after:auto}
     @page{size:A4;margin:14mm}
   }
+  /* 390px 터치 타깃 — 푸터 링크·브랜드 */
+  @media (max-width:520px){
+    .foot a{min-height:44px}
+    .brand{min-width:44px}
+    .source .grid a{display:inline-flex;align-items:center;min-height:44px}
+  }
 </style>
 </head>
 <body>
@@ -958,6 +970,13 @@ html,body{touch-action:manipulation}
           </div>
           <label class="tf-field"><span data-en="Year">연도</span><select id="yearSel" aria-label="연도 필터" data-en-aria="Filter by year"></select></label>
           <label class="tf-field"><span data-en="Support type">지원 유형</span><select id="typeSel" aria-label="지원 유형 필터" data-en-aria="Filter by support type"></select></label>
+        </div>
+        <div class="tf-samples" role="group" aria-label="검색어 예시" data-en-aria="Example searches">
+          <span class="lab" data-en="Try">예시</span>
+          <button type="button" data-q="독립" data-en="independence">독립</button>
+          <button type="button" data-q="지도" data-en="map">지도</button>
+          <button type="button" data-q="세월호" data-en="Sewol">세월호</button>
+          <button type="button" data-q="사진" data-en="photograph">사진</button>
         </div>
         <div class="tf-row">
           <div class="filters" id="mediaChips" role="group" aria-label="매체 필터" data-en-aria="Filter by medium"></div>
@@ -1362,6 +1381,31 @@ html,body{touch-action:manipulation}
   }
   function caseUrl(id) { return "https://projectrestore.vercel.app/cases/" + id; }
 
+  /* 검색어 하이라이트 */
+  function hl(s, q) {
+    s = String(s == null ? "" : s);
+    q = String(q == null ? "" : q).trim();
+    if (!q) return esc(s);
+    var toks = q.split(/\s+/).filter(Boolean).map(function (t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    });
+    if (!toks.length) return esc(s);
+    var re = new RegExp("(" + toks.join("|") + ")", "gi");
+    return s.split(re).map(function (p, i) {
+      return i % 2 ? "<mark>" + esc(p) + "</mark>" : esc(p);
+    }).join("");
+  }
+  /* 가로 스크롤 영역을 키보드로도 움직일 수 있게 */
+  function wireScrollers() {
+    Array.prototype.forEach.call(document.querySelectorAll(".rail-scroll,.pc-scroll"), function (w) {
+      if (w.scrollWidth > w.clientWidth + 2) {
+        if (!w.hasAttribute("tabindex")) w.setAttribute("tabindex", "0");
+        if (!w.hasAttribute("role")) w.setAttribute("role", "region");
+        if (!w.getAttribute("aria-label")) w.setAttribute("aria-label", L("표 — 초점을 두고 방향키로 좌우 스크롤", "Table — focus and use the arrow keys to scroll sideways"));
+      }
+    });
+  }
+
   /* ---------- before/after sliders (겹쳐 보기 · 나란히 보기 · 돋보기) ---------- */
   var LOUPE_ZOOM = 2.6;
   function containBox(bw, bh, nw, nh) {
@@ -1755,6 +1799,15 @@ html,body{touch-action:manipulation}
       render();
     });
   }
+  Array.prototype.forEach.call(document.querySelectorAll(".tf-samples button"), function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-q") || "";
+      state.q = v;
+      if (qInput) { qInput.value = v; qInput.focus(); }
+      if (qClear) qClear.hidden = !v;
+      render();
+    });
+  });
   if (yearSel) yearSel.addEventListener("change", function () {
     state.year = yearSel.value ? Number(yearSel.value) : null;
     render();
@@ -6734,9 +6787,10 @@ html,body{touch-action:manipulation}
     rows.innerHTML = list.map(function (c) {
       return '<a class="row" href="' + caseUrl(c.id) + '" target="_blank" rel="noopener">' +
         '<span class="y">' + esc(c.y || "—") + '</span>' +
-        '<span class="t">' + esc(cF(c, "t")) + '<small>' + esc(cF(c, "o")) + ' · ' + esc(svcN(c.s)) + ' · ' + esc(catN(c.c)) + (c.q ? ' · ' + esc(cF(c, "q")) : '') + '</small></span>' +
+        '<span class="t">' + hl(cF(c, "t"), state.q) + '<small>' + hl(cF(c, "o"), state.q) + ' · ' + esc(svcN(c.s)) + ' · ' + esc(catN(c.c)) + (c.q ? ' · ' + esc(cF(c, "q")) : '') + '</small></span>' +
         '<span class="go">' + L("보기 ↗", "View ↗") + '</span></a>';
     }).join("");
+    wireScrollers();
   }
   syncControls();
   render();
@@ -6814,6 +6868,11 @@ html,body{touch-action:manipulation}
     }
   });
   renderPkg();
+  wireScrollers();
+  window.addEventListener("resize", function () {
+    clearTimeout(wireScrollers._t);
+    wireScrollers._t = setTimeout(wireScrollers, 150);
+  });
   if (LANG === "en") applyLang("en", false);
   else Array.prototype.forEach.call(document.querySelectorAll(".lang-sw [data-lang]"), function (b) {
     b.setAttribute("aria-pressed", b.dataset.lang === "ko" ? "true" : "false");
