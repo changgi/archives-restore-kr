@@ -100,6 +100,7 @@ export default async function HomePage() {
                         src={v.thumbnail_url}
                         alt={v.title}
                         fill
+                        style={{ aspectRatio: '16 / 9' }}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />

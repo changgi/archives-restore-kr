@@ -42,6 +42,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition-transform duration-300 ease-out"
               style={{
+                aspectRatio: '4 / 3',
                 opacity: hovered ? 0 : 1,
                 transform: hovered ? 'scale(1.05)' : 'scale(1)',
               }}
@@ -57,6 +58,7 @@ export default function StoryCard({ story, index }: StoryCardProps) {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition-transform duration-300 ease-out"
               style={{
+                aspectRatio: '4 / 3',
                 opacity: hovered ? 1 : 0,
                 transform: hovered ? 'scale(1.05)' : 'scale(1.1)',
               }}
