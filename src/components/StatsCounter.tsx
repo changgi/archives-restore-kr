@@ -23,13 +23,19 @@ function StatItem({
   delay = 0,
 }: StatItemProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [displayed, setDisplayed] = useState(0)
+  // 서버 렌더·초기 페인트에는 실제 값을 그린다 — 스냅샷·no-JS·크롤러에서 0이 보이지 않도록.
+  const [displayed, setDisplayed] = useState(value)
   const [started, setStarted] = useState(false)
 
-  // IntersectionObserver — trigger once when card enters viewport
+  // 화면 밖(폴드 아래)에 있던 카드만 0에서 카운트업한다.
+  // 첫 화면에 이미 보이는 카드는 서버가 그린 값을 그대로 두어 0 플래시가 없다.
   useEffect(() => {
     const el = ref.current
     if (!el) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const belowFold = el.getBoundingClientRect().top > window.innerHeight
+    if (reduce || !belowFold) return
+    setDisplayed(0)
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -62,6 +68,11 @@ function StatItem({
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
   }, [started, value])
+
+  // 값이 바뀌면(로케일·데이터 갱신) 애니메이션 전 카드도 실제 값을 따라간다.
+  useEffect(() => {
+    if (!started) setDisplayed(value)
+  }, [value, started])
 
   return (
     <div

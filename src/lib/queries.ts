@@ -167,13 +167,25 @@ export async function getStats(): Promise<Stats> {
     if (orgsRes.error) console.error('Failed to fetch orgs count:', orgsRes.error)
     if (yearsRes.error) console.error('Failed to fetch years:', yearsRes.error)
 
+    // count 헤더가 비어 오는 경우(프록시·RLS 변형)에는 실제 행 수로 보정한다.
+    let totalCases = casesRes.count ?? 0
+    let totalOrganizations = orgsRes.count ?? 0
+    if (!totalCases) {
+      const { data: rows } = await supabase.from('restoration_cases').select('id')
+      totalCases = rows?.length ?? 0
+    }
+    if (!totalOrganizations) {
+      const { data: orgs } = await supabase.from('organizations').select('id')
+      totalOrganizations = orgs?.length ?? 0
+    }
+
     const years = yearsRes.data
       ?.map((r) => r.support_year)
       .filter((y): y is number => y !== null) || []
 
     return {
-      totalCases: casesRes.count || 0,
-      totalOrganizations: orgsRes.count || 0,
+      totalCases,
+      totalOrganizations,
       yearRange: {
         min: years.length > 0 ? Math.min(...years) : 2009,
         max: years.length > 0 ? Math.max(...years) : 2025,
