@@ -47,6 +47,9 @@ export interface Messages {
     beginJourneyTitleLine2Accent: string
     beginJourneyDescPre: string
     beginJourneyDescTo: string
+    // Text placed after the last year and before the case count (defaults to ", ").
+    // Locales whose grammar needs a particle here (Korean: 년까지, ) set it.
+    beginJourneyDescMid?: string
     beginJourneyDescTotal: string
     beginJourneyCtaAll: string
     beginJourneyCtaAbout: string

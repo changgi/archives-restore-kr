@@ -61,7 +61,7 @@ export default function HomeJourneyCTA({ minYear, maxYear, totalCases }: HomeJou
           <span className="font-bold" style={{ color: 'var(--color-gold)' }}>
             {maxYear}
           </span>
-          {', '}
+          {s.beginJourneyDescMid ?? ', '}
           <span className="font-bold" style={{ color: 'var(--color-gold)' }}>
             {totalCases}
             {t.stats.totalCasesSuffix}

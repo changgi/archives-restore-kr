@@ -118,6 +118,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
                     sizes="(max-width: 768px) 320px, 400px"
                     className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{
+                      aspectRatio: '16 / 10',
                       opacity: isHovered ? 0 : 1,
                       transform: isHovered ? 'scale(1.05)' : 'scale(1)',
                       filter: 'grayscale(0.25)',
@@ -132,6 +133,7 @@ export default function HomeFeatured({ stories }: HomeFeaturedProps) {
                     sizes="(max-width: 768px) 320px, 400px"
                     className="object-cover transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-300"
                     style={{
+                      aspectRatio: '16 / 10',
                       opacity: isHovered ? 1 : 0,
                       transform: isHovered ? 'scale(1.05)' : 'scale(1)',
                     }}
