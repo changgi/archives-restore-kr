@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://archives-restore-kr.archives.ai.kr/sitemap.xml
