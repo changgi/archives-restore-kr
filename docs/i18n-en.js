@@ -77,11 +77,11 @@ window.ARK_EN = {
 
   caseBrief: {
     "함평고구마 사건 경과 보고(1977) 등": { mat: "Paper · handwritten and printed document", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Select cleaning, deacidification, mending, backing and digitization to suit condition; dry and inspect" },
-    "로제타 셔우드 홀의 두루마리 기행편지(1890)": { mat: "Paper · hanji scroll letters", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Survey mounting and backing layers → clean, mend and re-back → restore scroll form · store in a protective box" },
-    "손기정 민족의 제전 기록영화(1936년)": { mat: "Film · documentary", dmg: "Deterioration — public text cites 'deteriorated film'", act: "Clean and stabilise film → high-resolution scan and colour-corrected digital restoration → screening duplicate; original in dark storage" },
-    "안중근 단지 혈서 엽서(1909년)": { mat: "Paper · postcard", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Solubility test on the blood-written strokes → dry clean and local mending → viewing duplicate" },
-    "김수연 홍패(1434) 및 김호인 교지(1450)": { mat: "Paper · historic document (edict, hongpae)", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Survey mounting → cleaning (solubility test), mending and backing → flat storage" },
-    "열차운행계획표(1953)": { mat: "Paper · printed table", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Cleaning → deacidification → mending → backing → digitization → dry and inspect" }
+ "로제타 셔우드 홀의 두루마리 기행편지(1890)": { mat: "Paper· hanji scroll letters", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Survey mounting and backing layers → clean, mend and re-back → restore scroll form· store in a protective box" },
+ "손기정 민족의 제전 기록영화(1936년)": { mat: "Film· documentary", dmg: "Deterioration — public text cites 'deteriorated film'", act: "Clean and stabilise film → high-resolution scan and colour-corrected digital restoration → screening duplicate; original in dark storage" },
+ "안중근 단지 혈서 엽서(1909년)": { mat: "Paper· postcard", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Solubility test on the blood-written strokes → dry clean and local mending → viewing duplicate" },
+ "김수연 홍패(1434) 및 김호인 교지(1450)": { mat: "Paper· historic document (edict, hongpae)", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Survey mounting → cleaning (solubility test), mending and backing → flat storage" },
+ "열차운행계획표(1953)": { mat: "Paper· printed table", dmg: "Damage not stated publicly — confirmed by a condition survey before treatment", act: "Cleaning → deacidification → mending → backing → digitization → dry and inspect" }
   },
 
   dmg: {
@@ -303,7 +303,7 @@ window.ARK_EN = {
         세척: "Water penetrating a detached layer splits it further, so dry-clean only; wet treatment comes after separation.",
         탈산: "Apply only to the original paper after separating the backing.",
         보강: "Locally mend lifted edges and losses of the original.",
-        배접: "Survey layer structure → dry separation → remove residual paste → re-back with thinner mulberry paper → dry on board with felt and weight.",
+ 배접: "Survey layer structure → dry separation → remove residual paste → re-back with thinner mulberry paper → dry on board with felt and weight.",
         디지털화: "Photograph each layer before and after separation and check stroke registration."
       }
     },
@@ -522,12 +522,12 @@ ARK_EN.cmpMat = {
       { t: "Record", s: "Photograph the front, back and damaged areas before treatment." }
     ],
     cells: {
-      "충해": { m: "Dry cleaning · repair of insect damage", p: "Isolate → HEPA dry cleaning → remove frass and larval remains → local mulberry-pulp repair → disinfestation/fumigation by a pest-control specialist", n: "Fumigation is outside conservation scope. Check the pest-control licence, chemicals used and ventilation records separately." },
-      "곰팡이": { m: "Isolation · dry removal · local cleaning", p: "Isolate and seal immediately → dry below 50% RH → HEPA vacuum and soft brush → local cleaning → check for recurrence", n: "Spores spread, so isolation comes first. If mould returns, fix storage humidity before considering chemicals." },
-      "산성화": { m: "Suction cleaning · deacidification · buffered storage", p: "Measure pH and colour difference → dry surface clean → suction clean → deacidify (calcium hydroxide / magnesium bicarbonate) → verify residual alkali → acid-free box", n: "Deacidification slows deterioration; it does not restore colour or strength. Require pH and colour-difference records before and after." },
-      "찢어짐": { m: "Fibre joining · backing", p: "Collect and photograph tears → join along fibre direction → fill losses → back with thinner mulberry paper → dry and press", n: "Never apply temporary tape. Include the storage condition of fragments and photographs of the joins in the quote." },
-      "변색": { m: "Local cleaning · minimal bleaching · colour records", p: "Identify the cause (light, oxidation, soiling) → solubility test on margins → local cleaning / minimal bleaching → dry → record ΔE", n: "Solubility testing is essential before bleaching ink or water-soluble inks. Have the test results written into the quote." },
-      "결손": { m: "Mulberry-fibre filling · full backing", p: "Photograph loss locations and overlaps → fill with mulberry-fibre pulp → match colour and texture → full backing → dry and press", n: "Any reconstruction of missing areas must be documented as differing from the original." }
+ "충해": { m: "Dry cleaning· repair of insect damage", p: "Isolate → HEPA dry cleaning → remove frass and larval remains → local mulberry-pulp repair → disinfestation/fumigation by a pest-control specialist", n: "Fumigation is outside conservation scope. Check the pest-control licence, chemicals used and ventilation records separately." },
+ "곰팡이": { m: "Isolation· dry removal· local cleaning", p: "Isolate and seal immediately → dry below 50% RH → HEPA vacuum and soft brush → local cleaning → check for recurrence", n: "Spores spread, so isolation comes first. If mould returns, fix storage humidity before considering chemicals." },
+ "산성화": { m: "Suction cleaning· deacidification· buffered storage", p: "Measure pH and colour difference → dry surface clean → suction clean → deacidify (calcium hydroxide / magnesium bicarbonate) → verify residual alkali → acid-free box", n: "Deacidification slows deterioration; it does not restore colour or strength. Require pH and colour-difference records before and after." },
+ "찢어짐": { m: "Fibre joining· backing", p: "Collect and photograph tears → join along fibre direction → fill losses → back with thinner mulberry paper → dry and press", n: "Never apply temporary tape. Include the storage condition of fragments and photographs of the joins in the quote." },
+ "변색": { m: "Local cleaning· minimal bleaching· colour records", p: "Identify the cause (light, oxidation, soiling) → solubility test on margins → local cleaning / minimal bleaching → dry → record ΔE", n: "Solubility testing is essential before bleaching ink or water-soluble inks. Have the test results written into the quote." },
+ "결손": { m: "Mulberry-fibre filling· full backing", p: "Photograph loss locations and overlaps → fill with mulberry-fibre pulp → match colour and texture → full backing → dry and press", n: "Any reconstruction of missing areas must be documented as differing from the original." }
     }
   },
   leather: {
@@ -540,12 +540,12 @@ ARK_EN.cmpMat = {
       { t: "Record", s: "Photograph surface cracks, insect holes and mould close-up." }
     ],
     cells: {
-      "충해": { m: "Dry cleaning · fill insect holes · surface treatment", p: "Isolate → brush/vacuum dry clean → remove frass → fill holes with leather filler → surface oil → disinfestation by a specialist", n: "Check that fillers are reversible. Wet cleaning makes leather weaker." },
-      "곰팡이": { m: "Dry removal · disinfection · re-fatting", p: "Isolate and dry → dry mould removal → local disinfection (specialist judgement) → re-fatting → ventilated storage", n: "Rubbing mould leaves stains. Have the removal area and disinfectant listed in the quote." },
-      "산성화": { m: "pH measurement · neutralisation · re-fatting", p: "Measure pH → neutralise with buffer → dry → re-fat and finish the surface → backing", n: "This is not paper deacidification. Check that pH adjustment and re-fatting are included." },
-      "찢어짐": { m: "Leather joining · lining", p: "Align and photograph damage → reversible adhesive → lining with leather or acid-free support → colour match", n: "Adhesive type and lining method determine the result. Get the adhesives used on record." },
-      "변색": { m: "Surface cleaning · colour readjustment", p: "Identify the cause (oxidation, gloss, soiling) → dry/local cleaning → colour readjustment with pigments → finish", n: "Colour readjustment must be distinguishable from the original. Have the applied area photographed." },
-      "결손": { m: "Leather filling · colour-matched repair", p: "Trim loss edges → fill with filler or leather pieces → match texture and colour → support → surface finish", n: "If different materials are used, that must be recorded. Ask for repair areas to be marked." }
+ "충해": { m: "Dry cleaning· fill insect holes· surface treatment", p: "Isolate → brush/vacuum dry clean → remove frass → fill holes with leather filler → surface oil → disinfestation by a specialist", n: "Check that fillers are reversible. Wet cleaning makes leather weaker." },
+ "곰팡이": { m: "Dry removal· disinfection· re-fatting", p: "Isolate and dry → dry mould removal → local disinfection (specialist judgement) → re-fatting → ventilated storage", n: "Rubbing mould leaves stains. Have the removal area and disinfectant listed in the quote." },
+ "산성화": { m: "pH measurement· neutralisation· re-fatting", p: "Measure pH → neutralise with buffer → dry → re-fat and finish the surface → backing", n: "This is not paper deacidification. Check that pH adjustment and re-fatting are included." },
+ "찢어짐": { m: "Leather joining· lining", p: "Align and photograph damage → reversible adhesive → lining with leather or acid-free support → colour match", n: "Adhesive type and lining method determine the result. Get the adhesives used on record." },
+ "변색": { m: "Surface cleaning· colour readjustment", p: "Identify the cause (oxidation, gloss, soiling) → dry/local cleaning → colour readjustment with pigments → finish", n: "Colour readjustment must be distinguishable from the original. Have the applied area photographed." },
+ "결손": { m: "Leather filling· colour-matched repair", p: "Trim loss edges → fill with filler or leather pieces → match texture and colour → support → surface finish", n: "If different materials are used, that must be recorded. Ask for repair areas to be marked." }
     }
   },
   metal: {
@@ -558,12 +558,12 @@ ARK_EN.cmpMat = {
       { t: "Separate", s: "Store apart from other metals to prevent rust and bronze-disease transfer." }
     ],
     cells: {
-      "충해": { m: "Remove organic deposits and frass", p: "Dry brush/vacuum → remove insect frass and organic matter → dry → recheck corrosion → desiccant storage", n: "Metal itself has no insect damage. Limit the scope to deposit removal and inspect metal damage separately." },
-      "곰팡이": { m: "Remove biofilm and corrosion products", p: "Isolate and dry → dry biofilm removal → local removal of corrosion products → replace desiccant", n: "The cause is humidity. Check that dehumidification and ventilation are included." },
-      "산성화": { m: "Corrosion removal · inhibition · matte coating", p: "Examine and photograph → dry/chemical removal of rust and bronze disease (after testing) → corrosion inhibitor → matte coating (specialist judgement) → dry storage", n: "Check coating reversibility and re-treatability. Polishing risks losing engravings and patterns." },
-      "찢어짐": { m: "Crack and break joining · support", p: "Align fracture faces → reversible adhesive → make support or mount → stabilise", n: "Joins bear load. Specify whether a support or display mount is included." },
-      "변색": { m: "Cleaning · stabilisation · surface treatment", p: "Investigate soiling and discolouration → dry/local wet cleaning → stabilise → matte finish", n: "\"Restoring shine\" removes surface material. Discuss loss of pattern or engraving before requesting it." },
-      "결손": { m: "Reversible resin restoration · colour match", p: "Examine and photograph losses → restore with reversible resin or filler → match colour and texture → record removability", n: "Restorations must be distinguishable from the original. Get the resin and removal method on record." }
+ "충해": { m: "Remove organic deposits and frass", p: "Dry brush/vacuum → remove insect frass and organic matter → dry → recheck corrosion → desiccant storage", n: "Metal itself has no insect damage. Limit the scope to deposit removal and inspect metal damage separately." },
+ "곰팡이": { m: "Remove biofilm and corrosion products", p: "Isolate and dry → dry biofilm removal → local removal of corrosion products → replace desiccant", n: "The cause is humidity. Check that dehumidification and ventilation are included." },
+ "산성화": { m: "Corrosion removal· inhibition· matte coating", p: "Examine and photograph → dry/chemical removal of rust and bronze disease (after testing) → corrosion inhibitor → matte coating (specialist judgement) → dry storage", n: "Check coating reversibility and re-treatability. Polishing risks losing engravings and patterns." },
+ "찢어짐": { m: "Crack and break joining· support", p: "Align fracture faces → reversible adhesive → make support or mount → stabilise", n: "Joins bear load. Specify whether a support or display mount is included." },
+ "변색": { m: "Cleaning· stabilisation· surface treatment", p: "Investigate soiling and discolouration → dry/local wet cleaning → stabilise → matte finish", n: "\"Restoring shine\" removes surface material. Discuss loss of pattern or engraving before requesting it." },
+ "결손": { m: "Reversible resin restoration· colour match", p: "Examine and photograph losses → restore with reversible resin or filler → match colour and texture → record removability", n: "Restorations must be distinguishable from the original. Get the resin and removal method on record." }
     }
   },
   photo: {
@@ -576,12 +576,12 @@ ARK_EN.cmpMat = {
       { t: "Record", s: "Photograph emulsion damage and discolouration close-up; leave the original plate as it is." }
     ],
     cells: {
-      "충해": { m: "Dry cleaning · mount separation", p: "Dry brush/micro-vacuum → separate mount or album → test adhesive residue → remount in acid-free materials", n: "Never touch the emulsion. Confirm whether emulsion condition is surveyed before separation." },
-      "곰팡이": { m: "Dry removal from emulsion · re-shoot", p: "Isolate and dry → dry removal from the emulsion (specialist) → re-shoot → humidity control", n: "Wet cleaning swells the emulsion. Confirm the work is water-free." },
-      "산성화": { m: "Mount replacement · neutral storage · re-shoot", p: "Separate acidic mount or sleeve → replace with acid-free envelope and box → re-shoot at 600dpi or higher → record colour difference", n: "Emulsions are not deacidified. Limit the scope to mount and enclosure replacement." },
-      "찢어짐": { m: "Emulsion joining · backing", p: "Align damage → join the emulsion (specialist) → backing → re-shoot", n: "Emulsion joining is specialist work. Check photographic conservation experience and test results." },
-      "변색": { m: "Stabilisation · digital colour restoration", p: "Examine silver mirroring and fading → stabilise and dry-store → high-resolution scan → colour correction with records", n: "Digital colour restoration does not replace the original. Keep the correction files with the original." },
-      "결손": { m: "Digital compensation · duplicate prints", p: "Photograph and record losses → digital compensation (marked as inferred) → print duplicate → acid-free storage of the original", n: "Mark inferred areas and receive duplicates clearly distinguished from originals." }
+ "충해": { m: "Dry cleaning· mount separation", p: "Dry brush/micro-vacuum → separate mount or album → test adhesive residue → remount in acid-free materials", n: "Never touch the emulsion. Confirm whether emulsion condition is surveyed before separation." },
+ "곰팡이": { m: "Dry removal from emulsion· re-shoot", p: "Isolate and dry → dry removal from the emulsion (specialist) → re-shoot → humidity control", n: "Wet cleaning swells the emulsion. Confirm the work is water-free." },
+ "산성화": { m: "Mount replacement· neutral storage· re-shoot", p: "Separate acidic mount or sleeve → replace with acid-free envelope and box → re-shoot at 600dpi or higher → record colour difference", n: "Emulsions are not deacidified. Limit the scope to mount and enclosure replacement." },
+ "찢어짐": { m: "Emulsion joining· backing", p: "Align damage → join the emulsion (specialist) → backing → re-shoot", n: "Emulsion joining is specialist work. Check photographic conservation experience and test results." },
+ "변색": { m: "Stabilisation· digital colour restoration", p: "Examine silver mirroring and fading → stabilise and dry-store → high-resolution scan → colour correction with records", n: "Digital colour restoration does not replace the original. Keep the correction files with the original." },
+ "결손": { m: "Digital compensation· duplicate prints", p: "Photograph and record losses → digital compensation (marked as inferred) → print duplicate → acid-free storage of the original", n: "Mark inferred areas and receive duplicates clearly distinguished from originals." }
     }
   },
   textile: {
@@ -594,12 +594,12 @@ ARK_EN.cmpMat = {
       { t: "Record", s: "Photograph dye, embroidery and metal-thread damage by area." }
     ],
     cells: {
-      "충해": { m: "Dry cleaning · support for insect damage", p: "Isolate → dry clean → support damaged and lost areas (organza) → disinfestation by a specialist → flat storage", n: "Insect-damaged areas crumble at a touch. Include handling and storage methods in the quote." },
-      "곰팡이": { m: "Dry removal · drying · ventilation", p: "Isolate and dry → dry mould removal → ventilate and dehumidify → recheck condition", n: "Wet cleaning spreads mould. Confirm that dry methods come first." },
-      "산성화": { m: "Wet cleaning · pH adjustment · drying", p: "Fibre and dye test → wet clean (deionised water) → pH adjustment → flat dry → support", n: "Dye-bleed testing is essential. Ask for test swatches and washing-bath records." },
-      "찢어짐": { m: "Stitch support · backing cloth", p: "Align damage → organza or acid-free support cloth → loose stitching → flat storage", n: "Dense stitching causes new damage. Check a trial area first." },
-      "변색": { m: "Partial cleaning · stain removal", p: "Identify the stain → local or partial cleaning → rinse and dry → record colour change", n: "Partial cleaning is often safer than full washing. Narrow the scope in the order." },
-      "결손": { m: "Support cloth · colour-matched thread", p: "Examine losses → support cloth (toned) → colour-matched stitching → flat storage", n: "Check that repairs are visibly marked and distinguishable from the original." }
+ "충해": { m: "Dry cleaning· support for insect damage", p: "Isolate → dry clean → support damaged and lost areas (organza) → disinfestation by a specialist → flat storage", n: "Insect-damaged areas crumble at a touch. Include handling and storage methods in the quote." },
+ "곰팡이": { m: "Dry removal· drying· ventilation", p: "Isolate and dry → dry mould removal → ventilate and dehumidify → recheck condition", n: "Wet cleaning spreads mould. Confirm that dry methods come first." },
+ "산성화": { m: "Wet cleaning· pH adjustment· drying", p: "Fibre and dye test → wet clean (deionised water) → pH adjustment → flat dry → support", n: "Dye-bleed testing is essential. Ask for test swatches and washing-bath records." },
+ "찢어짐": { m: "Stitch support· backing cloth", p: "Align damage → organza or acid-free support cloth → loose stitching → flat storage", n: "Dense stitching causes new damage. Check a trial area first." },
+ "변색": { m: "Partial cleaning· stain removal", p: "Identify the stain → local or partial cleaning → rinse and dry → record colour change", n: "Partial cleaning is often safer than full washing. Narrow the scope in the order." },
+ "결손": { m: "Support cloth· colour-matched thread", p: "Examine losses → support cloth (toned) → colour-matched stitching → flat storage", n: "Check that repairs are visibly marked and distinguishable from the original." }
     }
   },
   media: {
@@ -612,12 +612,12 @@ ARK_EN.cmpMat = {
       { t: "Record", s: "Photograph labels, cases and carrier condition; check playability." }
     ],
     cells: {
-      "충해": { m: "Case cleaning · isolation · removal of insect damage", p: "Clean case and labels → isolate insect and mould damage → clean film → playback test", n: "Separate damage to the film from contamination of the case. Check playability first." },
-      "곰팡이": { m: "Film cleaning · playback · migration", p: "Dry clean → mould removal (specialist solvent) → clean playback equipment → playback and digital migration", n: "Mouldy film contaminates players. Check whether equipment cleaning is included." },
-      "산성화": { m: "Vinegar-gas management · refrigeration · migration", p: "Condition survey (vinegar syndrome / acetate) → isolate, ventilate, adsorbent → cold dry storage → digital migration", n: "Acidification spreads. Decide separate and refrigerated storage together." },
-      "찢어짐": { m: "Splice · playback", p: "Align damage → splice (specialist tape) → playback test → migration", n: "Splicing loses frames. Get the number of lost frames recorded." },
-      "변색": { m: "Colour correction · scan restoration", p: "High-resolution scan → fade correction → compare restored file with the original → store", n: "Colour correction is an interpretation. Keep the pre-correction scan as well." },
-      "결손": { m: "Digital restoration · reconstruction", p: "Identify missing sections → restore from adjacent frames (marked as inferred) → deliver the restored file → store the original", n: "Missing images are inferred. Have restored and inferred sections marked in the delivery." }
+ "충해": { m: "Case cleaning· isolation· removal of insect damage", p: "Clean case and labels → isolate insect and mould damage → clean film → playback test", n: "Separate damage to the film from contamination of the case. Check playability first." },
+ "곰팡이": { m: "Film cleaning· playback· migration", p: "Dry clean → mould removal (specialist solvent) → clean playback equipment → playback and digital migration", n: "Mouldy film contaminates players. Check whether equipment cleaning is included." },
+ "산성화": { m: "Vinegar-gas management· refrigeration· migration", p: "Condition survey (vinegar syndrome / acetate) → isolate, ventilate, adsorbent → cold dry storage → digital migration", n: "Acidification spreads. Decide separate and refrigerated storage together." },
+ "찢어짐": { m: "Splice· playback", p: "Align damage → splice (specialist tape) → playback test → migration", n: "Splicing loses frames. Get the number of lost frames recorded." },
+ "변색": { m: "Colour correction· scan restoration", p: "High-resolution scan → fade correction → compare restored file with the original → store", n: "Colour correction is an interpretation. Keep the pre-correction scan as well." },
+ "결손": { m: "Digital restoration· reconstruction", p: "Identify missing sections → restore from adjacent frames (marked as inferred) → deliver the restored file → store the original", n: "Missing images are inferred. Have restored and inferred sections marked in the delivery." }
     }
   }
 };
