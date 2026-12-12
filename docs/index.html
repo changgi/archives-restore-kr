@@ -1322,7 +1322,7 @@ html,body{touch-action:manipulation}
       <h4 data-en="Records suite">기록관리 제품군</h4>
       <ul>
         <li><a href="https://changgi.archives.ai.kr/architecture.html" data-xref="https://changgi.archives.ai.kr/architecture.html" target="_blank" rel="noopener" data-en="Architecture plates — three harnesses ↗">구조 도판 — 세 하네스 ↗</a></li>
-        <li><a href="https://changgi.archives.ai.kr/hub/" data-xref="https://changgi.archives.ai.kr/hub/" target="_blank" rel="noopener" data-en="218-item portfolio hub ↗">218점 포트폴리오 허브 ↗</a></li>
+        <li><a href="https://changgi.archives.ai.kr/hub/" data-xref="https://changgi.archives.ai.kr/hub/" target="_blank" rel="noopener" data-en="223-item portfolio hub ↗">223점 포트폴리오 허브 ↗</a></li>
         <li><a href="https://archive-tools.archives.ai.kr/" data-xref="https://archive-tools.archives.ai.kr/" target="_blank" rel="noopener" data-en="archive-tools MCP — old documents ↗">archive-tools MCP — 고문서 ↗</a></li>
         <li><a href="https://korea-archive-mcp.vercel.app/" data-xref="https://korea-archive-mcp.vercel.app/" target="_blank" rel="noopener" data-en="korea-archive-mcp — 43-channel search ↗">korea-archive-mcp — 43채널 검색 ↗</a></li>
         <li><a href="https://archive-bm-tools-web.archives.ai.kr/" data-xref="https://archive-bm-tools-web.archives.ai.kr/" target="_blank" rel="noopener" data-en="archive-bm-tools — retention verdicts ↗">archive-bm-tools — 보존기간 판정 ↗</a></li>
@@ -1371,6 +1371,10 @@ html,body{touch-action:manipulation}
   } catch (e) {}
   var TITLE_KO = document.title;
   function L(ko, en) { return (LANG === "en" && en != null) ? en : ko; }
+  /* 문서용 폰트 스택 — 문서를 만드는 시점의 화면 언어를 따른다(영문 .doc에 한국어 폰트명 금지) */
+  function ffB() { return LANG === "en" ? "'Segoe UI','Calibri',Arial,sans-serif" : "'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif"; }
+  function ffH() { return LANG === "en" ? "'Georgia','Times New Roman',serif" : "'바탕','Batang',serif"; }
+  window.ffB = ffB; window.ffH = ffH;
   function cEn(c) { return (EN && EN.cases) ? EN.cases[c.id] : null; }
   function cF(c, k) { if (LANG !== "en") return c[k]; var e = cEn(c); return (e && e[k]) ? e[k] : c[k]; }
   function svcN(v) { return (LANG === "en" && EN && EN.svc[v]) ? EN.svc[v] : (v || L("미기재", "Not stated")); }
@@ -1875,7 +1879,13 @@ html,body{touch-action:manipulation}
     if (state.year) tag.push(String(state.year));
     if (state.cat !== "all") tag.push(state.cat);
     if (state.type !== "all") tag.push(state.type.replace(/·/g, "+"));
-    var name = "기록유산-복원-사례" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + stamp + ".csv";
+    var tagEn = [];
+    if (state.year) tagEn.push(String(state.year));
+    if (state.cat !== "all") tagEn.push(catN(state.cat));
+    if (state.type !== "all") tagEn.push(state.type.replace(/·/g, "+"));
+    var name = LANG === "en"
+      ? "archive-restoration-cases" + (tagEn.length ? "_" + tagEn.join("-") : "") + "_" + list.length + "cases_" + stamp + ".csv"
+      : "기록유산-복원-사례" + (tag.length ? "_" + tag.join("-") : "") + "_" + list.length + "건_" + stamp + ".csv";
     var blob = new Blob(["\uFEFF" + buildCSV(list)], { type: "text/csv;charset=utf-8" });
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -1887,8 +1897,10 @@ html,body{touch-action:manipulation}
     a.remove();
     window.setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
     if (csvLabel) {
- csvLabel.textContent = "내려받음 " + list.length + "건 ✓";
-      window.setTimeout(function () { csvLabel.textContent = "CSV 내려받기 (" + currentList().length + "건)"; }, 1800);
+      csvLabel.textContent = L("내려받음 " + list.length + "건 ✓", "Downloaded " + list.length + " ✓");
+      window.setTimeout(function () {
+        csvLabel.textContent = L("CSV 내려받기 (" + currentList().length + "건)", "Download CSV (" + currentList().length + ")");
+      }, 1800);
     }
   }
   if (csvBtn) csvBtn.addEventListener("click", downloadCSV);
@@ -2162,13 +2174,13 @@ html,body{touch-action:manipulation}
   var DOC_CSS = [
     "@page WordSection1{size:595.3pt 841.9pt;margin:56.7pt 45.4pt 56.7pt 45.4pt;}",
     "div.WordSection1{page:WordSection1;}",
-    "body{margin:0;font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:10pt;color:#141210;line-height:1.6;word-break:keep-all;}",
+    "body{margin:0;font-family:" + ffB() + ";font-size:10pt;color:#141210;line-height:1.6;word-break:keep-all;}",
     "p{margin:0;}",
     ".doc-top{border-bottom:2.25pt solid #14110d;padding-bottom:10pt;margin-bottom:16pt;}",
     ".agency{font-size:7.5pt;letter-spacing:.22em;color:#6f6555;}",
-    ".doc-title{font-family:'바탕','Batang',serif;font-size:22pt;font-weight:700;margin-top:9pt;line-height:1.3;}",
+    ".doc-title{font-family:" + ffH() + ";font-size:22pt;font-weight:700;margin-top:9pt;line-height:1.3;}",
     ".doc-sub{font-size:9pt;color:#5b5245;margin-top:5pt;}",
-    "h2.sec{font-family:'바탕','Batang',serif;font-size:13pt;font-weight:700;margin:20pt 0 7pt;padding-bottom:4pt;border-bottom:.75pt solid #9a9081;}",
+    "h2.sec{font-family:" + ffH() + ";font-size:13pt;font-weight:700;margin:20pt 0 7pt;padding-bottom:4pt;border-bottom:.75pt solid #9a9081;}",
     "h3.sub{font-size:9.5pt;font-weight:700;margin:12pt 0 4pt;color:#241f18;}",
     "p.body{font-size:9pt;line-height:1.75;color:#332c23;margin:0 0 6pt;}",
     "table.t{border-collapse:collapse;width:100%;font-size:8pt;margin:3pt 0 10pt;}",
@@ -2180,7 +2192,7 @@ html,body{touch-action:manipulation}
     "ul.lim{margin:2pt 0 0 12pt;padding:0;font-size:8pt;line-height:1.7;color:#332c23;}",
     "ul.lim li{margin:0 0 2pt;}",
     ".sig{margin-top:24pt;text-align:right;font-size:9pt;color:#241f18;}",
-    ".sig b{font-family:'바탕','Batang',serif;font-size:11pt;}",
+    ".sig b{font-family:" + ffH() + ";font-size:11pt;}",
     ".stamp{font-size:7.5pt;color:#6f6555;margin-top:3pt;}",
     "a{color:#8f2c22;text-decoration:underline;}"
   ].join("\n");
@@ -2965,17 +2977,17 @@ html,body{touch-action:manipulation}
   /* ---------- A4 1장 보존처치 요약 브리핑(.doc) — 현재 필터 + 사전 진단 ---------- */
   var BRIEF_CSS = [
     "@page{size:A4;margin:10mm 11mm;}",
-    "body{margin:0;font-family:'맑은 고딕','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:8pt;color:#141210;line-height:1.45;word-break:keep-all;}",
+    "body{margin:0;font-family:" + ffB() + ";font-size:8pt;color:#141210;line-height:1.45;word-break:keep-all;}",
     ".b-top{border-bottom:2pt solid #14110d;padding-bottom:4pt;margin-bottom:6pt;}",
     ".b-agency{font-size:6.4pt;letter-spacing:.2em;color:#6f6555;}",
-    ".b-title{font-family:'바탕','Batang',serif;font-size:15.5pt;font-weight:700;margin-top:2pt;line-height:1.2;}",
+    ".b-title{font-family:" + ffH() + ";font-size:15.5pt;font-weight:700;margin-top:2pt;line-height:1.2;}",
     ".b-sub{font-size:6.9pt;color:#5b5245;margin-top:2pt;}",
     "table.bt{border-collapse:collapse;width:100%;font-size:7.4pt;margin:2pt 0 4pt;}",
     "table.bt th,table.bt td{border:.5pt solid #9a9081;padding:2pt 3pt;vertical-align:top;line-height:1.38;}",
     "table.bt th{background:#f1ebe0;font-weight:700;text-align:left;}",
     "table.bt td.c{text-align:center;}",
     "table.bt td.lv{text-align:center;font-weight:700;white-space:nowrap;}",
-    "h2.bs{font-family:'바탕','Batang',serif;font-size:9.2pt;font-weight:700;margin:6pt 0 2pt;padding-bottom:1pt;border-bottom:.75pt solid #9a9081;}",
+    "h2.bs{font-family:" + ffH() + ";font-size:9.2pt;font-weight:700;margin:6pt 0 2pt;padding-bottom:1pt;border-bottom:.75pt solid #9a9081;}",
     ".b-note{font-size:6.4pt;color:#6f6555;line-height:1.4;margin:2pt 0 0;}",
     ".b-warn{color:#8f2c22;}",
     "table.bchk td.chk{text-align:center;width:4%;font-size:8pt;line-height:1.2;}",
@@ -5054,7 +5066,7 @@ html,body{touch-action:manipulation}
     ".totbox{margin:6pt 0 0;padding:9pt 11pt;border:1pt solid #14110d;background:#f7f2e7;}",
     ".totbox .line{font-size:9pt;line-height:2;}",
     ".totbox .line span.l{display:inline-block;width:58%;}",
-    ".totbox .big{font-family:'바탕','Batang',serif;font-size:13.5pt;font-weight:700;color:#8f2c22;}",
+    ".totbox .big{font-family:" + ffH() + ";font-size:13.5pt;font-weight:700;color:#8f2c22;}",
     ".tag{font-size:7pt;letter-spacing:.14em;border:.75pt solid #8f2c22;color:#8f2c22;padding:1.5pt 5pt;}"
   ].join("\n");
 
