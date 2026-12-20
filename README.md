@@ -209,6 +209,16 @@ See [docs/BUILD.md](docs/BUILD.md) for the complete step-by-step reproduction gu
 
 ---
 
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+`.github/workflows/ci.yml` — push·PR `master` 마다 `npm ci` → 타입체크(`tsc --noEmit`) → 시험(`node --test`) → 게이트 두 단계를 돌립니다.
+
+- i18n·정적 가드 시험 — `node --test tests/i18n.test.mjs tests/static-guards.test.mjs` (의존성 0, Node 24 타입 스트리핑으로 `.ts` 직접 읽기): 19검사 — 13개 로케일 설정·RTL(아랍어 1)·`matchLocale`/`getLocaleDef`·13개 언어 메시지 키 196개 빠짐없음·선택 키 `beginJourneyDescMid` · `next.config.ts` 보안 헤더 5종·이미지 호스트(archives.go.kr 만)·`supabase.ts` 공개 키만·`.env.example` 자리표시자·비밀 리터럴 금지·`robots.ts`/`sitemap.ts`(정적 7경로)·쇼케이스 내장 사례 44건·외부 스크립트 0
+- 게이트 자기시험 — `python3 scripts/gate_selftest.py`: 게이트에 결함을 넣어 실제로 멈추는지 4케이스(깨끗한 상태 1 + `X-Frame-Options` 헤더 제거 · 일본어 번역 키 제거 · 아랍어 RTL 뒤집기 3)
+- 문서–코드 수치 동기화 — `python3 scripts/verify_doc_sync.py --gate`: README 수치 3가지를 저장소 실물과 대조 — 지원 언어 **13개** · 교육 영상 **8개** · 쇼케이스 사례 **44건**
+
+---
+
 ## Contributing
 
 Contributions welcome! Feel free to open issues or submit PRs.

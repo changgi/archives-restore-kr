@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — archives-restore-kr(Next.js 16 기록유산 복원 아카이브). '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리, node 24 가 PATH 에 있어야 한다 — .ts 모듈은 Node 24 타입 스트리핑으로 직접 읽는다). 게이트는 node --test tests/i18n.test.mjs tests/static-guards.test.mjs — 의존성 0, 19검사: i18n 로케일 13 · RTL 아랍어 1 · matchLocale/getLocaleDef · 13개 언어 메시지 키 빠짐없음(196키, 선택 키 beginJourneyDescMid) · next.config 보안 헤더 5종·이미지 호스트 · supabase 공개 키만 · .env.example 자리표시자 · 비밀 리터럴 금지 · robots/sitemap(정적 7경로) · 쇼케이스 내장 사례 44건·외부 스크립트 0. 실측(2026-12-20): 통과 19 · 실패 0.",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 시험 19개(i18n 10 · 정적 가드 9)가 모두 통과해 초록인가",
+      "requires": [
+        "command:node"
+      ],
+      "mutations": [],
+      "gate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/i18n.test.mjs tests/static-guards.test.mjs",
+      "expect": {
+        "exit": "zero",
+        "output_has": [
+          "pass 19",
+          "fail 0"
+        ]
+      }
+    },
+    {
+      "id": "x-frame-options-header-removed",
+      "why": "next.config.ts 에서 X-Frame-Options 헤더를 빼면(클릭재킹 방어 상실 · CWE-1021) 정적 가드 게이트가 0이 아닌 코드로 멈추는가",
+      "requires": [
+        "command:node"
+      ],
+      "mutations": [
+        {
+          "file": "next.config.ts",
+          "find": "  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },",
+          "replace": "  // X-Frame-Options 헤더 제거 (clickjacking 회귀 · CWE-1021)"
+        }
+      ],
+      "gate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/i18n.test.mjs tests/static-guards.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "translation-key-removed",
+      "why": "ja 메시지 묶음에서 nav.home 번역 키 한 줄을 지우면(일본어 화면에서 빈 문구·키 누락) i18n 시험이 0이 아닌 코드로 멈추는가",
+      "requires": [
+        "command:node"
+      ],
+      "mutations": [
+        {
+          "file": "src/i18n/messages/ja.ts",
+          "find": "    home: 'ホーム',\n",
+          "replace": ""
+        }
+      ],
+      "gate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/i18n.test.mjs tests/static-guards.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "rtl-direction-broken",
+      "why": "아랍어 로케일의 dir 을 rtl→ltr 로 바꾸면(아랍어 레이아웃이 거울 반전되지 않는 회귀) i18n 시험이 0이 아닌 코드로 멈추는가",
+      "requires": [
+        "command:node"
+      ],
+      "mutations": [
+        {
+          "file": "src/i18n/config.ts",
+          "find": "dir: 'rtl',",
+          "replace": "dir: 'ltr',"
+        }
+      ],
+      "gate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/i18n.test.mjs tests/static-guards.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}

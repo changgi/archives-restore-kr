@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "updated": "2026-12-20",
+  "note": "문서에 적힌 수치의 '지금 값'과 '지난 값'. 지난 값이 현재 주장으로 남아 있으면 scripts/verify_doc_sync.py 가 잡는다. 값은 README 와 저장소 실물에서 다시 잰 것만 적는다(2026-12-20).",
+  "scan": [
+    "README.md"
+  ],
+  "history_window_lines": 6,
+  "history_markers": [
+    "\\b20\\d{2}-\\d{2}-\\d{2}\\b",
+    "\\b20\\d{2}\\.\\s?\\d{2}\\.\\s?\\d{2}\\b",
+    "\\b20\\d{2}년\\s?\\d{1,2}월",
+    "\\b[0-9a-f]{7,40}\\b"
+  ],
+  "keep_marker": "doc-sync:keep",
+  "exempt_files": {},
+  "history_files": {},
+  "facts": [
+    {
+      "id": "locales",
+      "project": "archives-restore-kr",
+      "label": "지원 언어 수 (src/i18n/config.ts LOCALES)",
+      "value": "13",
+      "as_of": "2026-12-20",
+      "source": "README 「13 languages」·「Multilingual (13 Languages)」·「13 locales」 ↔ src/i18n/config.ts LOCALES 항목 code: 13개 · src/i18n/messages/*.ts 13개(+index.ts)",
+      "stale": [
+        "12_languages",
+        "12 Languages",
+        "12 locales",
+        "14_languages",
+        "14 Languages",
+        "14 locales"
+      ],
+      "severity": "fail",
+      "why": "언어를 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "src/i18n/config.ts",
+        "pattern": "(?m)^\\s+code:\\s*'"
+      }
+    },
+    {
+      "id": "video-clips",
+      "project": "archives-restore-kr",
+      "label": "교육 영상 파일 수 (public/videos/*.mp4)",
+      "value": "8",
+      "as_of": "2026-12-20",
+      "source": "README 「8 Educational Videos」 ↔ public/videos/video_1.mp4 … video_8.mp4 = 8개",
+      "stale": [
+        "7 Educational Videos",
+        "9 Educational Videos",
+        "7 educational videos",
+        "9 educational videos"
+      ],
+      "severity": "fail",
+      "why": "영상 파일을 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "file_count",
+        "path": "public/videos/*.mp4"
+      }
+    },
+    {
+      "id": "showcase-cases",
+      "project": "archives-restore-kr",
+      "label": "쇼케이스 내장 사례 수 (docs/index.html caseData)",
+      "value": "44",
+      "as_of": "2026-12-20",
+      "source": "README 「all 44 case titles」 ↔ docs/index.html 의 caseData JSON 항목 44건 (id UUID 44개)",
+      "stale": [
+        "43 case titles",
+        "45 case titles",
+        "42 case titles"
+      ],
+      "severity": "fail",
+      "why": "쇼케이스에 사례를 더하거나 빼면서 README 수를 안 고치면 어긋난다.",
+      "probe": {
+        "kind": "regex_count",
+        "path": "docs/index.html",
+        "pattern": "\"id\":\"[0-9a-f-]{36}\""
+      }
+    }
+  ]
+}
