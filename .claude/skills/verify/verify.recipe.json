@@ -1,0 +1,58 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "archives-restore-kr",
+  "stack": "nextjs",
+  "build": [
+    "npm ci --no-audit --no-fund",
+    "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9 NEXT_PUBLIC_SUPABASE_ANON_KEY=verify-anon-local npm run build"
+  ],
+  "launch": {
+    "command": "NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:9 NEXT_PUBLIC_SUPABASE_ANON_KEY=verify-anon-local npm run start",
+    "port": 3000,
+    "health_url": "http://127.0.0.1:3000/robots.txt",
+    "ready_timeout_s": 60
+  },
+  "checks": [
+    {
+      "name": "robots-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/robots.txt",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "robots-sitemap",
+      "command": "curl -s http://127.0.0.1:3000/robots.txt",
+      "expect": { "exit_code": 0, "contains": "Sitemap:" }
+    },
+    {
+      "name": "manifest-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/manifest.webmanifest",
+      "expect": { "exit_code": 0, "contains": "200" }
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "expect": { "exit_code": 0 }
+    },
+    {
+      "name": "tests-19",
+      "command": "npm test",
+      "expect": { "exit_code": 0, "contains": "# pass 19" }
+    },
+    {
+      "name": "gate-selftest-4",
+      "command": "python3 scripts/gate_selftest.py",
+      "expect": { "exit_code": 0, "contains": "통과 4" }
+    },
+    {
+      "name": "doc-sync-3",
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "expect": { "exit_code": 0, "contains": "판정: 통과" }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 5000,
+    "ci_p90_minutes": 5
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
